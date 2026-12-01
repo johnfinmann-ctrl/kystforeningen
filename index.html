@@ -226,6 +226,104 @@ body.gf-aktiv .page-luk-knap {
   #pdf-viewer-dl span.dl-tekst { display:none; }
   #pdf-viewer-dl::before { content:'⬇'; }
 }
+
+/* ── News Radar – tilføjet v1.0.61 ── */
+#news-radar-panel {
+  background:var(--c-surface,#f5f5f0);
+  border:1px solid rgba(0,0,0,.1);
+  border-radius:8px;
+  padding:1rem 1.25rem;
+  margin:var(--sp-md,1rem) 0;
+  font-family:'Source Sans 3',sans-serif;
+}
+.nr-header {
+  display:flex; align-items:center; gap:.6rem;
+  margin-bottom:.75rem; flex-wrap:wrap;
+}
+.nr-badge {
+  background:#0d2233; color:#c8a45a;
+  font-size:.7rem; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; padding:.2rem .55rem;
+  border-radius:4px; white-space:nowrap;
+}
+.nr-sidst-tjekket {
+  font-size:.78rem; color:var(--c-muted,#777);
+  margin-left:auto;
+}
+.nr-sag-filter {
+  display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.75rem;
+}
+.nr-filter-btn {
+  font-size:.74rem; padding:.25rem .6rem; border-radius:20px;
+  border:1px solid rgba(0,0,0,.15); background:transparent;
+  cursor:pointer; font-family:inherit; transition:all .15s ease;
+}
+.nr-filter-btn.aktiv, .nr-filter-btn:hover {
+  background:#0d2233; color:#fff; border-color:#0d2233;
+}
+.nr-liste { display:flex; flex-direction:column; gap:.6rem; }
+.nr-item {
+  background:#fff; border:1px solid rgba(0,0,0,.08);
+  border-radius:6px; padding:.65rem .9rem;
+  display:flex; align-items:flex-start; gap:.6rem;
+  transition:opacity .2s ease;
+}
+.nr-item.skjult { display:none; }
+.nr-item-indhold { flex:1; min-width:0; }
+.nr-item-meta {
+  display:flex; gap:.5rem; align-items:center;
+  flex-wrap:wrap; margin-bottom:.2rem;
+}
+.nr-sag-tag {
+  font-size:.68rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.05em; padding:.1rem .4rem; border-radius:3px;
+  background:var(--c-ocean,#1a5a8c); color:#fff;
+}
+.nr-sag-tag.sag-grobund { background:#2d5a3d; }
+.nr-sag-tag.sag-vosnaes { background:#1a3a5c; }
+.nr-sag-tag.sag-draby   { background:#5a3a1a; }
+.nr-sag-tag.sag-hjelm   { background:#3a1a5a; }
+.nr-sag-tag.sag-fjellerup { background:#1a5a4a; }
+.nr-type-tag {
+  font-size:.65rem; color:var(--c-muted,#777);
+  background:rgba(0,0,0,.06); padding:.1rem .35rem; border-radius:3px;
+}
+.nr-dato { font-size:.72rem; color:var(--c-muted,#777); }
+.nr-titel { font-size:.88rem; font-weight:600; margin-bottom:.15rem; }
+.nr-titel a { color:inherit; text-decoration:none; }
+.nr-titel a:hover { text-decoration:underline; }
+.nr-beskr { font-size:.78rem; color:var(--c-muted,#777); }
+.nr-skjul-btn {
+  font-size:.7rem; color:var(--c-muted,#999);
+  background:none; border:none; cursor:pointer;
+  padding:.2rem .4rem; border-radius:3px; white-space:nowrap;
+  flex-shrink:0; align-self:flex-start; margin-top:.1rem;
+}
+.nr-skjul-btn:hover { background:rgba(0,0,0,.08); color:#333; }
+.nr-tom-besked {
+  text-align:center; color:var(--c-muted,#999);
+  font-size:.85rem; padding:1.5rem 0;
+}
+.nr-vis-skjulte-wrap {
+  text-align:center; margin-top:.5rem;
+}
+.nr-vis-skjulte-btn {
+  font-size:.78rem; color:var(--c-ocean,#1a5a8c);
+  background:none; border:none; cursor:pointer;
+  text-decoration:underline; padding:.25rem .5rem;
+}
+/* Admin-indikator */
+.nr-admin-status {
+  font-size:.72rem; color:var(--c-muted,#999);
+  margin-top:.6rem; padding-top:.5rem;
+  border-top:1px solid rgba(0,0,0,.07);
+  display:flex; align-items:center; gap:.4rem; flex-wrap:wrap;
+}
+.nr-admin-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:#ccc; flex-shrink:0;
+}
+.nr-admin-dot.aktiv { background:#4caf50; }
 </style>
 </head>
 <body>
@@ -265,6 +363,7 @@ body.gf-aktiv .page-luk-knap {
 <li><button class="nav-btn" data-page="gf">Dokumenter</button></li>
 <li><button class="nav-btn" data-page="hoeringssvar">Høringssvar</button></li>
 <li><button class="nav-btn" data-page="kontakt">Kontakt</button></li>
+<li><button class="nav-btn" data-page="radar" title="News Radar – automatisk nyhedsovervågning">📡 Radar</button></li>
 <li><button class="nav-btn" data-page="medlem" style="margin-left:.5rem;background:rgba(200,164,90,.18);color:var(--c-gold);border-radius:3px;padding:.4rem .8rem;">Bliv medlem</button></li>
 <li><button aria-label="Installér appen på din enhed" class="nav-btn" id="nav-pwa-btn" style="display:none;">📲 Installér appen</button></li>
 </ul>
@@ -576,8 +675,13 @@ body.gf-aktiv .page-luk-knap {
 </div>
 <div class="sag-tab-panel aktiv" id="draby-nyt">
 <div style="background:var(--c-ocean);color:#fff;padding:.75rem 1rem;border-radius:6px;font-weight:700;font-size:.9rem;margin-bottom:var(--sp-sm);text-align:center;letter-spacing:.03em;">
-                          ⚠ STATUS: OFFENTLIG HØRING – FRIST 16. DECEMBER 2026 KL. 23.59
-                        </div>
+  ⚠ STATUS: OFFENTLIG HØRING – FRIST 16. DECEMBER 2026 KL. 23.59
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">November 2026</span>
+<strong>Foreningen følger høringsprocessen – opfordrer medlemmer til at sende bemærkninger</strong>
+<p>Lokalplan 474 er i offentlig høring frem til 16. december 2026. Foreningen opfordrer sine medlemmer til at sende høringssvar til Syddjurs Kommune inden fristens udløb. Borgermødet den 2. november viste bred lokal modstand mod de planlagte sommerhuse. <em>Kilde: Nyhedsbrev 12, november 2026.</em></p>
+</div>
 <div class="sag-nyt-item">
 <span class="sag-nyt-dato">11. november 2026</span>
 <strong>Debatindlæg: Demokratiet på prøve i Syddjurs Kommune</strong>
@@ -586,7 +690,7 @@ body.gf-aktiv .page-luk-knap {
 <div class="sag-nyt-item">
 <span class="sag-nyt-dato">3. november 2026</span>
 <strong>DR Nyheder: Massivt pres mod kæmpesommerhuse til borgermøde</strong>
-<p>DR omtaler den lokale modstand mod planerne om store sommerhuse ved Dråby Strand og debatten på borgermødet den 2. november 2026. <a href="https://www.dr.dk/nyheder/indland/massivt-pres-mod-kaempesommerhuse-til-borgermoede-der-er-noget-muggent-ved-det" rel="noopener noreferrer" target="_blank">Læs artiklen hos DR Nyheder ↗</a></p>
+<p>DR omtaler den lokale modstand mod planerne om store sommerhuse ved Dråby Strand og debatten på borgermødet den 2. november 2026. <a href="https://www.dr.dk/nyheder/indland/massivt-pres-mod-kaempesommerhuse-til-borgermoede-til-borgermoede-der-er-noget-muggent-ved-det" rel="noopener noreferrer" target="_blank">Læs artiklen hos DR Nyheder ↗</a></p>
 </div>
 <div class="sag-nyt-item">
 <span class="sag-nyt-dato">2. november 2026</span>
@@ -1995,6 +2099,75 @@ body.gf-aktiv .page-luk-knap {
 </div>
 </div>
 </div>
+<!-- ════════════════════════════════════════════
+     NEWS RADAR – tilføjet v1.0.61
+════════════════════════════════════════════ -->
+<div class="page" id="page-radar">
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Automatisk nyhedsovervågning</p>
+<h1 class="page-hero-title">News Radar</h1>
+</div>
+</div>
+<div class="page-body">
+<div class="mw">
+
+<div id="news-radar-panel">
+  <div class="nr-header">
+    <span class="nr-badge">📡 News Radar V1.0</span>
+    <span class="nr-sidst-tjekket" id="nr-sidst-txt">Henter status…</span>
+  </div>
+
+  <!-- Sagfilter -->
+  <div class="nr-sag-filter" id="nr-filter">
+    <button class="nr-filter-btn aktiv" data-filter="alle">Alle sager</button>
+    <button class="nr-filter-btn" data-filter="draby">Dråby</button>
+    <button class="nr-filter-btn" data-filter="vosnaes">Vosnæs</button>
+    <button class="nr-filter-btn" data-filter="grobund">Grobund</button>
+    <button class="nr-filter-btn" data-filter="hjelm">Hjelm Banke</button>
+    <button class="nr-filter-btn" data-filter="fjellerup">Fjellerup</button>
+  </div>
+
+  <!-- Nyhedsliste -->
+  <div class="nr-liste" id="nr-liste">
+    <div class="nr-tom-besked" id="nr-indlaes">Indlæser nyheder…</div>
+  </div>
+
+  <!-- Vis skjulte -->
+  <div class="nr-vis-skjulte-wrap" id="nr-vis-skjulte-wrap" style="display:none;">
+    <button class="nr-vis-skjulte-btn" id="nr-vis-skjulte-btn">
+      Vis skjulte artikler
+    </button>
+  </div>
+
+  <!-- Admin-status -->
+  <div class="nr-admin-status">
+    <div class="nr-admin-dot" id="nr-admin-dot"></div>
+    <span id="nr-admin-txt">Skjul-funktion kræver administrator-login</span>
+    <span id="nr-login-link" style="display:none;">
+      · <a href="admin.html" style="color:var(--c-ocean,#1a5a8c);">Log ind som admin ↗</a>
+    </span>
+  </div>
+</div>
+
+<div style="margin-top:var(--sp-lg,2rem);padding:1rem 1.25rem;background:rgba(0,0,0,.04);border-radius:8px;font-size:.82rem;color:var(--c-muted,#777);">
+  <strong>Om News Radar</strong><br>
+  News Radar scanner automatisk DinAvis, Syddjurs Kommune, Åben Indsigt og DR Nyheder hver 2. time for artikler om foreningens fem aktive sager.
+  Nye resultater tilføjes til listen og vises i nyhedsbjælken.
+  Administrator kan skjule irrelevante artikler – skjulte artikler forbliver i arkivet men vises ikke til besøgende.<br><br>
+  <strong>Kildestatus:</strong><br>
+  ✓ DinAvis.dk – HTML-søgning (automatisk, titler og links)<br>
+  ✓ Syddjurs Kommune – høringsoversigt (automatisk)<br>
+  ✓ Åben Indsigt – aktindsigtsportal (automatisk, begrænset)<br>
+  ✓ DR Nyheder – søgning (automatisk)<br>
+  ✗ Avisartiklers fulde indhold – kræver abonnement (manuelt)<br>
+  ✗ Hjelm Banke og Fjellerup – ingen kendte RSS/API-kilder endnu (manuelt)
+</div>
+
+</div><!-- /mw -->
+</div><!-- /page-body -->
+</div><!-- /page-radar -->
+
 <!-- COOKIE BANNER -->
 <div aria-label="Cookiesamtykke" id="cookie-banner" role="complementary" style="display:none;">
 <p>Vi bruger kun nødvendige cookies til drift af siden.
@@ -2487,6 +2660,233 @@ body.gf-aktiv .page-luk-knap {
     document.addEventListener('DOMContentLoaded', setupPWA);
   } else {
     setupPWA();
+  }
+})();
+</script>
+
+<!-- ════════════════════════════════════════════
+     NEWS RADAR FRONTEND – v1.0.61
+════════════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ── Sagnavne ── */
+  var SAG_NAVNE = {
+    draby:     'Dråby',
+    vosnaes:   'Vosnæs',
+    grobund:   'Grobund',
+    hjelm:     'Hjelm Banke',
+    fjellerup: 'Fjellerup',
+    generelt:  'Generelt'
+  };
+
+  /* ── Type-labels ── */
+  var TYPE_LABELS = {
+    artikel:   'Artikel',
+    debat:     'Debatindlæg',
+    officiel:  'Officiel kilde',
+    aktindsigt:'Aktindsigt',
+    rapport:   'Rapport'
+  };
+
+  /* ── Lokalt gem/hent af skjulte artikler (pr. browser) ── */
+  function getSkjulte() {
+    try {
+      return JSON.parse(localStorage.getItem('nr_skjulte') || '{}');
+    } catch(e) { return {}; }
+  }
+  function saveSkjulte(obj) {
+    try { localStorage.setItem('nr_skjulte', JSON.stringify(obj)); } catch(e) {}
+  }
+  function erAdminLoggetInd() {
+    // Tjek om Supabase-session eksisterer (sættes af app.js/admin.html)
+    try {
+      return !!(localStorage.getItem('sb-session') || sessionStorage.getItem('nr_admin'));
+    } catch(e) { return false; }
+  }
+
+  /* ── Render én nyhed ── */
+  function renderItem(nyhed, skjulte, visSkjulte) {
+    var erSkjult = skjulte[nyhed.id] === true;
+    if (erSkjult && !visSkjulte) return null;
+
+    var div = document.createElement('div');
+    div.className = 'nr-item' + (erSkjult ? ' skjult' : '');
+    div.dataset.sag = nyhed.sag || 'generelt';
+    div.dataset.id = nyhed.id;
+
+    var sagNavn = SAG_NAVNE[nyhed.sag] || nyhed.sag || '—';
+    var typeLabel = TYPE_LABELS[nyhed.type] || nyhed.type || '';
+    var datoTxt = nyhed.dato ? nyhed.dato.substring(0,10) : '';
+    var kildeKlass = 'nr-sag-tag sag-' + (nyhed.sag || 'generelt');
+
+    var adminKnap = '';
+    if (erAdminLoggetInd()) {
+      adminKnap = '<button class="nr-skjul-btn" data-id="' + nyhed.id + '" title="' +
+        (erSkjult ? 'Vis denne artikel' : 'Skjul for besøgende') + '">' +
+        (erSkjult ? '👁 Vis' : '🚫 Skjul') + '</button>';
+    }
+
+    div.innerHTML =
+      '<div class="nr-item-indhold">' +
+        '<div class="nr-item-meta">' +
+          '<span class="' + kildeKlass + '">' + sagNavn + '</span>' +
+          (typeLabel ? '<span class="nr-type-tag">' + typeLabel + '</span>' : '') +
+          '<span class="nr-dato">' + (nyhed.kilde || '') + (datoTxt ? ' · ' + datoTxt : '') + '</span>' +
+        '</div>' +
+        '<div class="nr-titel">' +
+          (nyhed.url
+            ? '<a href="' + nyhed.url + '" rel="noopener" target="_blank">' + (nyhed.titel || '—') + ' ↗</a>'
+            : (nyhed.titel || '—')) +
+        '</div>' +
+        (nyhed.beskr ? '<div class="nr-beskr">' + nyhed.beskr + '</div>' : '') +
+      '</div>' +
+      adminKnap;
+
+    return div;
+  }
+
+  /* ── Opdater "sidst tjekket"-tekst ── */
+  function opdaterSidstTjekket(meta) {
+    var el = document.getElementById('nr-sidst-txt');
+    if (!el) return;
+    if (!meta || !meta.sidst_tjekket) {
+      el.textContent = 'Aldrig kørt endnu';
+      return;
+    }
+    var d = new Date(meta.sidst_tjekket);
+    if (isNaN(d)) { el.textContent = meta.sidst_tjekket; return; }
+    var nu = new Date();
+    var diff = Math.round((nu - d) / 60000); // minutter
+    var tidStr;
+    if (diff < 2) tidStr = 'lige nu';
+    else if (diff < 60) tidStr = diff + ' min siden';
+    else if (diff < 24*60) tidStr = Math.round(diff/60) + ' timer siden';
+    else tidStr = Math.round(diff/1440) + ' dage siden';
+    el.textContent = 'Sidst tjekket: ' + tidStr +
+      ' (' + d.toLocaleDateString('da-DK', {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) + ')';
+  }
+
+  /* ── Render hele listen ── */
+  function renderListe(nyheder, aktivFilter, visSkjulte) {
+    var liste = document.getElementById('nr-liste');
+    if (!liste) return;
+    liste.innerHTML = '';
+
+    var skjulte = getSkjulte();
+    var vist = 0;
+
+    nyheder.forEach(function(n) {
+      if (aktivFilter !== 'alle' && n.sag !== aktivFilter) return;
+      var el = renderItem(n, skjulte, visSkjulte);
+      if (el) {
+        liste.appendChild(el);
+        vist++;
+      }
+    });
+
+    if (vist === 0) {
+      liste.innerHTML = '<div class="nr-tom-besked">Ingen nyheder under denne sag endnu.<br>' +
+        '<small>Radar kører automatisk hver 2. time via GitHub Actions.</small></div>';
+    }
+
+    // Skjul-knap-lyttere
+    liste.querySelectorAll('.nr-skjul-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var id = btn.dataset.id;
+        var sk = getSkjulte();
+        sk[id] = !sk[id];
+        saveSkjulte(sk);
+        renderListe(nyheder, aktivFilter, visSkjulte);
+      });
+    });
+
+    // Vis-skjulte-knap
+    var antalSkjulte = Object.values(getSkjulte()).filter(Boolean).length;
+    var wrap = document.getElementById('nr-vis-skjulte-wrap');
+    if (wrap) wrap.style.display = antalSkjulte > 0 ? '' : 'none';
+    var vsBtn = document.getElementById('nr-vis-skjulte-btn');
+    if (vsBtn) vsBtn.textContent = visSkjulte
+      ? 'Skjul skjulte artikler (' + antalSkjulte + ')'
+      : 'Vis skjulte artikler (' + antalSkjulte + ')';
+  }
+
+  /* ── Integrer i nyhedsbjælke ── */
+  function injectIBjaelke(nyheder) {
+    // news-data.json nyheder tilgås fra bjælke-loopet via window.__nrNyheder
+    window.__nrNyheder = nyheder;
+  }
+
+  /* ── Hoved-initialisering ── */
+  function initRadar() {
+    var liste = document.getElementById('nr-liste');
+    var sidstEl = document.getElementById('nr-sidst-txt');
+    var adminDot = document.getElementById('nr-admin-dot');
+    var adminTxt = document.getElementById('nr-admin-txt');
+    var loginLink = document.getElementById('nr-login-link');
+
+    // Admin-status
+    if (erAdminLoggetInd()) {
+      if (adminDot) adminDot.classList.add('aktiv');
+      if (adminTxt) adminTxt.textContent = 'Administrator logget ind – kan skjule artikler';
+    } else {
+      if (loginLink) loginLink.style.display = '';
+    }
+
+    var aktivFilter = 'alle';
+    var visSkjulte = false;
+    var alleNyheder = [];
+
+    // Hent news-data.json
+    fetch('./news-data.json?v=' + Date.now())
+      .then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(data) {
+        alleNyheder = data.nyheder || [];
+        opdaterSidstTjekket(data._meta);
+        injectIBjaelke(alleNyheder);
+        renderListe(alleNyheder, aktivFilter, visSkjulte);
+      })
+      .catch(function() {
+        if (liste) liste.innerHTML =
+          '<div class="nr-tom-besked">Radar er klar – ingen data endnu.<br>' +
+          '<small>GitHub Actions kører første scan ved næste push til GitHub.</small></div>';
+        if (sidstEl) sidstEl.textContent = 'Ingen data endnu';
+      });
+
+    // Filter-knapper
+    var filterDiv = document.getElementById('nr-filter');
+    if (filterDiv) {
+      filterDiv.addEventListener('click', function(e) {
+        var btn = e.target.closest('.nr-filter-btn');
+        if (!btn) return;
+        filterDiv.querySelectorAll('.nr-filter-btn').forEach(function(b) {
+          b.classList.remove('aktiv');
+        });
+        btn.classList.add('aktiv');
+        aktivFilter = btn.dataset.filter || 'alle';
+        renderListe(alleNyheder, aktivFilter, visSkjulte);
+      });
+    }
+
+    // Vis-skjulte knap
+    var vsBtn = document.getElementById('nr-vis-skjulte-btn');
+    if (vsBtn) {
+      vsBtn.addEventListener('click', function() {
+        visSkjulte = !visSkjulte;
+        renderListe(alleNyheder, aktivFilter, visSkjulte);
+      });
+    }
+  }
+
+  // Kør efter DOM er klar
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRadar);
+  } else {
+    initRadar();
   }
 })();
 </script>

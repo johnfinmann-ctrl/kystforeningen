@@ -16,7 +16,7 @@
  * 8. Brugeren ser ny version
  */
 
-const CACHE_VERSION = 'kfd-v1.0.60';
+const CACHE_VERSION = 'kfd-v1.0.61';
 const CACHE_NAME    = CACHE_VERSION;
 
 const PRECACHE = [
@@ -28,6 +28,8 @@ const PRECACHE = [
   './js/app.js',
   './assets/landskab-aalerne.jpg',
   './manifest.json',
+  // news-data.json: network-first (opdateres hver 2. time)
+  // Undtaget fra precache, men cachet via stale-while-revalidate
 ];
 
 // ── Install: precache og skipWaiting straks ───────────────────
