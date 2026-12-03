@@ -268,7 +268,14 @@ body.gf-aktiv .page-luk-knap {
   display:flex; align-items:flex-start; gap:.6rem;
   transition:opacity .2s ease;
 }
-.nr-item.skjult { display:none; }
+.nr-item.nr-skjult-item { opacity:.45; }
+.nr-item.nr-fremhaevet-item {
+  border-left:3px solid #c8860a; background:#fffdf5;
+}
+.nr-fremhaevet-banner {
+  font-size:.68rem; font-weight:700; color:#c8860a;
+  letter-spacing:.04em; margin-bottom:.3rem;
+}
 .nr-item-indhold { flex:1; min-width:0; }
 .nr-item-meta {
   display:flex; gap:.5rem; align-items:center;
@@ -293,13 +300,27 @@ body.gf-aktiv .page-luk-knap {
 .nr-titel a { color:inherit; text-decoration:none; }
 .nr-titel a:hover { text-decoration:underline; }
 .nr-beskr { font-size:.78rem; color:var(--c-muted,#777); }
-.nr-skjul-btn {
-  font-size:.7rem; color:var(--c-muted,#999);
-  background:none; border:none; cursor:pointer;
-  padding:.2rem .4rem; border-radius:3px; white-space:nowrap;
-  flex-shrink:0; align-self:flex-start; margin-top:.1rem;
+/* Admin-panel pr. artikel */
+.nr-admin-panel {
+  display:flex; gap:.3rem; flex-wrap:wrap;
+  margin-top:.4rem; padding-top:.35rem;
+  border-top:1px solid rgba(0,0,0,.07);
 }
-.nr-skjul-btn:hover { background:rgba(0,0,0,.08); color:#333; }
+.nr-admin-btn {
+  font-size:.68rem; color:var(--c-muted,#777);
+  background:rgba(0,0,0,.04); border:1px solid rgba(0,0,0,.1);
+  cursor:pointer; padding:.2rem .5rem; border-radius:3px;
+  white-space:nowrap; font-family:inherit;
+  transition:background .15s;
+}
+.nr-admin-btn:hover { background:rgba(0,0,0,.12); color:#111; }
+.nr-sag-vælger {
+  font-size:.68rem; color:var(--c-muted,#777);
+  background:rgba(0,0,0,.04); border:1px solid rgba(0,0,0,.1);
+  cursor:pointer; padding:.2rem .4rem; border-radius:3px;
+  font-family:inherit;
+}
+.nr-skjul-btn { /* backwards compat */ }
 .nr-tom-besked {
   text-align:center; color:var(--c-muted,#999);
   font-size:.85rem; padding:1.5rem 0;
@@ -312,6 +333,32 @@ body.gf-aktiv .page-luk-knap {
   background:none; border:none; cursor:pointer;
   text-decoration:underline; padding:.25rem .5rem;
 }
+/* Kildestatus-panel */
+.nr-kilde-liste {
+  display:flex; flex-direction:column; gap:.3rem;
+  margin-top:.5rem; font-size:.78rem;
+}
+.nr-kilde-rad {
+  display:flex; align-items:center; gap:.5rem;
+  padding:.3rem .5rem; border-radius:4px;
+  background:rgba(0,0,0,.03);
+}
+.nr-kilde-ok  .nr-kilde-ikon { color:#2d7a3a; font-weight:700; }
+.nr-kilde-fejl .nr-kilde-ikon { color:#c0392b; font-weight:700; }
+.nr-kilde-navn { flex:1; font-weight:600; }
+.nr-kilde-tal  { color:var(--c-muted,#777); font-size:.7rem; white-space:nowrap; }
+.nr-kilde-fejltxt {
+  font-size:.68rem; color:#c0392b;
+  flex-basis:100%; margin-top:.1rem;
+}
+/* ── Havbølger – grafisk signatur ── */
+.kfd-wave {
+  display:block; width:100%; overflow:hidden;
+  line-height:0; /* fjern uønsket mellemrum under SVG */
+  flex-shrink:0;
+}
+.kfd-wave svg { display:block; width:100%; height:auto; }
+.kfd-wave-flip { transform:scaleY(-1); }
 /* Admin-indikator */
 .nr-admin-status {
   font-size:.72rem; color:var(--c-muted,#999);
@@ -363,7 +410,7 @@ body.gf-aktiv .page-luk-knap {
 <li><button class="nav-btn" data-page="gf">Dokumenter</button></li>
 <li><button class="nav-btn" data-page="hoeringssvar">Høringssvar</button></li>
 <li><button class="nav-btn" data-page="kontakt">Kontakt</button></li>
-<li><button class="nav-btn" data-page="radar" title="News Radar – automatisk nyhedsovervågning">📡 Radar</button></li>
+<li><button class="nav-btn" data-page="radar" title="Automatisk nyhedsovervågning">📡 Radar</button></li>
 <li><button class="nav-btn" data-page="medlem" style="margin-left:.5rem;background:rgba(200,164,90,.18);color:var(--c-gold);border-radius:3px;padding:.4rem .8rem;">Bliv medlem</button></li>
 <li><button aria-label="Installér appen på din enhed" class="nav-btn" id="nav-pwa-btn" style="display:none;">📲 Installér appen</button></li>
 </ul>
@@ -398,6 +445,13 @@ body.gf-aktiv .page-luk-knap {
 <div class="hero-scroll-chevron"></div>
 </button>
 </section>
+<!-- BØLGE: hero → intro -->
+<div aria-hidden="true" class="kfd-wave">
+  <svg viewBox="0 0 1440 54" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,32 C240,54 480,10 720,28 C960,46 1200,14 1440,32 L1440,54 L0,54 Z" fill="#f4f8fb" opacity="0.6"/>
+    <path d="M0,42 C200,22 440,52 720,38 C1000,24 1240,50 1440,42 L1440,54 L0,54 Z" fill="#f4f8fb"/>
+  </svg>
+</div>
 <!-- INTRO -->
 <section aria-labelledby="intro-h2" id="intro">
 <div class="mw-sm" style="padding: var(--sp-xl) var(--sp-md);">
@@ -413,6 +467,13 @@ body.gf-aktiv .page-luk-knap {
       </p>
 </div>
 </section>
+<!-- BØLGE: intro → mørkeblå sektion -->
+<div aria-hidden="true" class="kfd-wave">
+  <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,24 C360,48 720,0 1080,24 C1260,36 1360,20 1440,24 L1440,48 L0,48 Z" fill="#0d2233" opacity="0.55"/>
+    <path d="M0,34 C280,14 560,46 840,30 C1120,14 1300,42 1440,34 L1440,48 L0,48 Z" fill="#0d2233"/>
+  </svg>
+</div>
 <!-- MØRKEBLÅ SEKTION: OPLEV · FORSTÅ · BEVAR -->
 <section aria-label="Hvad vi tilbyder" class="dark-section">
 <div class="dark-section-hdr">
@@ -452,6 +513,13 @@ body.gf-aktiv .page-luk-knap {
 </div>
 </div>
 </section>
+<!-- BØLGE: mørkeblå → member-cta -->
+<div aria-hidden="true" class="kfd-wave kfd-wave-flip" style="margin-top:-2px;">
+  <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,24 C360,48 720,0 1080,24 C1260,36 1360,20 1440,24 L1440,48 L0,48 Z" fill="#0d2233" opacity="0.55"/>
+    <path d="M0,34 C280,14 560,46 840,30 C1120,14 1300,42 1440,34 L1440,48 L0,48 Z" fill="#0d2233"/>
+  </svg>
+</div>
 <!-- MEDLEMS-CTA -->
 <section aria-labelledby="cta-h2" class="member-cta">
 <div class="mw-xs">
@@ -690,7 +758,7 @@ body.gf-aktiv .page-luk-knap {
 <div class="sag-nyt-item">
 <span class="sag-nyt-dato">3. november 2026</span>
 <strong>DR Nyheder: Massivt pres mod kæmpesommerhuse til borgermøde</strong>
-<p>DR omtaler den lokale modstand mod planerne om store sommerhuse ved Dråby Strand og debatten på borgermødet den 2. november 2026. <a href="https://www.dr.dk/nyheder/indland/massivt-pres-mod-kaempesommerhuse-til-borgermoede-til-borgermoede-der-er-noget-muggent-ved-det" rel="noopener noreferrer" target="_blank">Læs artiklen hos DR Nyheder ↗</a></p>
+<p>DR omtaler den lokale modstand mod planerne om store sommerhuse ved Dråby Strand og debatten på borgermødet den 2. november 2026. <a href="https://www.dr.dk/nyheder/indland/massivt-pres-mod-kaempesommerhuse-til-borgermoede-der-er-noget-muggent-ved-det" rel="noopener noreferrer" target="_blank">Læs artiklen hos DR Nyheder ↗</a></p>
 </div>
 <div class="sag-nyt-item">
 <span class="sag-nyt-dato">2. november 2026</span>
@@ -1039,7 +1107,7 @@ body.gf-aktiv .page-luk-knap {
 <div class="sag-nyt-item">
   <span class="sag-nyt-dato">20. september 2026</span>
   <strong>Projektrapport: Recirkulering af næringsstoffer – spildevand og human gødning</strong>
-  <p>Grobunds Plancirkel har udarbejdet en teknisk rapport om kildesortering og lokal spildevandshåndtering i Grobund landsby. Rapporten dokumenterer den planlagte løsning med tørklosetter og roterende tromlereaktor, og konkluderer at løsningen er hygiejnisk forsvarlig, miljømæssigt bedre end konventionel kloakering og juridisk gangbar. Rapporten er udgivet via Åben Indsigt. <em>Se Dokumentarkiv → Projektrapporter.</em></p>
+  <p>Grobunds Plancirkel har udarbejdet en teknisk rapport om kildesortering og lokal spildevandshåndtering i Grobund landsby. Grobund påstår i sin egen rapport, at de foreslåede løsninger til spildevandshåndtering og anvendelse af human gødning er miljømæssigt forsvarlige og juridisk holdbare. Der er tale om Grobunds egen vurdering og ikke en dokumenteret, endelig myndighedsgodkendelse. Rapporten er offentliggjort via Åben Indsigt – dette er ikke udtryk for en kommunal godkendelse. <em>Se Dokumentarkiv → Projektrapporter.</em></p>
 </div>
 <div class="sag-nyt-item">
   <span class="sag-nyt-dato">August 2026</span>
@@ -1071,7 +1139,7 @@ body.gf-aktiv .page-luk-knap {
 <a class="presse-kort" href="https://aabendagsorden.syddjurs.dk" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
 <div class="presse-kilde" style="color:var(--c-ocean);">Åben Indsigt · Grobund Plancirkel · 20. september 2026</div>
 <div class="presse-overskrift">Recirkulering af næringsstoffer – kildesortering og lokal spildevandshåndtering i Grobund landsby</div>
-<div class="presse-beskr">Teknisk rapport (70 sider) udarbejdet af Grobunds Plancirkel. Dokumenterer planlagt løsning med tørklosetter og roterende tromlereaktor til behandling af human gødning og gråt vand. Konkluderer: hygiejnisk forsvarlig, miljømæssigt bedre end kloakering, juridisk gangbar. Rapporten er offentliggjort via Åben Indsigt, Syddjurs Kommunes aktinsigtsportal. <em>Type: Projektrapport · Ikke-officielt kommunalt dokument.</em></div>
+<div class="presse-beskr">Teknisk rapport (70 sider) udarbejdet af Grobunds Plancirkel. Dokumenterer planlagt løsning med tørklosetter og roterende tromlereaktor til behandling af human gødning og gråt vand. Grobund påstår i sin egen rapport, at de foreslåede løsninger til spildevandshåndtering og anvendelse af human gødning er miljømæssigt forsvarlige og juridisk holdbare. Der er tale om Grobunds egen vurdering og ikke en dokumenteret, endelig myndighedsgodkendelse. Rapporten er offentliggjort via Åben Indsigt – dette er ikke udtryk for en kommunal godkendelse. <em>Type: Projektrapport · Ikke-officielt kommunalt dokument.</em></div>
 <div class="presse-laes">Find rapporten via Åben Indsigt ↗</div>
 </a>
 <h4 style="margin-top:var(--sp-md);">Høringssvar</h4>
@@ -1115,7 +1183,7 @@ body.gf-aktiv .page-luk-knap {
 <a class="presse-kort" href="https://aabendagsorden.syddjurs.dk" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
 <div class="presse-kilde" style="color:var(--c-ocean);">Åben Indsigt · Syddjurs Kommune · Fra aktindsigt</div>
 <div class="presse-overskrift">Recirkulering af næringsstoffer – spildevandsrapport fra Grobund (september 2026)</div>
-<div class="presse-beskr">Teknisk rapport om kildesortering og lokal spildevandshåndtering i Grobund landsby, udarbej­det af Grobunds Plancirkel og offentliggjort via Syddjurs Kommunes aktinsigtsportal Åben Indsigt. Find rapporten ved at søge på "Grobund" eller "spildevand" i portalen. <em>Type: Projektrapport · Ikke-officielt kommunalt dokument.</em></div>
+<div class="presse-beskr">Teknisk rapport om kildesortering og lokal spildevandshåndtering i Grobund landsby, udarbej­det af Grobunds Plancirkel og offentliggjort via Syddjurs Kommunes aktinsigtsportal Åben Indsigt. Grobund påstår i sin egen rapport, at de foreslåede løsninger til spildevandshåndtering og anvendelse af human gødning er miljømæssigt forsvarlige og juridisk holdbare. Der er tale om Grobunds egen vurdering og ikke en dokumenteret, endelig myndighedsgodkendelse. Offentliggørelse via Åben Indsigt er ikke udtryk for en kommunal godkendelse. Find rapporten ved at søge på "Grobund" eller "spildevand" i portalen. <em>Type: Projektrapport · Ikke-officielt kommunalt dokument.</em></div>
 <div class="presse-laes">Søg i Åben Indsigt ↗</div>
 </a>
 <a class="presse-kort" href="https://www.syddjurs.dk/borger/natur-og-miljoe/aalerne" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
@@ -1497,6 +1565,13 @@ body.gf-aktiv .page-luk-knap {
 <span class="dl">👁</span>
 </a>
 </div>
+</div>
+<!-- BØLGE: separator over nyhedsbreve -->
+<div aria-hidden="true" class="kfd-wave" style="margin:var(--sp-md,1rem) -1.5rem 0; opacity:.35;">
+  <svg viewBox="0 0 1440 28" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,14 C240,28 480,0 720,14 C960,28 1200,4 1440,14 L1440,28 L0,28 Z" fill="#1a5a8c"/>
+    <path d="M0,20 C180,8 420,26 720,18 C1020,10 1260,24 1440,20 L1440,28 L0,28 Z" fill="#0d2233" opacity="0.6"/>
+  </svg>
 </div>
 <!-- NYHEDSBREVE -->
 <div class="dok-section">
@@ -2017,6 +2092,13 @@ body.gf-aktiv .page-luk-knap {
 </div>
 </div>
 </div>
+<!-- BØLGE: indhold → footer -->
+<div aria-hidden="true" class="kfd-wave">
+  <svg viewBox="0 0 1440 44" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,22 C320,44 640,0 960,22 C1120,33 1300,16 1440,22 L1440,44 L0,44 Z" fill="#0d2233" opacity="0.45"/>
+    <path d="M0,32 C200,12 480,44 760,28 C1040,12 1240,40 1440,32 L1440,44 L0,44 Z" fill="#0d2233"/>
+  </svg>
+</div>
 <!-- ════════════════════════════════════════════
      FOOTER
 ════════════════════════════════════════════ -->
@@ -2100,13 +2182,13 @@ body.gf-aktiv .page-luk-knap {
 </div>
 </div>
 <!-- ════════════════════════════════════════════
-     NEWS RADAR – tilføjet v1.0.61
+     AUTOMATISK NYHEDSOVERVÅGNING – v1.0.62
 ════════════════════════════════════════════ -->
 <div class="page" id="page-radar">
 <div class="page-hero">
 <div class="mw">
 <p class="section-label">Automatisk nyhedsovervågning</p>
-<h1 class="page-hero-title">News Radar</h1>
+<h1 class="page-hero-title">Nyheder og sagsovervågning</h1>
 </div>
 </div>
 <div class="page-body">
@@ -2114,18 +2196,18 @@ body.gf-aktiv .page-luk-knap {
 
 <div id="news-radar-panel">
   <div class="nr-header">
-    <span class="nr-badge">📡 News Radar V1.0</span>
+    <span class="nr-badge">📡 Automatisk overvågning</span>
     <span class="nr-sidst-tjekket" id="nr-sidst-txt">Henter status…</span>
   </div>
 
   <!-- Sagfilter -->
   <div class="nr-sag-filter" id="nr-filter">
     <button class="nr-filter-btn aktiv" data-filter="alle">Alle sager</button>
-    <button class="nr-filter-btn" data-filter="draby">Dråby</button>
+    <button class="nr-filter-btn" data-filter="draby">Dråby Strand</button>
     <button class="nr-filter-btn" data-filter="vosnaes">Vosnæs</button>
-    <button class="nr-filter-btn" data-filter="grobund">Grobund</button>
+    <button class="nr-filter-btn" data-filter="grobund">Grobund/Ålerne</button>
     <button class="nr-filter-btn" data-filter="hjelm">Hjelm Banke</button>
-    <button class="nr-filter-btn" data-filter="fjellerup">Fjellerup</button>
+    <button class="nr-filter-btn" data-filter="fjellerup">Fjellerup Strand</button>
   </div>
 
   <!-- Nyhedsliste -->
@@ -2143,25 +2225,30 @@ body.gf-aktiv .page-luk-knap {
   <!-- Admin-status -->
   <div class="nr-admin-status">
     <div class="nr-admin-dot" id="nr-admin-dot"></div>
-    <span id="nr-admin-txt">Skjul-funktion kræver administrator-login</span>
+    <span id="nr-admin-txt">Administratorfunktioner kræver login</span>
     <span id="nr-login-link" style="display:none;">
       · <a href="admin.html" style="color:var(--c-ocean,#1a5a8c);">Log ind som admin ↗</a>
     </span>
   </div>
+
+  <!-- Kildestatus (vises kun for admin) -->
+  <details class="nr-kilde-detaljer" style="margin-top:.8rem;">
+    <summary style="font-size:.78rem;cursor:pointer;color:var(--c-muted,#777);user-select:none;">
+      ▸ Kildestatus (sidst kontrolleret ved scan)
+    </summary>
+    <div class="nr-kilde-liste" id="nr-kilde-status-liste">
+      <em style="font-size:.75rem;color:var(--c-muted,#999);">Ingen kildedata endnu – scanner kører via GitHub Actions.</em>
+    </div>
+  </details>
 </div>
 
 <div style="margin-top:var(--sp-lg,2rem);padding:1rem 1.25rem;background:rgba(0,0,0,.04);border-radius:8px;font-size:.82rem;color:var(--c-muted,#777);">
-  <strong>Om News Radar</strong><br>
-  News Radar scanner automatisk DinAvis, Syddjurs Kommune, Åben Indsigt og DR Nyheder hver 2. time for artikler om foreningens fem aktive sager.
+  <strong>Om den automatiske overvågning</strong><br>
+  Hjemmesiden scanner automatisk 11 kilder hver 2. time for nyheder og officielle dokumenter om foreningens fem aktive sager:
+  DinAvis, Syddjurs Kommune, Norddjurs Kommune, Aarhus Kommune, Planklagenævnet,
+  Miljø- og Fødevareklagenævnet, Kystdirektoratet, Miljøstyrelsen, Åben Indsigt, DR Nyheder og TV2 Østjylland.
   Nye resultater tilføjes til listen og vises i nyhedsbjælken.
-  Administrator kan skjule irrelevante artikler – skjulte artikler forbliver i arkivet men vises ikke til besøgende.<br><br>
-  <strong>Kildestatus:</strong><br>
-  ✓ DinAvis.dk – HTML-søgning (automatisk, titler og links)<br>
-  ✓ Syddjurs Kommune – høringsoversigt (automatisk)<br>
-  ✓ Åben Indsigt – aktindsigtsportal (automatisk, begrænset)<br>
-  ✓ DR Nyheder – søgning (automatisk)<br>
-  ✗ Avisartiklers fulde indhold – kræver abonnement (manuelt)<br>
-  ✗ Hjelm Banke og Fjellerup – ingen kendte RSS/API-kilder endnu (manuelt)
+  Administrator kan skjule irrelevante artikler, fremhæve vigtige nyheder og flytte artikler til rette sag.
 </div>
 
 </div><!-- /mw -->
@@ -2665,7 +2752,7 @@ body.gf-aktiv .page-luk-knap {
 </script>
 
 <!-- ════════════════════════════════════════════
-     NEWS RADAR FRONTEND – v1.0.61
+     NEWS RADAR FRONTEND – v1.0.62
 ════════════════════════════════════════════ -->
 <script>
 (function() {
@@ -2673,11 +2760,11 @@ body.gf-aktiv .page-luk-knap {
 
   /* ── Sagnavne ── */
   var SAG_NAVNE = {
-    draby:     'Dråby',
+    draby:     'Dråby Strand',
     vosnaes:   'Vosnæs',
-    grobund:   'Grobund',
+    grobund:   'Grobund/Ålerne',
     hjelm:     'Hjelm Banke',
-    fjellerup: 'Fjellerup',
+    fjellerup: 'Fjellerup Strand',
     generelt:  'Generelt'
   };
 
@@ -2690,45 +2777,107 @@ body.gf-aktiv .page-luk-knap {
     rapport:   'Rapport'
   };
 
-  /* ── Lokalt gem/hent af skjulte artikler (pr. browser) ── */
+  /* ── Kildenavne (vises i kildestatus-panel) ── */
+  var KILDE_NAVNE = {
+    dinavis:          'Din Avis',
+    syddjurs:         'Syddjurs Kommune',
+    norddjurs:        'Norddjurs Kommune',
+    aarhus:           'Aarhus Kommune',
+    planklagenaevnet: 'Planklagenævnet',
+    mfkn:             'Miljø- og Fødevareklagenævnet',
+    kystdir:          'Kystdirektoratet',
+    mst:              'Miljøstyrelsen',
+    aaben_indsigt:    'Åben Indsigt',
+    dr:               'DR Nyheder',
+    tv2oj:            'TV2 Østjylland',
+    manuel:           'Manuel tilføjelse'
+  };
+
+  /* ── Admin: localStorage ── */
   function getSkjulte() {
-    try {
-      return JSON.parse(localStorage.getItem('nr_skjulte') || '{}');
-    } catch(e) { return {}; }
+    try { return JSON.parse(localStorage.getItem('nr_skjulte') || '{}'); }
+    catch(e) { return {}; }
   }
   function saveSkjulte(obj) {
     try { localStorage.setItem('nr_skjulte', JSON.stringify(obj)); } catch(e) {}
   }
+  function getFremhaevede() {
+    try { return JSON.parse(localStorage.getItem('nr_fremhaevede') || '{}'); }
+    catch(e) { return {}; }
+  }
+  function saveFremhaevede(obj) {
+    try { localStorage.setItem('nr_fremhaevede', JSON.stringify(obj)); } catch(e) {}
+  }
+  function getSagFlytninger() {
+    try { return JSON.parse(localStorage.getItem('nr_sag_flyt') || '{}'); }
+    catch(e) { return {}; }
+  }
+  function saveSagFlytninger(obj) {
+    try { localStorage.setItem('nr_sag_flyt', JSON.stringify(obj)); } catch(e) {}
+  }
   function erAdminLoggetInd() {
-    // Tjek om Supabase-session eksisterer (sættes af app.js/admin.html)
     try {
       return !!(localStorage.getItem('sb-session') || sessionStorage.getItem('nr_admin'));
     } catch(e) { return false; }
   }
 
   /* ── Render én nyhed ── */
-  function renderItem(nyhed, skjulte, visSkjulte) {
-    var erSkjult = skjulte[nyhed.id] === true;
+  function renderItem(nyhed, skjulte, fremhaevede, sagFlytninger, visSkjulte) {
+    var erSkjult    = !!(skjulte[nyhed.id]);
+    var erFremhaevet = !!(fremhaevede[nyhed.id]);
+    var aktuelSag   = sagFlytninger[nyhed.id] || nyhed.sag || 'generelt';
+
     if (erSkjult && !visSkjulte) return null;
 
     var div = document.createElement('div');
-    div.className = 'nr-item' + (erSkjult ? ' skjult' : '');
-    div.dataset.sag = nyhed.sag || 'generelt';
-    div.dataset.id = nyhed.id;
+    div.className = 'nr-item'
+      + (erSkjult ? ' nr-skjult-item' : '')
+      + (erFremhaevet ? ' nr-fremhaevet-item' : '');
+    div.dataset.sag = aktuelSag;
+    div.dataset.id  = nyhed.id;
 
-    var sagNavn = SAG_NAVNE[nyhed.sag] || nyhed.sag || '—';
+    var sagNavn   = SAG_NAVNE[aktuelSag] || aktuelSag || '—';
     var typeLabel = TYPE_LABELS[nyhed.type] || nyhed.type || '';
-    var datoTxt = nyhed.dato ? nyhed.dato.substring(0,10) : '';
-    var kildeKlass = 'nr-sag-tag sag-' + (nyhed.sag || 'generelt');
 
-    var adminKnap = '';
+    // Dato-visning: skelner dok-dato vs offentliggørelses-dato
+    var datoTxt = '';
+    if (nyhed.dato) {
+      var datoLabel = nyhed.dato_type === 'afgørelsesdato' ? 'Afgørelse' :
+                      nyhed.dato_type === 'offentliggjort' ? 'Offentliggjort' : '';
+      datoTxt = (datoLabel ? datoLabel + ': ' : '') + nyhed.dato.substring(0,10);
+      if (nyhed.dato_dok && nyhed.dato_pub && nyhed.dato_dok !== nyhed.dato_pub) {
+        datoTxt += ' (dok.: ' + nyhed.dato_dok.substring(0,10) + ')';
+      }
+    }
+
+    var kildeKlass = 'nr-sag-tag sag-' + aktuelSag;
+
+    // Admin-panel
+    var adminHtml = '';
     if (erAdminLoggetInd()) {
-      adminKnap = '<button class="nr-skjul-btn" data-id="' + nyhed.id + '" title="' +
-        (erSkjult ? 'Vis denne artikel' : 'Skjul for besøgende') + '">' +
-        (erSkjult ? '👁 Vis' : '🚫 Skjul') + '</button>';
+      var sagOptions = '';
+      Object.keys(SAG_NAVNE).forEach(function(k) {
+        sagOptions += '<option value="' + k + '"' +
+          (k === aktuelSag ? ' selected' : '') +
+          '>' + SAG_NAVNE[k] + '</option>';
+      });
+
+      adminHtml =
+        '<div class="nr-admin-panel">' +
+          '<button class="nr-admin-btn nr-skjul-btn" data-id="' + nyhed.id + '">' +
+            (erSkjult ? '👁 Vis' : '🚫 Skjul') +
+          '</button>' +
+          '<button class="nr-admin-btn nr-frem-btn" data-id="' + nyhed.id + '">' +
+            (erFremhaevet ? '★ Fremhævet' : '☆ Fremhæv') +
+          '</button>' +
+          '<select class="nr-sag-vælger" data-id="' + nyhed.id + '" title="Flyt til sag">' +
+            sagOptions +
+          '</select>' +
+        '</div>';
     }
 
     div.innerHTML =
+      (erFremhaevet ? '<div class="nr-fremhaevet-banner">★ Fremhævet af foreningen</div>' : '') +
       '<div class="nr-item-indhold">' +
         '<div class="nr-item-meta">' +
           '<span class="' + kildeKlass + '">' + sagNavn + '</span>' +
@@ -2737,14 +2886,21 @@ body.gf-aktiv .page-luk-knap {
         '</div>' +
         '<div class="nr-titel">' +
           (nyhed.url
-            ? '<a href="' + nyhed.url + '" rel="noopener" target="_blank">' + (nyhed.titel || '—') + ' ↗</a>'
-            : (nyhed.titel || '—')) +
+            ? '<a href="' + nyhed.url + '" rel="noopener" target="_blank">' +
+              escHtml(nyhed.titel || '—') + ' ↗</a>'
+            : escHtml(nyhed.titel || '—')) +
         '</div>' +
-        (nyhed.beskr ? '<div class="nr-beskr">' + nyhed.beskr + '</div>' : '') +
+        (nyhed.beskr ? '<div class="nr-beskr">' + escHtml(nyhed.beskr) + '</div>' : '') +
       '</div>' +
-      adminKnap;
+      adminHtml;
 
     return div;
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
 
   /* ── Opdater "sidst tjekket"-tekst ── */
@@ -2752,20 +2908,38 @@ body.gf-aktiv .page-luk-knap {
     var el = document.getElementById('nr-sidst-txt');
     if (!el) return;
     if (!meta || !meta.sidst_tjekket) {
-      el.textContent = 'Aldrig kørt endnu';
-      return;
+      el.textContent = 'Aldrig kørt endnu'; return;
     }
     var d = new Date(meta.sidst_tjekket);
     if (isNaN(d)) { el.textContent = meta.sidst_tjekket; return; }
-    var nu = new Date();
-    var diff = Math.round((nu - d) / 60000); // minutter
-    var tidStr;
-    if (diff < 2) tidStr = 'lige nu';
-    else if (diff < 60) tidStr = diff + ' min siden';
-    else if (diff < 24*60) tidStr = Math.round(diff/60) + ' timer siden';
-    else tidStr = Math.round(diff/1440) + ' dage siden';
-    el.textContent = 'Sidst tjekket: ' + tidStr +
-      ' (' + d.toLocaleDateString('da-DK', {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) + ')';
+    var nu   = new Date();
+    var diff = Math.round((nu - d) / 60000);
+    var tidStr = diff < 2 ? 'lige nu'
+      : diff < 60 ? diff + ' min siden'
+      : diff < 24*60 ? Math.round(diff/60) + ' timer siden'
+      : Math.round(diff/1440) + ' dage siden';
+    el.textContent = 'Sidst tjekket: ' + tidStr + ' ('
+      + d.toLocaleDateString('da-DK', {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) + ')';
+  }
+
+  /* ── Render kildestatus-panel ── */
+  function renderKildeStatus(meta) {
+    var panel = document.getElementById('nr-kilde-status-liste');
+    if (!panel) return;
+    if (!meta || !meta.kilde_status) {
+      panel.innerHTML = '<em>Kildestatus ikke tilgængelig endnu.</em>'; return;
+    }
+    var html = '';
+    Object.keys(meta.kilde_status).forEach(function(kid) {
+      var ks = meta.kilde_status[kid];
+      html += '<div class="nr-kilde-rad ' + (ks.ok ? 'nr-kilde-ok' : 'nr-kilde-fejl') + '">' +
+        '<span class="nr-kilde-ikon">' + (ks.ok ? '✓' : '✗') + '</span>' +
+        '<span class="nr-kilde-navn">' + escHtml(ks.navn || kid) + '</span>' +
+        '<span class="nr-kilde-tal">' + (ks.antal_fundet || 0) + ' fundet</span>' +
+        (ks.fejl ? '<span class="nr-kilde-fejltxt">' + escHtml(ks.fejl) + '</span>' : '') +
+        '</div>';
+    });
+    panel.innerHTML = html || '<em>Ingen kildedata endnu.</em>';
   }
 
   /* ── Render hele listen ── */
@@ -2774,35 +2948,63 @@ body.gf-aktiv .page-luk-knap {
     if (!liste) return;
     liste.innerHTML = '';
 
-    var skjulte = getSkjulte();
+    var skjulte     = getSkjulte();
+    var fremhaevede = getFremhaevede();
+    var sagFlytninger = getSagFlytninger();
     var vist = 0;
 
-    nyheder.forEach(function(n) {
-      if (aktivFilter !== 'alle' && n.sag !== aktivFilter) return;
-      var el = renderItem(n, skjulte, visSkjulte);
-      if (el) {
-        liste.appendChild(el);
-        vist++;
-      }
+    // Fremhævede øverst
+    var sorteret = nyheder.slice().sort(function(a, b) {
+      var af = !!(fremhaevede[a.id]);
+      var bf = !!(fremhaevede[b.id]);
+      if (af && !bf) return -1;
+      if (!af && bf) return 1;
+      return 0;
+    });
+
+    sorteret.forEach(function(n) {
+      var aktuelSag = sagFlytninger[n.id] || n.sag || 'generelt';
+      if (aktivFilter !== 'alle' && aktuelSag !== aktivFilter) return;
+      var el = renderItem(n, skjulte, fremhaevede, sagFlytninger, visSkjulte);
+      if (el) { liste.appendChild(el); vist++; }
     });
 
     if (vist === 0) {
       liste.innerHTML = '<div class="nr-tom-besked">Ingen nyheder under denne sag endnu.<br>' +
-        '<small>Radar kører automatisk hver 2. time via GitHub Actions.</small></div>';
+        '<small>Overvågning kører automatisk via GitHub Actions.</small></div>';
     }
 
-    // Skjul-knap-lyttere
+    // Event-lyttere: skjul
     liste.querySelectorAll('.nr-skjul-btn').forEach(function(btn) {
       btn.addEventListener('click', function() {
-        var id = btn.dataset.id;
         var sk = getSkjulte();
-        sk[id] = !sk[id];
+        sk[btn.dataset.id] = !sk[btn.dataset.id];
         saveSkjulte(sk);
         renderListe(nyheder, aktivFilter, visSkjulte);
       });
     });
 
-    // Vis-skjulte-knap
+    // Event-lyttere: fremhæv
+    liste.querySelectorAll('.nr-frem-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var fr = getFremhaevede();
+        fr[btn.dataset.id] = !fr[btn.dataset.id];
+        saveFremhaevede(fr);
+        renderListe(nyheder, aktivFilter, visSkjulte);
+      });
+    });
+
+    // Event-lyttere: flyt til sag
+    liste.querySelectorAll('.nr-sag-vælger').forEach(function(sel) {
+      sel.addEventListener('change', function() {
+        var sf = getSagFlytninger();
+        sf[sel.dataset.id] = sel.value;
+        saveSagFlytninger(sf);
+        renderListe(nyheder, aktivFilter, visSkjulte);
+      });
+    });
+
+    // Opdater vis-skjulte-knap
     var antalSkjulte = Object.values(getSkjulte()).filter(Boolean).length;
     var wrap = document.getElementById('nr-vis-skjulte-wrap');
     if (wrap) wrap.style.display = antalSkjulte > 0 ? '' : 'none';
@@ -2814,28 +3016,27 @@ body.gf-aktiv .page-luk-knap {
 
   /* ── Integrer i nyhedsbjælke ── */
   function injectIBjaelke(nyheder) {
-    // news-data.json nyheder tilgås fra bjælke-loopet via window.__nrNyheder
     window.__nrNyheder = nyheder;
   }
 
   /* ── Hoved-initialisering ── */
   function initRadar() {
-    var liste = document.getElementById('nr-liste');
-    var sidstEl = document.getElementById('nr-sidst-txt');
-    var adminDot = document.getElementById('nr-admin-dot');
-    var adminTxt = document.getElementById('nr-admin-txt');
+    var liste     = document.getElementById('nr-liste');
+    var sidstEl   = document.getElementById('nr-sidst-txt');
+    var adminDot  = document.getElementById('nr-admin-dot');
+    var adminTxt  = document.getElementById('nr-admin-txt');
     var loginLink = document.getElementById('nr-login-link');
 
     // Admin-status
     if (erAdminLoggetInd()) {
       if (adminDot) adminDot.classList.add('aktiv');
-      if (adminTxt) adminTxt.textContent = 'Administrator logget ind – kan skjule artikler';
+      if (adminTxt) adminTxt.textContent = 'Administrator logget ind – kan skjule, fremhæve og flytte artikler';
     } else {
       if (loginLink) loginLink.style.display = '';
     }
 
     var aktivFilter = 'alle';
-    var visSkjulte = false;
+    var visSkjulte  = false;
     var alleNyheder = [];
 
     // Hent news-data.json
@@ -2847,13 +3048,14 @@ body.gf-aktiv .page-luk-knap {
       .then(function(data) {
         alleNyheder = data.nyheder || [];
         opdaterSidstTjekket(data._meta);
+        renderKildeStatus(data._meta);
         injectIBjaelke(alleNyheder);
         renderListe(alleNyheder, aktivFilter, visSkjulte);
       })
       .catch(function() {
         if (liste) liste.innerHTML =
-          '<div class="nr-tom-besked">Radar er klar – ingen data endnu.<br>' +
-          '<small>GitHub Actions kører første scan ved næste push til GitHub.</small></div>';
+          '<div class="nr-tom-besked">Overvågning er klar – ingen data endnu.<br>' +
+          '<small>Automatisk scan starter ved næste push til GitHub.</small></div>';
         if (sidstEl) sidstEl.textContent = 'Ingen data endnu';
       });
 
@@ -2863,9 +3065,7 @@ body.gf-aktiv .page-luk-knap {
       filterDiv.addEventListener('click', function(e) {
         var btn = e.target.closest('.nr-filter-btn');
         if (!btn) return;
-        filterDiv.querySelectorAll('.nr-filter-btn').forEach(function(b) {
-          b.classList.remove('aktiv');
-        });
+        filterDiv.querySelectorAll('.nr-filter-btn').forEach(function(b) { b.classList.remove('aktiv'); });
         btn.classList.add('aktiv');
         aktivFilter = btn.dataset.filter || 'alle';
         renderListe(alleNyheder, aktivFilter, visSkjulte);
@@ -2885,9 +3085,7 @@ body.gf-aktiv .page-luk-knap {
   // Kør efter DOM er klar
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', initRadar);
-  } else {
-    initRadar();
-  }
+  } else { initRadar(); }
 })();
 </script>
 </body>
