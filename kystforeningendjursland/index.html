@@ -1,0 +1,3092 @@
+<!DOCTYPE html>
+
+<html lang="da">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kystforeningen Djursland – Bevar Djurslands kyster</title>
+<meta content="Kystforeningen Djursland – Kystforeningen der bevarer Djurslands kyster, natur og rekreative kystområder. Aktive sager: Dråby Strand, Vosnæs, Hjelm Banke, Fjellerup Strand og Grobund/Ålerne." name="description"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://kystforeningendjursland.dk/" rel="canonical"/>
+<link href="./assets/icons/icon-192.png" rel="icon" type="image/png"/>
+<meta content="#0d2233" name="theme-color"/>
+<link href="./manifest.json" rel="manifest"/>
+<link href="./assets/icons/icon-192.png" rel="apple-touch-icon"/>
+<meta content="yes" name="apple-mobile-web-app-capable"/>
+<meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/>
+<meta content="Kystforeningen" name="apple-mobile-web-app-title"/>
+<meta content="Kystforeningen Djursland" property="og:title"/>
+<meta content="Kystforeningen Djursland bevarer Djurslands kyster, natur og rekreative kystområder gennem folkeoplysning, fællesskab og konkrete aktiviteter." property="og:description"/>
+<meta content="https://kystforeningendjursland.dk/assets/landskab-aalerne.jpg" property="og:image"/>
+<meta content="https://kystforeningendjursland.dk/" property="og:url"/>
+<meta content="website" property="og:type"/>
+<meta content="da_DK" property="og:locale"/>
+<meta content="Kystforeningen Djursland" property="og:site_name"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "Kystforeningen Djursland",
+  "alternateName": "Kystforeningen",
+  "url": "https://kystforeningendjursland.dk/"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Kystforeningen Djursland",
+  "alternateName": "Kystforeningen",
+  "url": "https://kystforeningendjursland.dk/",
+  "logo": "https://kystforeningendjursland.dk/assets/icons/icon-512.png",
+  "description": "Kystforeningen Djursland er en åben, partipolitisk uafhængig forening, der samler borgere om bevarelsen af Djurslands kystlandskaber, natur og rekreative områder.",
+  "areaServed": {
+    "@type": "Place",
+    "name": "Djursland"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "info@kystforeningendj.dk",
+    "contactType": "customer service"
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&amp;family=Source+Sans+3:wght@300;400;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link href="css/styles.css" rel="stylesheet"/>
+
+<!-- INLINE: Nyhedsbjælke + vedtægt-luk CSS – tilføjet v1.0.46 -->
+<style>
+/* ── Nyhedsbjælke ── */
+#nyheds-bjaelke {
+  position:fixed; bottom:0; left:0; right:0;
+  z-index:390;
+  background:#0d2a1a;
+  border-top:2px solid rgba(200,164,90,.5);
+  display:flex; align-items:center; min-height:52px;
+  padding:0 .75rem; font-family:'Source Sans 3',sans-serif;
+  font-size:.84rem; color:rgba(255,255,255,.92);
+  box-shadow:0 -2px 12px rgba(0,0,0,.35);
+  transition:opacity .25s ease;
+}
+#nyheds-bjaelke.nb-skjult { display:none; }
+.nb-label {
+  font-size:.7rem; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; color:rgba(200,164,90,.85);
+  white-space:nowrap; margin-right:.6rem; flex-shrink:0;
+}
+.nb-indhold {
+  flex:1; overflow:hidden; min-width:0;
+  transition:opacity .3s ease;
+}
+.nb-sag {
+  display:inline-block; font-size:.74rem; font-weight:700;
+  letter-spacing:.05em; text-transform:uppercase;
+  color:rgba(200,164,90,.7); margin-right:.45rem; white-space:nowrap;
+}
+.nb-sep { color:rgba(255,255,255,.25); margin:0 .3rem; }
+.nb-link {
+  color:rgba(255,255,255,.92); text-decoration:none;
+  font-weight:600;
+}
+.nb-link:hover { text-decoration:underline; color:#fff; }
+.nb-dato {
+  font-size:.74rem; color:rgba(255,255,255,.45);
+  margin-left:.5rem; white-space:nowrap;
+}
+.nb-knapper {
+  display:flex; align-items:center; gap:.35rem;
+  flex-shrink:0; margin-left:.5rem;
+}
+.nb-pause-btn,.nb-luk-btn {
+  background:none; border:1px solid rgba(255,255,255,.18);
+  color:rgba(255,255,255,.65); cursor:pointer;
+  border-radius:3px; padding:.18rem .45rem; font-size:.8rem;
+  line-height:1; transition:background .15s;
+}
+.nb-pause-btn:hover,.nb-luk-btn:hover {
+  background:rgba(255,255,255,.12); color:#fff;
+}
+.nb-prikker {
+  display:flex; gap:.3rem; align-items:center; margin-left:.5rem;
+}
+.nb-prik {
+  width:5px; height:5px; border-radius:50%;
+  background:rgba(255,255,255,.2); transition:background .2s;
+}
+.nb-prik.aktiv { background:rgba(200,164,90,.8); }
+@media (max-width:480px) {
+  .nb-dato,.nb-prikker,.nb-sag,.nb-sep { display:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .nb-indhold { transition:none; }
+}
+
+/* ── Dokumenter-side: luk-knap (vedtægt / page-gf) ── */
+#page-gf { position:relative; }
+.page-luk-knap {
+  position:fixed;
+  top:calc(env(safe-area-inset-top,0px) + 68px);
+  right:max(16px,env(safe-area-inset-right,0px));
+  z-index:210;
+  display:none;
+  width:40px; height:40px;
+  background:rgba(255,255,255,.92);
+  border:1.5px solid rgba(0,0,0,.12);
+  border-radius:50%;
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+  cursor:pointer;
+  font-size:1.1rem; line-height:1;
+  color:#333;
+  align-items:center; justify-content:center;
+  transition:background .15s, transform .15s;
+}
+.page-luk-knap:hover {
+  background:#fff;
+  transform:scale(1.08);
+}
+#page-gf.active ~ * .page-luk-knap,
+#page-gf.active .page-luk-knap {
+  display:flex;
+}
+/* Vis kun når page-gf er aktiv */
+body.gf-aktiv .page-luk-knap {
+  display:flex;
+}
+@media (max-width:600px) {
+  .page-luk-knap {
+    top:calc(env(safe-area-inset-top,0px) + 60px);
+    right:max(12px,env(safe-area-inset-right,0px));
+    width:36px; height:36px;
+    font-size:1rem;
+  }
+}
+
+/* ── PDF-viewer overlay (inde på siden) ── */
+#pdf-viewer-overlay {
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:500;
+  background:#1a1a1a;
+  flex-direction:column;
+}
+#pdf-viewer-overlay.aktiv { display:flex; }
+#pdf-viewer-topbar {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:.6rem max(16px,env(safe-area-inset-left,0px)) .6rem max(16px,env(safe-area-inset-right,0px));
+  background:#111;
+  border-bottom:1px solid rgba(255,255,255,.1);
+  min-height:52px;
+  flex-shrink:0;
+  padding-top:calc(.6rem + env(safe-area-inset-top,0px));
+}
+#pdf-viewer-titel {
+  font-size:.9rem; font-weight:600; color:#fff;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  flex:1; min-width:0; padding-right:1rem;
+}
+#pdf-viewer-dl {
+  display:inline-flex; align-items:center; gap:.35rem;
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.2);
+  color:#fff; text-decoration:none; border-radius:4px;
+  padding:.35rem .75rem; font-size:.82rem; font-weight:600;
+  flex-shrink:0; white-space:nowrap;
+  transition:background .15s;
+}
+#pdf-viewer-dl:hover { background:rgba(255,255,255,.18); }
+#pdf-viewer-luk {
+  display:flex; align-items:center; justify-content:center;
+  width:40px; height:40px; flex-shrink:0;
+  background:rgba(255,255,255,.12);
+  border:1.5px solid rgba(255,255,255,.25);
+  border-radius:50%;
+  color:#fff; font-size:1.1rem; cursor:pointer;
+  margin-left:.75rem;
+  transition:background .15s, transform .15s;
+}
+#pdf-viewer-luk:hover { background:rgba(255,255,255,.25); transform:scale(1.08); }
+#pdf-viewer-frame {
+  flex:1; border:none; width:100%; height:100%;
+  background:#fff;
+}
+#pdf-viewer-fallback {
+  display:none;
+  flex:1; align-items:center; justify-content:center;
+  flex-direction:column; gap:1rem; color:#fff; text-align:center;
+  padding:2rem;
+}
+#pdf-viewer-fallback p { font-size:.95rem; color:rgba(255,255,255,.7); }
+@media (max-width:600px) {
+  #pdf-viewer-topbar { min-height:48px; }
+  #pdf-viewer-dl span.dl-tekst { display:none; }
+  #pdf-viewer-dl::before { content:'⬇'; }
+}
+
+/* ── News Radar – tilføjet v1.0.61 ── */
+#news-radar-panel {
+  background:var(--c-surface,#f5f5f0);
+  border:1px solid rgba(0,0,0,.1);
+  border-radius:8px;
+  padding:1rem 1.25rem;
+  margin:var(--sp-md,1rem) 0;
+  font-family:'Source Sans 3',sans-serif;
+}
+.nr-header {
+  display:flex; align-items:center; gap:.6rem;
+  margin-bottom:.75rem; flex-wrap:wrap;
+}
+.nr-badge {
+  background:#0d2233; color:#c8a45a;
+  font-size:.7rem; font-weight:700; letter-spacing:.08em;
+  text-transform:uppercase; padding:.2rem .55rem;
+  border-radius:4px; white-space:nowrap;
+}
+.nr-sidst-tjekket {
+  font-size:.78rem; color:var(--c-muted,#777);
+  margin-left:auto;
+}
+.nr-sag-filter {
+  display:flex; gap:.4rem; flex-wrap:wrap; margin-bottom:.75rem;
+}
+.nr-filter-btn {
+  font-size:.74rem; padding:.25rem .6rem; border-radius:20px;
+  border:1px solid rgba(0,0,0,.15); background:transparent;
+  cursor:pointer; font-family:inherit; transition:all .15s ease;
+}
+.nr-filter-btn.aktiv, .nr-filter-btn:hover {
+  background:#0d2233; color:#fff; border-color:#0d2233;
+}
+.nr-liste { display:flex; flex-direction:column; gap:.6rem; }
+.nr-item {
+  background:#fff; border:1px solid rgba(0,0,0,.08);
+  border-radius:6px; padding:.65rem .9rem;
+  display:flex; align-items:flex-start; gap:.6rem;
+  transition:opacity .2s ease;
+}
+.nr-item.nr-skjult-item { opacity:.45; }
+.nr-item.nr-fremhaevet-item {
+  border-left:3px solid #c8860a; background:#fffdf5;
+}
+.nr-fremhaevet-banner {
+  font-size:.68rem; font-weight:700; color:#c8860a;
+  letter-spacing:.04em; margin-bottom:.3rem;
+}
+.nr-item-indhold { flex:1; min-width:0; }
+.nr-item-meta {
+  display:flex; gap:.5rem; align-items:center;
+  flex-wrap:wrap; margin-bottom:.2rem;
+}
+.nr-sag-tag {
+  font-size:.68rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.05em; padding:.1rem .4rem; border-radius:3px;
+  background:var(--c-ocean,#1a5a8c); color:#fff;
+}
+.nr-sag-tag.sag-grobund { background:#2d5a3d; }
+.nr-sag-tag.sag-vosnaes { background:#1a3a5c; }
+.nr-sag-tag.sag-draby   { background:#5a3a1a; }
+.nr-sag-tag.sag-hjelm   { background:#3a1a5a; }
+.nr-sag-tag.sag-fjellerup { background:#1a5a4a; }
+.nr-type-tag {
+  font-size:.65rem; color:var(--c-muted,#777);
+  background:rgba(0,0,0,.06); padding:.1rem .35rem; border-radius:3px;
+}
+.nr-dato { font-size:.72rem; color:var(--c-muted,#777); }
+.nr-titel { font-size:.88rem; font-weight:600; margin-bottom:.15rem; }
+.nr-titel a { color:inherit; text-decoration:none; }
+.nr-titel a:hover { text-decoration:underline; }
+.nr-beskr { font-size:.78rem; color:var(--c-muted,#777); }
+/* Admin-panel pr. artikel */
+.nr-admin-panel {
+  display:flex; gap:.3rem; flex-wrap:wrap;
+  margin-top:.4rem; padding-top:.35rem;
+  border-top:1px solid rgba(0,0,0,.07);
+}
+.nr-admin-btn {
+  font-size:.68rem; color:var(--c-muted,#777);
+  background:rgba(0,0,0,.04); border:1px solid rgba(0,0,0,.1);
+  cursor:pointer; padding:.2rem .5rem; border-radius:3px;
+  white-space:nowrap; font-family:inherit;
+  transition:background .15s;
+}
+.nr-admin-btn:hover { background:rgba(0,0,0,.12); color:#111; }
+.nr-sag-vælger {
+  font-size:.68rem; color:var(--c-muted,#777);
+  background:rgba(0,0,0,.04); border:1px solid rgba(0,0,0,.1);
+  cursor:pointer; padding:.2rem .4rem; border-radius:3px;
+  font-family:inherit;
+}
+.nr-skjul-btn { /* backwards compat */ }
+.nr-tom-besked {
+  text-align:center; color:var(--c-muted,#999);
+  font-size:.85rem; padding:1.5rem 0;
+}
+.nr-vis-skjulte-wrap {
+  text-align:center; margin-top:.5rem;
+}
+.nr-vis-skjulte-btn {
+  font-size:.78rem; color:var(--c-ocean,#1a5a8c);
+  background:none; border:none; cursor:pointer;
+  text-decoration:underline; padding:.25rem .5rem;
+}
+/* Kildestatus-panel */
+.nr-kilde-liste {
+  display:flex; flex-direction:column; gap:.3rem;
+  margin-top:.5rem; font-size:.78rem;
+}
+.nr-kilde-rad {
+  display:flex; align-items:center; gap:.5rem;
+  padding:.3rem .5rem; border-radius:4px;
+  background:rgba(0,0,0,.03);
+}
+.nr-kilde-ok  .nr-kilde-ikon { color:#2d7a3a; font-weight:700; }
+.nr-kilde-fejl .nr-kilde-ikon { color:#c0392b; font-weight:700; }
+.nr-kilde-navn { flex:1; font-weight:600; }
+.nr-kilde-tal  { color:var(--c-muted,#777); font-size:.7rem; white-space:nowrap; }
+.nr-kilde-fejltxt {
+  font-size:.68rem; color:#c0392b;
+  flex-basis:100%; margin-top:.1rem;
+}
+/* ── Havbølger – grafisk signatur ── */
+.kfd-wave {
+  display:block; width:100%; overflow:hidden;
+  line-height:0; /* fjern uønsket mellemrum under SVG */
+  flex-shrink:0;
+}
+.kfd-wave svg { display:block; width:100%; height:auto; }
+.kfd-wave-flip { transform:scaleY(-1); }
+/* Admin-indikator */
+.nr-admin-status {
+  font-size:.72rem; color:var(--c-muted,#999);
+  margin-top:.6rem; padding-top:.5rem;
+  border-top:1px solid rgba(0,0,0,.07);
+  display:flex; align-items:center; gap:.4rem; flex-wrap:wrap;
+}
+.nr-admin-dot {
+  width:7px; height:7px; border-radius:50%;
+  background:#ccc; flex-shrink:0;
+}
+.nr-admin-dot.aktiv { background:#4caf50; }
+</style>
+</head>
+<body>
+<!-- UPDATE BANNER -->
+<div aria-live="polite" id="update-banner" role="alert" style="display:none;">
+  🔄 En ny version er klar –
+  <button class="btn btn-sm btn-navy" id="update-now" style="padding:.3rem .8rem;margin-left:.4rem;">Opdater nu</button>
+</div>
+<!-- PDF-VIEWER OVERLAY – tilføjet v1.0.48 -->
+<div aria-label="PDF-visning" id="pdf-viewer-overlay" role="dialog">
+  <div id="pdf-viewer-topbar">
+    <span id="pdf-viewer-titel">Dokument</span>
+    <a download="" href="#" id="pdf-viewer-dl" title="Download PDF">⬇ <span class="dl-tekst">Download</span></a>
+    <button aria-label="Luk PDF-visning og gå tilbage til Dokumenter" id="pdf-viewer-luk" title="Luk PDF-visning">✕</button>
+  </div>
+  <iframe id="pdf-viewer-frame" src="" title="PDF-visning"></iframe>
+  <div id="pdf-viewer-fallback">
+    <p>PDF-visning understøttes ikke i denne browser.</p>
+    <a href="#" id="pdf-viewer-fallback-dl" style="color:#c8a45a;font-weight:600;">⬇ Download PDF i stedet</a>
+  </div>
+</div>
+<!-- DEBUG BAR (kun DEBUG_MODE = true) -->
+<div aria-hidden="true" id="config-warn" style="display:none;"></div>
+<!-- ════════════════════════════════════════════
+     NAVIGATION
+════════════════════════════════════════════ -->
+<nav aria-label="Primær navigation" id="nav" role="navigation">
+<div class="nav-inner">
+<a aria-label="Kystforeningen Djursland – forside" class="nav-logo" href="#" id="nav-logo">
+      🌊 Kystforeningen Djursland
+    </a>
+<ul id="nav-links" role="list">
+<li><button class="nav-btn" data-page="forside">Forside</button></li>
+<li><button class="nav-btn" data-page="om">Om foreningen</button></li>
+<li><button class="nav-btn" data-page="sager">Aktuelle sager</button></li>
+<li><button class="nav-btn" data-page="bestyrelse">Bestyrelse</button></li>
+<li><button class="nav-btn" data-page="gf">Dokumenter</button></li>
+<li><button class="nav-btn" data-page="hoeringssvar">Høringssvar</button></li>
+<li><button class="nav-btn" data-page="kontakt">Kontakt</button></li>
+<li><button class="nav-btn" data-page="radar" title="Automatisk nyhedsovervågning">📡 Radar</button></li>
+<li><button class="nav-btn" data-page="medlem" style="margin-left:.5rem;background:rgba(200,164,90,.18);color:var(--c-gold);border-radius:3px;padding:.4rem .8rem;">Bliv medlem</button></li>
+<li><button aria-label="Installér appen på din enhed" class="nav-btn" id="nav-pwa-btn" style="display:none;">📲 Installér appen</button></li>
+</ul>
+<button aria-expanded="false" aria-label="Åbn menu" class="hamburger" id="hamburger">
+<span></span><span></span><span></span>
+</button>
+</div>
+</nav>
+<!-- ════════════════════════════════════════════
+     FORSIDE
+════════════════════════════════════════════ -->
+<div class="page active" id="page-forside">
+<!-- HERO -->
+<section aria-labelledby="hero-h1" class="hero">
+<div aria-label="Udsigt over kystlandskabet på Djursland" class="hero-bg" role="img"></div>
+<div class="hero-overlay"></div>
+<div class="hero-content mw">
+<p class="hero-eyebrow">Uafhængig forening · Djursland</p>
+<h1 class="hero-title" id="hero-h1">
+<span>Kystforeningen</span>
+<span>Djursland</span>
+</h1>
+<p class="hero-sub">For vores kyst, natur og lokalsamfund</p>
+<div class="hero-cta">
+<button class="btn btn-primary btn-lg" data-goto="sager">
+          Se aktuelle sager <span class="arrow">→</span>
+</button>
+</div>
+</div>
+<button aria-label="Scroll ned" class="hero-scroll-hint" id="hero-scroll">
+<span>Scroll</span>
+<div class="hero-scroll-chevron"></div>
+</button>
+</section>
+<!-- BØLGE: hero → intro -->
+<div aria-hidden="true" class="kfd-wave">
+  <svg viewBox="0 0 1440 54" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,32 C240,54 480,10 720,28 C960,46 1200,14 1440,32 L1440,54 L0,54 Z" fill="#f4f8fb" opacity="0.6"/>
+    <path d="M0,42 C200,22 440,52 720,38 C1000,24 1240,50 1440,42 L1440,54 L0,54 Z" fill="#f4f8fb"/>
+  </svg>
+</div>
+<!-- INTRO -->
+<section aria-labelledby="intro-h2" id="intro">
+<div class="mw-sm" style="padding: var(--sp-xl) var(--sp-md);">
+<p class="section-label">Om foreningen</p>
+<h2 class="intro-statement" id="intro-h2">
+        Kysten er vores<br/>fælles landskab
+      </h2>
+<div class="section-rule"></div>
+<p class="intro-text">
+        Kystforeningen Djursland er en åben, partipolitisk uafhængig forening.
+        Vi samler borgere om bevarelsen af Djurslands kystlandskaber, natur og rekreative områder
+        gennem viden, fællesskab og konkrete aktiviteter.
+      </p>
+</div>
+</section>
+<!-- BØLGE: intro → mørkeblå sektion -->
+<div aria-hidden="true" class="kfd-wave">
+  <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,24 C360,48 720,0 1080,24 C1260,36 1360,20 1440,24 L1440,48 L0,48 Z" fill="#0d2233" opacity="0.55"/>
+    <path d="M0,34 C280,14 560,46 840,30 C1120,14 1300,42 1440,34 L1440,48 L0,48 Z" fill="#0d2233"/>
+  </svg>
+</div>
+<!-- MØRKEBLÅ SEKTION: OPLEV · FORSTÅ · BEVAR -->
+<section aria-label="Hvad vi tilbyder" class="dark-section">
+<div class="dark-section-hdr">
+<p class="section-label">Kystforeningen Djursland</p>
+<div class="dark-tagline">OPLEV · FORSTÅ · BEVAR</div>
+</div>
+<div class="dark-frames">
+<div aria-label="Læs om natur og kyst" class="dark-frame" data-goto="om" role="button" tabindex="0">
+<div class="dark-frame-body">
+<div class="dark-frame-num">01</div>
+<div class="dark-frame-title">Natur<br/>&amp; kyst</div>
+<div class="dark-frame-text">
+            Naturformidling og viden om Djurslands kystlandskaber, biodiversitet og havmiljø.
+          </div>
+<div class="dark-frame-arrow">Læs mere</div>
+</div>
+</div>
+<div aria-label="Aktuelle sager" class="dark-frame" data-goto="sager" role="button" tabindex="0">
+<div class="dark-frame-body">
+<div class="dark-frame-num">02</div>
+<div class="dark-frame-title">Aktuelle<br/>sager</div>
+<div class="dark-frame-text">
+            Vi følger og formidler udviklingen langs Djurslands kyster og naturområder.
+          </div>
+<div class="dark-frame-arrow">Se sager</div>
+</div>
+</div>
+<div aria-label="Høringssvar og indsigelser" class="dark-frame" data-goto="hoeringssvar" role="button" tabindex="0">
+<div class="dark-frame-body">
+<div class="dark-frame-num">03</div>
+<div class="dark-frame-title">Høringssvar<br/>&amp; indsigelser</div>
+<div class="dark-frame-text">
+            Se foreningens høringssvar og indsigelser til kommunale planprocesser.
+          </div>
+<div class="dark-frame-arrow">Se høringssvar</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BØLGE: mørkeblå → member-cta -->
+<div aria-hidden="true" class="kfd-wave kfd-wave-flip" style="margin-top:-2px;">
+  <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,24 C360,48 720,0 1080,24 C1260,36 1360,20 1440,24 L1440,48 L0,48 Z" fill="#0d2233" opacity="0.55"/>
+    <path d="M0,34 C280,14 560,46 840,30 C1120,14 1300,42 1440,34 L1440,48 L0,48 Z" fill="#0d2233"/>
+  </svg>
+</div>
+<!-- MEDLEMS-CTA -->
+<section aria-labelledby="cta-h2" class="member-cta">
+<div class="mw-xs">
+<p class="section-label">Støt bevarelsen</p>
+<h2 class="member-cta-title" id="cta-h2">
+        Bliv en del<br/>af fællesskabet
+      </h2>
+<p class="member-cta-text">
+        Alle kan melde sig ind – uanset bopæl.
+        Dit medlemskab støtter foreningens arbejde for naturen og kystlandskabet.
+      </p>
+<button class="btn btn-gold btn-lg" data-goto="medlem">
+        Bliv medlem <span class="arrow">→</span>
+</button>
+</div>
+</section>
+<!-- PWA INSTALL – tilføjet v1.0.54 -->
+<section aria-labelledby="pwa-h2" class="pwa-install-sektion" id="pwa-install-sektion" style="display:none;">
+<div class="mw-xs" style="text-align:center;padding:2rem 1rem;">
+<p class="section-label">App</p>
+<h2 id="pwa-h2" style="font-size:1.5rem;margin-bottom:.75rem;">Installér appen</h2>
+<p style="color:var(--c-muted);margin-bottom:1.25rem;font-size:.95rem;">Få hurtig adgang til Kystforeningen Djursland – som app på din telefon, tablet eller computer.</p>
+<div id="pwa-install-chrome" style="display:none;">
+<button class="btn btn-gold" id="pwa-install-btn" style="margin-bottom:.75rem;">📲 Installér appen</button>
+<p style="font-size:.8rem;color:var(--c-muted);">Fungerer på Android, Windows og Mac (Chrome/Edge)</p>
+</div>
+<div id="pwa-install-ios" style="display:none;background:rgba(0,0,0,.04);border-radius:8px;padding:1rem;text-align:left;font-size:.88rem;line-height:1.7;">
+<strong>iPhone og iPad:</strong>
+<ol style="margin:.5rem 0 0 1.2rem;padding:0;">
+<li>Tryk på <strong>Del-ikonet</strong> <span aria-hidden="true">⎙</span> i Safari (bunden af skærmen)</li>
+<li>Vælg <strong>"Føj til hjemmeskærm"</strong></li>
+<li>Tryk <strong>"Tilføj"</strong></li>
+</ol>
+<p style="margin-top:.5rem;font-size:.78rem;color:var(--c-muted);">Kræver Safari-browseren. Chrome på iOS understøtter ikke installation.</p>
+</div>
+<div id="pwa-install-unsupported" style="display:none;">
+<p style="font-size:.88rem;color:var(--c-muted);">Din browser understøtter ikke app-installation. Prøv Chrome, Edge eller Safari.</p>
+</div>
+</div>
+</section>
+</div><!-- /page-forside -->
+<!-- ════════════════════════════════════════════
+     OM FORENINGEN
+════════════════════════════════════════════ -->
+<div class="page" id="page-om">
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Hvem er vi</p>
+<h1 class="page-hero-title">Om foreningen</h1>
+</div>
+</div>
+<div class="page-body">
+<div class="mw">
+<p style="max-width:640px;font-size:1rem;color:var(--c-stone);line-height:1.8;margin-bottom:var(--sp-lg);">
+        Kystforeningen Djursland er en partipolitisk uafhængig forening.
+        Vi arbejder for bevarelse af naturværdier, kystlandskaber og rekreative muligheder
+        på Djursland — gennem oplysning, aktiviteter og åben dialog med borgerne.
+      </p>
+<div style="background:var(--c-cream);padding:var(--sp-md) var(--sp-lg);margin-bottom:var(--sp-xl);border-left:3px solid var(--c-gold);max-width:440px;">
+<div style="font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;color:var(--c-gold);font-weight:700;margin-bottom:.6rem;">Stamoplysninger</div>
+<div style="font-size:.88rem;color:var(--c-ink);line-height:1.9;">
+<strong>CVR:</strong> 44995514<br/>
+<strong>Adresse:</strong> Langagervej 5, 8400 Ebeltoft<br/>
+<strong>Hjemsted:</strong> Syddjurs Kommune<br/>
+<strong>Stiftet:</strong> 25. juli 2024<br/>
+<strong>Reg.nr.:</strong> 8117 &nbsp;·&nbsp; <strong>Kontonr.:</strong> 1764734 <button class="kopi-btn" data-kopi="8117 / 1764734" title="Kopiér bankoplysninger" type="button">📋</button>
+        </div>
+</div>
+<div class="om-pillars">
+<div class="om-pillar">
+<div class="om-pillar-icon">🎯</div>
+<h4>Formål</h4>
+<p>Bevare naturen og kystlandskaberne til glæde for nuværende og kommende generationer.</p>
+</div>
+<div class="om-pillar">
+<div class="om-pillar-icon">📚</div>
+<h4>Folkeoplysning</h4>
+<p>Foredrag, vandringer, borgermøder og formidling af viden om natur, miljø og planlægning.</p>
+</div>
+<div class="om-pillar">
+<div class="om-pillar-icon">👥</div>
+<h4>Fællesskab</h4>
+<p>Åben for alle borgere. Stemmeret og indflydelse på generalforsamlingen.</p>
+</div>
+<div class="om-pillar">
+<div class="om-pillar-icon">⚖️</div>
+<h4>Uafhængig</h4>
+<p>Ingen partipolitiske eller kommercielle bindinger. Vi taler naturens og borgernes sag.</p>
+</div>
+<div class="om-pillar">
+<div class="om-pillar-icon">🤝</div>
+<h4>Borgerinddragelse</h4>
+<p>Vi formidler om planprocesser og inddrager borgerne i demokratisk dialog.</p>
+</div>
+<div class="om-pillar">
+<div class="om-pillar-icon">🌿</div>
+<h4>Naturformidling</h4>
+<p>Vi formidler viden om Djurslands kystlandskaber, biodiversitet og havmiljø.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ════════════════════════════════════════════
+     AKTIVITETER
+════════════════════════════════════════════ -->
+<div class="page" id="page-aktiviteter">
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Hvad sker der</p>
+<h1 class="page-hero-title">Aktiviteter</h1>
+</div>
+</div>
+<div class="page-body">
+<div class="mw-sm">
+<p style="font-size:.88rem;color:var(--c-muted);margin-bottom:var(--sp-lg);">
+        Alle arrangementer er åbne for medlemmer og interesserede borgere.
+        Tilmelding ikke nødvendig, medmindre andet er angivet.
+      </p>
+<div class="ak-list" id="ak-list">
+<p class="text-muted">Henter aktiviteter…</p>
+</div>
+</div>
+</div>
+</div>
+<!-- ════════════════════════════════════════════
+     AKTUELLE SAGER
+════════════════════════════════════════════ -->
+<div class="page" id="page-sager">
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Vi følger sagerne</p>
+<h1 class="page-hero-title">Aktuelle sager</h1>
+</div>
+</div>
+<div class="page-body">
+<div class="mw">
+<div class="sag-note" role="note">
+        Vi formidler offentligt tilgængeligt materiale om sager der berører Djurslands
+        kyster og natur. Foreningen er ikke kampagneorganisation – vi oplyser og inddrager borgerne.
+      </div>
+<!-- DE FEM SAGER -->
+<div class="sag-grid-3" id="sag-grid">
+<!-- SAG 1: GROBUND/ÅLERNE -->
+<div class="sag-kort-3" id="kort-grobund">
+<div class="sag-kort-3-img-wrap">
+<img alt="Luftfoto af erhvervsanlæg ved Grobund, Ålerne – industri direkte ved kysten på Djursland" class="sag-kort-img" src="assets/grobund-erhverv-kysten.jpg"/>
+</div>
+<div class="sag-kort-3-body">
+<div class="sag-status-badge">Under behandling</div>
+<h3>Grobund / Ålerne – bosætning og kystplanlægning</h3>
+<p>Planerne om bosætning ved Ålerne og havneudvikling ved Grobund berører kystnærhedszonen og de rekreative interesser.</p>
+<button aria-expanded="false" class="btn-laes-sag" data-sag="grobund">Læs hele sagen</button>
+</div>
+</div>
+<!-- SAG 2: DRÅBY -->
+<div class="sag-kort-3" id="kort-draby">
+<div class="sag-kort-3-img-wrap">
+<img alt="Byplanstegning af sommerhusområdet Dråby Strand – Djursland" class="sag-kort-img" src="assets/draaby-sommerhus.jpg"/>
+</div>
+<div class="sag-kort-3-body">
+<div class="sag-status-badge">Under behandling</div>
+<h3>Dråby – sommerhusområde og store sommerhuse</h3>
+<p>Et nyt sommerhusområde med op til 108 store partyhuse ved Dråby strand rejser spørgsmål om trafik, adgang og kystpåvirkning.</p>
+<button aria-expanded="false" class="btn-laes-sag" data-sag="draby">Læs hele sagen</button>
+</div>
+</div>
+<!-- SAG 3: VOSNÆS -->
+<div class="sag-kort-3" id="kort-vosnæs">
+<div class="sag-kort-3-img-wrap">
+<img alt="Kort over vindmølleplaceringer ved Vosnæs med 900 meter-zone og kommunegrænse" class="sag-kort-img" src="assets/vosnæs-vindmoeller.jpg"/>
+</div>
+<div class="sag-kort-3-body">
+<div class="sag-status-badge sag-status-aktiv">Aktiv sag</div>
+<h3>Vosnæs – vindmøller og ministerafgørelse</h3>
+<p>Naboerne og foreningen er i dialog med myndighederne om planerne for vindmøller ved Vosnæs. Ministerafgørelsen afklarer, hvem der har kompetencen til at afgøre sagen.</p>
+<button aria-expanded="false" class="btn-laes-sag" data-sag="vosnæs">Læs hele sagen</button>
+</div>
+</div>
+<!-- SAG 4: HJELM BANKE -->
+<div class="sag-kort-3" id="kort-hjelm">
+<div class="sag-kort-3-img-wrap">
+<img alt="Søkort over råstofindvindingsområde 506-JA Hjelm Banke på Djursland – delområde 1 og 2" class="sag-kort-img" src="assets/hjelm-banke-kort-nyt.png"/>
+</div>
+<div class="sag-kort-3-body">
+<div class="sag-status-badge">Overvågning</div>
+<h3>Hjelm Banke – råstofindvinding til havs</h3>
+<p>Miljøstyrelsen behandler ansøgning om tilladelse til råstofindvinding på Hjelm Banke. Foreningen følger sagen tæt.</p>
+<button aria-expanded="false" class="btn-laes-sag" data-sag="hjelm">Læs hele sagen</button>
+</div>
+</div>
+<!-- SAG 5: FJELLERUP STRAND -->
+<div class="sag-kort-3" id="kort-fjellerup">
+<div class="sag-kort-3-img-wrap">
+<img alt="Luftfoto af Fjellerup Strand med badebro og bebyggelse langs kysten, Norddjurs" class="sag-kort-img" src="assets/fjellerup-strand.jpg"/>
+</div>
+<div class="sag-kort-3-body">
+<div class="sag-status-badge sag-status-fulgt">Fulgt</div>
+<h3>Fjellerup Strand – kystbeskyttelse og erosion</h3>
+<p>Foreningen følger arbejdet med kystbeskyttelse og erosionsbekæmpelse ved Fjellerup Strand i Norddjurs Kommune.</p>
+<button aria-expanded="false" class="btn-laes-sag" data-sag="fjellerup">Læs hele sagen</button>
+</div>
+</div>
+</div><!-- /sag-grid-3 -->
+<!-- FÆLLES DETALJEFELT – uden for grid -->
+<div aria-live="polite" class="sag-detalje-panel" id="sag-detalje-panel">
+<!-- SAG-INDHOLD: DRÅBY -->
+<div class="sag-detalje-indhold" id="sag-draby">
+<div class="sag-detalje">
+<div class="sag-tabs" role="tablist">
+<button class="sag-tab" data-tab="draby-baggrund">Baggrund</button>
+<button class="sag-tab aktiv" data-tab="draby-nyt">Seneste nyt</button>
+<button class="sag-tab" data-tab="draby-hoering">Høringer</button>
+<button class="sag-tab" data-tab="draby-arbejde">Vores arbejde</button>
+<button class="sag-tab" data-tab="draby-presse">Presse</button>
+<button class="sag-tab" data-tab="draby-kom">Kommunale kilder</button>
+</div>
+<div class="sag-tab-panel" id="draby-baggrund">
+<p>Der er planer om et nyt sommerhusområde ved Dråby strand syd for Ebeltoft med op til 108 store sommerhuse – i folkemunde kaldet "partyhuse" på grund af størrelsen. Husene forventes at ligge i op til to etager og har en størrelse, der langt overstiger det typiske sommerhus.</p>
+<p>Sagen rejser spørgsmål om trafikbelastning på de smalle veje, offentlig adgang til kysten og påvirkningen af det lokale miljø og nabolag.</p>
+</div>
+<div class="sag-tab-panel aktiv" id="draby-nyt">
+<div style="background:var(--c-ocean);color:#fff;padding:.75rem 1rem;border-radius:6px;font-weight:700;font-size:.9rem;margin-bottom:var(--sp-sm);text-align:center;letter-spacing:.03em;">
+  ⚠ STATUS: OFFENTLIG HØRING – FRIST 16. DECEMBER 2026 KL. 23.59
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">November 2026</span>
+<strong>Foreningen følger høringsprocessen – opfordrer medlemmer til at sende bemærkninger</strong>
+<p>Lokalplan 474 er i offentlig høring frem til 16. december 2026. Foreningen opfordrer sine medlemmer til at sende høringssvar til Syddjurs Kommune inden fristens udløb. Borgermødet den 2. november viste bred lokal modstand mod de planlagte sommerhuse. <em>Kilde: Nyhedsbrev 12, november 2026.</em></p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">11. november 2026</span>
+<strong>Debatindlæg: Demokratiet på prøve i Syddjurs Kommune</strong>
+<p>Debatindlæg af Jørn Loftager, Dråby, om lokalplan 474 og borgermødet den 2. november 2026. Anfægter kommunens behandling af borgernes indsigelser mod de planlagte sommerhuse. <a href="https://dinavis.dk/debat/ECE19821431/demokratiet-paa-proeve-i-syddjurs-kommune/" rel="noopener noreferrer" target="_blank">Læs debatindlægget hos Din Avis ↗</a> – Se også øvrige debatindlæg og artikler under <em>Presse</em>.</p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">3. november 2026</span>
+<strong>DR Nyheder: Massivt pres mod kæmpesommerhuse til borgermøde</strong>
+<p>DR omtaler den lokale modstand mod planerne om store sommerhuse ved Dråby Strand og debatten på borgermødet den 2. november 2026. <a href="https://www.dr.dk/nyheder/indland/massivt-pres-mod-kaempesommerhuse-til-borgermoede-der-er-noget-muggent-ved-det" rel="noopener noreferrer" target="_blank">Læs artiklen hos DR Nyheder ↗</a></p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">2. november 2026</span>
+<strong>Borgermøde om lokalplanforslaget – ca. 150 borgere mødte op</strong>
+<p>Syddjurs Kommune afholdt borgermøde om Lokalplan 474 den 2. november 2026 kl. 17.30 på Rådhuset i Ebeltoft. Ca. 150 borgere deltog og rejste spørgsmål om trafik, kloakering og bygherre. Se <em>Høringer</em>-tabbet for aktuel høringsfrist og link til at sende høringssvar.</p>
+</div>
+</div>
+<div class="sag-tab-panel" id="draby-hoering">
+<div style="background:var(--c-ocean);color:#fff;padding:.75rem 1rem;border-radius:6px;font-weight:700;font-size:.9rem;margin-bottom:var(--sp-md);text-align:center;letter-spacing:.03em;">
+                          ⚠ OFFENTLIG HØRING ÅBEN – FRIST 16. DECEMBER 2026 KL. 23.59
+                        </div>
+<!-- Høringskort: Lokalplan 474 -->
+<div style="border:2px solid var(--c-ocean);border-radius:8px;padding:var(--sp-sm) var(--sp-md);margin-bottom:var(--sp-md);">
+<div style="font-size:.78rem;font-weight:700;color:var(--c-ocean);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem;">Igangværende høring</div>
+<h4 style="margin:0 0 .5rem;font-size:1rem;">Forslag til Lokalplan 474 – sommerhusområde ved Dråby Strand</h4>
+<table style="width:100%;border-collapse:collapse;font-size:.85rem;margin-bottom:.75rem;">
+<tr><td style="padding:.25rem .5rem .25rem 0;color:var(--c-muted);white-space:nowrap;vertical-align:top;">Offentliggjort</td><td style="padding:.25rem 0;">21. oktober 2026</td></tr>
+<tr><td style="padding:.25rem .5rem .25rem 0;color:var(--c-muted);white-space:nowrap;vertical-align:top;">Høringsfrist</td><td style="padding:.25rem 0;"><strong>16. december 2026 kl. 23.59</strong></td></tr>
+<tr><td style="padding:.25rem .5rem .25rem 0;color:var(--c-muted);white-space:nowrap;vertical-align:top;">Borgermøde</td><td style="padding:.25rem 0;">2. november 2026 kl. 17.30 – Rådhuset, Ebeltoft</td></tr>
+<tr><td style="padding:.25rem .5rem .25rem 0;color:var(--c-muted);white-space:nowrap;vertical-align:top;">Myndighed</td><td style="padding:.25rem 0;">Syddjurs Kommune</td></tr>
+</table>
+<a href="https://2025.syddjurs.dk/da/hoeringer-og-afgoerelser/oversigt/forslag-til-lokalplan-474-for-sommerhusomraade-ved-draaby-strand/" rel="noopener noreferrer" style="display:inline-block;background:var(--c-ocean);color:#fff;padding:.45rem .9rem;border-radius:4px;font-size:.85rem;font-weight:600;text-decoration:none;" target="_blank">
+                            Send høringssvar til kommunen ↗
+                          </a>
+</div>
+<!-- Høringssvar og indsigelser -->
+<h4 style="font-size:.92rem;font-weight:700;margin:.25rem 0 .5rem;">Høringssvar og indsigelser</h4>
+<p style="font-size:.85rem;color:var(--c-muted);margin-bottom:.5rem;">
+                          Høringen er åben frem til 16. december 2026. Alle kan sende bemærkninger til kommunen via linket ovenfor.
+                          Det aktuelle antal modtagne høringssvar oplyses af Syddjurs Kommune.
+                        </p>
+<p style="font-size:.82rem;color:var(--c-muted);">
+                          Kilde: <a href="https://2025.syddjurs.dk/da/hoeringer-og-afgoerelser/oversigt/forslag-til-lokalplan-474-for-sommerhusomraade-ved-draaby-strand/" rel="noopener" target="_blank">Syddjurs Kommune – høringsportal</a>
+</p>
+</div>
+<div class="sag-tab-panel" id="draby-arbejde">
+<p>Kystforeningen Djursland følger planprocessen og formidler offentligt tilgængeligt materiale. Vi er opmærksomme på sagens potentielle konsekvenser for kystadgang, trafik og landskab og vil deltage i relevante høringer.</p>
+</div>
+<div class="sag-tab-panel" id="draby-presse">
+<p style="font-size:.78rem;color:var(--c-muted);margin-bottom:var(--sp-sm);font-style:italic;">
+                          Artiklerne herunder er eksterne mediers egne tekster og repræsenterer ikke Kystforeningens holdning. Nyeste artikel øverst.
+                        </p>
+
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19821431/demokratiet-paa-proeve-i-syddjurs-kommune/" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · 11. november 2026</div>
+<div class="presse-overskrift">Demokratiet på prøve i Syddjurs Kommune</div>
+<div class="presse-beskr">Debatindlæg af Jørn Loftager, Dråby, om lokalplan 474 for sommerhusområde ved Dråby Strand – om borgermødet den 2. november og indsigelser mod trafik og bebyggelse.</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19813428/100-nye-sommerhuse-i-draaby-saa-skal-vejen-foelge-med-og-ikke-bare-trafikken/" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · 9. november 2026</div>
+<div class="presse-overskrift">100 nye sommerhuse i Dråby – så skal vejen følge med og ikke bare trafikken</div>
+<div class="presse-beskr">Debatindlæg om behovet for vejforbedringer, hvis lokalplan 474 for sommerhusområde ved Dråby Strand vedtages.</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19811622/kan-de-smaa-veje-klare-500-biler-paa-skiftedage/" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · 8. november 2026</div>
+<div class="presse-overskrift">Kan de små veje klare 500 biler på skiftedage?</div>
+<div class="presse-beskr">Debatindlæg om trafikbelastningen på de lokale veje ved Dråby Strand ved et eventuelt nyt sommerhusområde. Tallet 500 biler er debattantens eget skøn og er ikke en dokumenteret trafikprognose.</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+
+<a class="presse-kort" href="https://dinavis.dk/politik/ECE19795699/trafik-kloak-og-ukendt-bygherre-skaber-uro-i-landsby/" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Din Avis – Nyhedsartikel · 3. november 2026</div>
+<div class="presse-overskrift">Trafik, kloak og ukendt bygherre skaber uro i landsby</div>
+<div class="presse-beskr">Journalistisk artikel om borgermødet den 2. november 2026 i Ebeltoft, hvor ca. 150 borgere mødte op. Dækker bekymringer om trafik gennem Dråby, uafklaret kloakering og at bygherren endnu ikke er offentligt identificeret.</div>
+<div class="presse-laes">Læs artiklen hos Din Avis ↗</div>
+</a>
+
+<a class="presse-kort" href="https://dansk-byudvikling.dk/plan-for-over-100-store-sommerhuse-sendes-i-hoering/" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Dansk Byudvikling · 21. september 2026</div>
+<div class="presse-overskrift">Plan for over 100 store sommerhuse sendes i høring</div>
+<div class="presse-beskr">Artiklen gennemgår Syddjurs Kommunes lokalplanforslag for et nyt sommerhusområde ved Dråby Strand med op til 108 sommerhuse. Belyser byrådsbehandlingen, de politiske stemmer imod, spildevandsdiskussionen og borgermødet den 2. november 2026.</div>
+<div class="presse-laes">Læs artiklen hos Dansk Byudvikling ↗</div>
+</a>
+
+<a class="presse-kort" href="https://dinavis.dk/politik/ECE19650691/byraadet-sender-omstridt-sommerhusplan-i-hoering-trods-uklarhed-om-spildevand/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis · 17. september 2026</div>
+<div class="presse-overskrift">Byrådet sender omstridt sommerhusplan i høring trods uklarhed om spildevand</div>
+<div class="presse-beskr">Syddjurs Byråd vedtog 17. september 2026 med 21 stemmer mod 6 at sende Lokalplan 474 for 108 sommerhuse ved Dråby Strand i offentlig høring. Uklarhed om spildevandsafledning afventede statslig vejledning. Borgermøde afholdes 2. november 2026. Forfatter: Anne Frank Henriksen.</div>
+<div class="presse-laes">Læs artiklen hos Din Avis ↗</div>
+</a>
+
+<a class="presse-kort" href="https://www.tv2ostjylland.dk/syddjurs/er-naturen-eller-turismen-vigtigst-c58b7" rel="noopener" target="_blank">
+<div class="presse-kilde">TV2 Østjylland · Oktober 2026</div>
+<div class="presse-overskrift">Strid om nye sommerhuse: Er naturen eller turismen vigtigst?</div>
+<div class="presse-beskr">TV2 Østjylland belyser den politiske strid om sommerhusplanerne ved Dråby Strand. Leif Krabbe ønsker miljøvurdering, SF er imod projektet, Konservative støtter. Forfatter: Anne Marie Stoustrup Petersen.</div>
+<div class="presse-laes">Læs artiklen hos TV2 Østjylland ↗</div>
+</a>
+
+<a class="presse-kort" href="https://www.tv2ostjylland.dk/syddjurs/thorkild-vil-ikke-have-kaempesommerhuse-i-baghaven-f7086" rel="noopener" target="_blank">
+<div class="presse-kilde">TV2 Østjylland · Oktober 2026</div>
+<div class="presse-overskrift">Thorkild vil ikke have kæmpesommerhuse i baghaven</div>
+<div class="presse-beskr">Thorkild Hansen (80 år), der har boet i området i over 50 år, deltog i dialogmøde om planerne og er imod de store sommerhuse. Byrådsmedlem Kasper Kolstrup Møller (K) er for projektet. Forfattere: Sebastian Høeg Lerhøj Wiis &amp; Anne Marie Stoustrup Petersen.</div>
+<div class="presse-laes">Læs artiklen hos TV2 Østjylland ↗</div>
+</a>
+
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19697601/vi-mangler-fakta-om-store-sommerhusplaner-ved-draaby-strand/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · Oktober 2026</div>
+<div class="presse-overskrift">Vi mangler fakta om store sommerhusplaner ved Dråby Strand</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19660360/lokalplanforslag-474-ny-sommerhusby-ved-draaby-strand-er-en-ommer/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · Oktober 2026</div>
+<div class="presse-overskrift">Lokalplanforslag 474: Ny sommerhusby ved Dråby Strand er en ommer</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+
+<a class="presse-kort" href="https://dinavis.dk/samfund/ECE19625402/nu-er-nyt-sommerhusomraade-ved-draaby-paa-vej/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis</div>
+<div class="presse-overskrift">Nu er nyt sommerhusområde ved Dråby på vej</div>
+<div class="presse-beskr">Artikel om planerne for det nye sommerhusområde ved Dråby strand med op til 108 store sommerhuse.</div>
+<div class="presse-laes">Læs artiklen ↗</div>
+</a>
+
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19615092/jeg-baade-frygter-og-forventer-de-108-kaempe-partyhuse/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis – Debat</div>
+<div class="presse-overskrift">»Jeg både frygter og forventer de 108 kæmpe-partyhuse«</div>
+<div class="presse-beskr">Læsere og lokale udtaler sig om de planlagte store sommerhuse ved Dråby.</div>
+<div class="presse-laes">Læs artiklen ↗</div>
+</a>
+</div>
+<div class="sag-tab-panel" id="draby-kom">
+<p style="font-size:.84rem;color:var(--c-muted);margin-bottom:var(--sp-sm);">
+                          Officielle kommunale kilder om planerne for sommerhusområdet ved Dråby strand.
+                        </p>
+<a class="presse-kort" href="https://www.syddjurs.dk/borger/bolig-og-byggeri/lokalplaner" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune</div>
+<div class="presse-overskrift">Lokalplaner – Syddjurs Kommune</div>
+<div class="presse-beskr">Kommunens oversigt over lokalplaner, herunder forslag der berører sommerhusområder ved Dråby. Søg på Lokalplanforslag 474.</div>
+<div class="presse-laes">Gå til lokalplaner ↗</div>
+</a>
+<a class="presse-kort" href="https://aabendagsorden.syddjurs.dk" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune</div>
+<div class="presse-overskrift">Åben Indsigt – politiske dagsordener og referater</div>
+<div class="presse-beskr">Kommunens åbne portal med dagsordener og referater fra byråd og udvalg, herunder behandling af Dråby-sagen.</div>
+<div class="presse-laes">Gå til Åben Indsigt ↗</div>
+</a>
+<a class="presse-kort" href="https://2025.syddjurs.dk/da/hoeringer-og-afgoerelser/oversigt/forslag-til-lokalplan-474-for-sommerhusomraade-ved-draaby-strand/" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune · 21. oktober 2026</div>
+<div class="presse-overskrift">Lokalplan 474 – høringssiden (kommunens høringsportal)</div>
+<div class="presse-beskr">Kommunens officielle høringssiden for Lokalplan 474, med høringsdokumenter, miljøscreening og mulighed for at sende høringssvar digitalt. Høringsfrist: 16. december 2026 kl. 23.59.</div>
+<div class="presse-laes">Gå til høringsportalen ↗</div>
+</a>
+<!-- Miljøscreening -->
+<h4 style="font-size:.88rem;font-weight:700;margin:var(--sp-md) 0 .4rem;color:var(--c-body);">Miljøscreening</h4>
+<p style="font-size:.84rem;margin-bottom:.4rem;">
+                          Syddjurs Kommune har gennemført en miljøscreening af Lokalplan 474 i henhold til Lov om miljøvurdering af planer og programmer. Screeningen konkluderede, at planen ikke forventes at medføre væsentlig indvirkning på miljøet, og der udarbejdes derfor ikke en fuld miljøvurdering (miljørapport).
+                        </p>
+<p style="font-size:.84rem;margin-bottom:.4rem;">
+                          Afgørelsen om ikke at udarbejde miljørapport (screening-afgørelsen) indgår i høringsmaterialet og kan tilgås via kommunens høringsportal ovenfor.
+                        </p>
+<p style="font-size:.82rem;color:var(--c-muted);">
+                          Kilde: <a href="https://2025.syddjurs.dk/da/hoeringer-og-afgoerelser/oversigt/forslag-til-lokalplan-474-for-sommerhusomraade-ved-draaby-strand/" rel="noopener" target="_blank">Syddjurs Kommune – høringsportal, Lokalplan 474</a>
+</p>
+</div>
+</div>
+</div><!-- /sag-draby -->
+<!-- SAG-INDHOLD: VOSNÆS -->
+<div class="sag-detalje-indhold" id="sag-vosnæs">
+<div class="sag-detalje">
+<div class="sag-tabs" role="tablist">
+<button class="sag-tab" data-tab="vosnæs-baggrund">Baggrund</button>
+<button class="sag-tab aktiv" data-tab="vosnæs-nyt">Seneste nyt</button>
+<button class="sag-tab" data-tab="vosnæs-dok">Høringer</button>
+<button class="sag-tab" data-tab="vosnæs-arbejde">Vores arbejde</button>
+<button class="sag-tab" data-tab="vosnæs-presse">Presse</button>
+<button class="sag-tab" data-tab="vosnæs-kom">Kommunale kilder</button>
+</div>
+<div class="sag-tab-panel" id="vosnæs-baggrund">
+<p>Syddjurs Kommune behandler planerne om opstilling af nye kæmpevindmøller ved Ebeltoft Færgehavn og i det kystnære område ved Vosnæs på Djursland. Møllerne er planlagt til at være 150 meter høje og vil ændre kystlandskabets karakter markant.</p>
+<p>Planerne er en del af Kommuneplan 2024 og berører punkt 1.1.T2, som reserverer arealer til tekniske anlæg i det kystnære område.</p>
+</div>
+<div class="sag-tab-panel aktiv" id="vosnæs-nyt">
+<div style="background:var(--c-muted);color:#fff;padding:.65rem 1rem;border-radius:6px;font-weight:700;font-size:.85rem;margin-bottom:var(--sp-sm);text-align:center;letter-spacing:.02em;">
+                          SENESTE: Aarhus Kommune sætter vindmølleplan på pause til videre forberedelse
+                        </div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">23. november 2026</span>
+<strong>Forslag om pause i vindmølleprojektet sendt til forberedelse</strong>
+<p>Aarhus Byråd har besluttet at sende et forslag om at sætte projektet med tre 150 meter høje vindmøller ved Vosnæs på pause til videre forberedelse i Teknik og Miljø. Forslaget – fremsat af Venstre, Liberal Alliance, Danmarksdemokraterne og Dansk Folkeparti – omfatter pause i den politiske behandling, yderligere afklaring af natur-, landskabs-, støj- og miljøforhold, genoptagelse af dialogen med Syddjurs Kommune og berørte borgere samt undersøgelse af alternativer, herunder muligheden for at opgive projektet helt. Forslaget er endnu ikke vedtaget; forvaltningen skal forberede sagen, inden den igen kommer til politisk behandling. Der er modtaget 784 høringssvar til projektet. Kystforeningen Djursland følger den videre udvikling. <a href="https://aarhusavis.dk/article/pause-for-3-vindmoller-paa-150-meter-ved-vosnaes-venter---forvaltningen-skal-forst-forberede-sagen-63914" rel="noopener noreferrer" target="_blank">Læs artiklen hos Aarhus Avis ↗</a></p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">6. november 2026</span>
+<strong>Debatindlæg: Retssikkerhed skal også virke i Vosnæs-sagen</strong>
+<p>Debatindlæg i Din Avis om retssikkerhed og behandlingen af borgernes indsigelser i Vosnæs-vindmøllesagen. <a href="https://dinavis.dk/debat/ECE19808212/retssikkerhed-skal-ogsaa-virke-naar-borgernes-indsigelser-er-politisk-ubekvemme/" rel="noopener noreferrer" target="_blank">Læs debatindlægget hos Din Avis ↗</a></p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">22. oktober 2026</span>
+<strong>Minister ophæver Syddjurs' planveto – Aarhus kan vedtage vindmølleplan</strong>
+<p>Minister for byer og landdistrikter Signe Munk (SF) har truffet afgørelse i sagen om planveto mod Aarhus Kommunes lokalplan for vindmøller ved Vosnæs. Ministeren ophæver Syddjurs Kommunes veto og åbner dermed for, at Aarhus kan vedtage lokalplanen. Borgmester Michael Harregaard Stegger (S, Syddjurs) betegner afgørelsen som "dybt skuffende" og oplyser, at kommunen vil vurdere sine videre muligheder. Kilde: <a href="https://dinavis.dk/politik/ECE19762672/minister-har-afgjort-betaendt-sag-om-150-meter-hoeje-vindmoeller-ved-kommunegraense/" rel="noopener" target="_blank">Din Avis, 22. oktober 2026</a></p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">Marts 2026</span>
+<strong>Ministerens afgørelse udskudt på ubestemt tid</strong>
+<p>Energi-, byer- og landdistriktsminister Morten Dahlin (V) skulle efter planen have truffet afgørelse i plan-veto-sagen efter vinterferien 2026. Afgørelsen blev udskudt på ubestemt tid, fordi et folketingsvalg blev udskrevet. Sagen overgik til den nye minister efter regeringsskiftet.</p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">August 2025</span>
+<strong>784 høringssvar – behandling afventer politisk behandling</strong>
+<p>Den offentlige høring om Lokalplan 1237 afsluttedes den 14. august 2025 med 784 indsendte svar. Teknik og Miljø (Aarhus) har udarbejdet et resumé, men offentliggørelse afventer, at politikerne har haft sagen til behandling.</p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">Juli 2025</span>
+<strong>Syddjurs Kommune nedlægger planveto</strong>
+<p>Syddjurs Kommune nedlagde i juli 2025 veto mod Aarhus Kommunes lokalplan for vindmøllerne ved Vosnæs. Vetoretten medfører, at sagen skal afgøres af ministeren for by og landdistrikter. Kommunerne afholdt mæglingsmøde, men nåede ikke til enighed.</p>
+</div>
+<p style="font-size:.82rem;color:var(--c-muted);margin-top:var(--sp-sm);border-left:3px solid var(--c-gold);padding-left:.75rem;">
+                          Kilder: <a href="https://deltag.aarhus.dk/project/vindmoeller-ved-vosnaes" rel="noopener" target="_blank">Aarhus Kommune – Deltag</a> · <a href="https://dinavis.dk/samfund/ECE19076668/valget-udskyder-afgoerelse-i-betaendt-vindmoellekrig-paa-ubestemt-tid/" rel="noopener" target="_blank">Din Avis, 5. marts 2026</a> · <a href="https://dinavis.dk/politik/ECE19762672/minister-har-afgjort-betaendt-sag-om-150-meter-hoeje-vindmoeller-ved-kommunegraense/" rel="noopener" target="_blank">Din Avis, 22. oktober 2026</a> · Kystforeningen Djursland, 23. november 2026
+</p>
+</div>
+<div class="sag-tab-panel" id="vosnæs-arbejde">
+<p>Kystforeningen Djursland indsendte høringssvar i januar 2025 med indsigelse mod de planlagte vindmøller ved Ebeltoft Færgehavn. Vi argumenterede for, at de høje møller vil ødelægge det åbne kystlandskab og forringe de rekreative og visuelle kvaliteter i området.</p>
+</div>
+<div class="sag-tab-panel" id="vosnæs-dok">
+<!-- Myndighedsafgørelser -->
+<h4 style="font-size:.88rem;font-weight:700;margin:0 0 .5rem;color:var(--c-body);">Myndighedsafgørelser</h4>
+<div style="border:2px solid var(--c-ocean);border-radius:8px;padding:var(--sp-sm) var(--sp-md);margin-bottom:var(--sp-md);">
+<div style="font-size:.75rem;font-weight:700;color:var(--c-ocean);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.3rem;">Ministerafgørelse · 22. oktober 2026</div>
+<strong style="font-size:.95rem;display:block;margin-bottom:.35rem;">Ministerens afgørelse om vindmøller ved Vosnæs</strong>
+<p style="font-size:.84rem;margin:.25rem 0 .5rem;">
+                            Ministeren har ophævet Syddjurs Kommunes indsigelse mod Aarhus Kommunes forslag til kommuneplantillæg nr. 169 og lokalplan nr. 1237 om tre vindmøller på op til 150 meter ved Vosnæs.
+                            Afgørelsen betyder, at Aarhus Kommune kan fortsætte planprocessen.
+                            <strong>Aarhus Byråd skal fortsat beslutte, om planerne skal vedtages endeligt.</strong>
+</p>
+<table style="width:100%;border-collapse:collapse;font-size:.82rem;margin-bottom:.75rem;">
+<tr><td style="padding:.2rem .5rem .2rem 0;color:var(--c-muted);white-space:nowrap;">Myndighed</td><td style="padding:.2rem 0;">Ministeriet for Byer og Landdistrikter (minister Signe Munk, SF)</td></tr>
+<tr><td style="padding:.2rem .5rem .2rem 0;color:var(--c-muted);white-space:nowrap;">Dato</td><td style="padding:.2rem 0;">22. oktober 2026</td></tr>
+<tr><td style="padding:.2rem .5rem .2rem 0;color:var(--c-muted);white-space:nowrap;">Sagsnummer</td><td style="padding:.2rem 0;">2026-3180</td></tr>
+<tr><td style="padding:.2rem .5rem .2rem 0;color:var(--c-muted);white-space:nowrap;">Omfang</td><td style="padding:.2rem 0;">6 sider, PDF</td></tr>
+<tr><td style="padding:.2rem .5rem .2rem 0;color:var(--c-muted);white-space:nowrap;">Klageadgang</td><td style="padding:.2rem 0;">Kan ikke påklages til Planklagenævnet</td></tr>
+</table>
+<a href="https://aarhus.viewer.dkplan.niras.dk/media/sqenxa1r/afgoerelse.pdf" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:.4rem;background:var(--c-ocean);color:#fff;padding:.5rem 1rem;border-radius:4px;font-size:.85rem;font-weight:600;text-decoration:none;" target="_blank">
+                            📄 Læs ministerens afgørelse (PDF)
+                          </a>
+</div>
+<!-- Høringssvar -->
+<h4 style="font-size:.88rem;font-weight:700;margin:0 0 .5rem;color:var(--c-body);">Høringssvar</h4>
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-vindmoeller-faergehavnen-2025.pdf" rel="noopener" style="border:1px solid var(--c-border);margin-bottom:.4rem;" target="_blank">
+<span class="icon">📋</span>
+<div class="info"><strong>Høringssvar – Kæmpevindmøller ved Ebeltoft Færgehavn</strong><span>Januar 2025 · Kommuneplan 2024</span></div>
+<span class="dl">⬇</span>
+</a>
+</div>
+<div class="sag-tab-panel" id="vosnæs-presse">
+<p style="font-size:.78rem;color:var(--c-muted);margin-bottom:var(--sp-sm);border-left:3px solid var(--c-border);padding-left:.75rem;">Artiklerne herunder er eksterne mediers egne tekster og repræsenterer ikke Kystforeningens holdning.</p>
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19808212/retssikkerhed-skal-ogsaa-virke-naar-borgernes-indsigelser-er-politisk-ubekvemme/" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · 6. november 2026</div>
+<div class="presse-overskrift">Retssikkerhed skal også virke, når borgernes indsigelser er politisk ubekvemme</div>
+<div class="presse-beskr">Debatindlæg om retssikkerhed og behandlingen af borgernes indsigelser i Vosnæs-vindmøllesagen.</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/politik/ECE19762672/minister-har-afgjort-betaendt-sag-om-150-meter-hoeje-vindmoeller-ved-kommunegraense/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis · 22. oktober 2026</div>
+<div class="presse-overskrift">Minister har afgjort betændt sag om 150 meter høje vindmøller ved kommunegrænse</div>
+<div class="presse-beskr">Signe Munk (SF) ophæver Syddjurs Kommunes planveto. Aarhus kan nu vedtage lokalplan for vindmøller ved Vosnæs. Borgmester Michael Harregaard Stegger (S) er dybt skuffet og vurderer videre muligheder.</div>
+<div class="presse-laes">Læs artiklen hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19763418/taet-paa-dig-lige-nu/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · 23. oktober 2026</div>
+<div class="presse-overskrift">Venstre efter Vosnæs-udmelding: »Det er menneskers hjem og lokalsamfund, der bliver ødelagt«</div>
+<div class="presse-beskr">Jørgen Rosengren (V) citerer Gert Bjerregaard i reaktion på ministerens ophævelse af planvetoen. <em>(Artiklen kan kræve abonnement.)</em></div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19763125/ministeren-har-tilsidesat-syddjurs-aarhus-kan-stadig-sige-nej/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · Oktober 2026</div>
+<div class="presse-overskrift">Ministeren har tilsidesat Syddjurs – Aarhus kan stadig sige nej</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/samfund/ECE19765492/minister-reagerer-paa-kritik-af-vindmoelleafgoerelse-kan-ikke-goere-alle-tilfredse/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis · Oktober 2026</div>
+<div class="presse-overskrift">Minister reagerer på kritik af vindmølleafgørelse: Kan ikke gøre alle tilfredse</div>
+<div class="presse-laes">Læs artiklen hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19767306/vi-skal-vaelge-de-rigtige-steder-til-groen-energi/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · Oktober 2026</div>
+<div class="presse-overskrift">Vi skal vælge de rigtige steder til grøn energi</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19767316/studstrupvaerket-og-hoejhuse-er-ok-men-tre-vindmoeller-er-for-meget/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · Oktober 2026</div>
+<div class="presse-overskrift">Studstrupværket og højhuse er ok, men tre vindmøller er for meget</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19644723/praemissen-er-brudt-nu-kan-aarhus-afslutte-17-aars-vindmoellekonflikt/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis – Debatindlæg · Oktober 2026</div>
+<div class="presse-overskrift">Præmissen er brudt – nu kan Aarhus afslutte 17 års vindmøllekonflikt</div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/politik/ECE19140264/naar-vindmoeller-bliver-valgkampsvaluta-i-slutspurten/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis · Oktober 2026</div>
+<div class="presse-overskrift">Når vindmøller bliver valgkampsvaluta i slutspurten</div>
+<div class="presse-laes">Læs artiklen hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE12976028/vosnaesmoeller-vil-levere-masser-af-groen-stroem-til-aarhusianerne/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis – Historisk debatindlæg · Maj 2021</div>
+<div class="presse-overskrift">Vosnæsmøller vil levere masser af grøn strøm til aarhusianerne</div>
+<div class="presse-beskr">Historisk debatindlæg fra maj 2021, der argumenterer for vindmøllerne ved Vosnæs og deres potentiale for grøn strøm. Viser de forskellige perspektiver, der har præget debatten om Vosnæs-projektet. <em>(Debatindlæg afspejler forfatterens egne synspunkter.)</em></div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+</div>
+<div class="sag-tab-panel" id="vosnæs-kom">
+<p style="font-size:.84rem;color:var(--c-muted);margin-bottom:var(--sp-sm);">
+                          Officielle kommunale og myndighedskilder om planerne for vindmøller ved Vosnæs/Ebeltoft Færgehavn.
+                        </p>
+<a class="presse-kort" href="https://aabendagsorden.syddjurs.dk" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune</div>
+<div class="presse-overskrift">Åben Indsigt – politiske dagsordener og referater</div>
+<div class="presse-beskr">Kommunens åbne portal med dagsordener, referater og bilag fra byråd og udvalg, herunder behandling af vindmøllesagen.</div>
+<div class="presse-laes">Gå til Åben Indsigt ↗</div>
+</a>
+<a class="presse-kort" href="https://www.syddjurs.dk/politik-og-indflydelse/hoeringer-og-afgoerelser" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune</div>
+<div class="presse-overskrift">Høringer og afgørelser</div>
+<div class="presse-beskr">Kommunens høringsportal med offentlige høringer, herunder Kommuneplan 2024 og vindmølleplanen (punkt 1.1.T2).</div>
+<div class="presse-laes">Gå til høringer ↗</div>
+</a>
+</div>
+</div>
+</div><!-- /sag-vosnæs -->
+<!-- SAG-INDHOLD: GROBUND -->
+<div class="sag-detalje-indhold" id="sag-grobund">
+<div class="sag-detalje">
+<div class="sag-tabs" role="tablist">
+<button class="sag-tab" data-tab="grobund-baggrund">Baggrund</button>
+<button class="sag-tab aktiv" data-tab="grobund-nyt">Seneste nyt</button>
+<button class="sag-tab" data-tab="grobund-dok">Høringer</button>
+<button class="sag-tab" data-tab="grobund-arbejde">Vores arbejde</button>
+<button class="sag-tab" data-tab="grobund-presse">Presse</button>
+<button class="sag-tab" data-tab="grobund-kom">Kommunale kilder</button>
+</div>
+<div class="sag-tab-panel" id="grobund-baggrund">
+<p>Syddjurs Kommune har planer om at udlægge et areal på 65 ha ved Ålerne – fra Tolløkke Skoven til Færgehavnen – til en landsby for det alternative samfund Grobund. Arealet ligger i det kystnære område og er i dag åbent naturlandskab med store rekreative og landskabelige værdier.</p>
+<p>Foreningen blev stiftet i juli 2024 som direkte reaktion på disse planer og har siden fulgt sagen tæt og afgivet adskillige høringssvar og indsigelser.</p>
+<p>Kommunen sender 5,5 ha jord i offentligt udbud i maj 2024. Fonden Gældfri har forhandlet med kommunen om arealet. <a href="https://www.syddjurs.dk/politik/udviklingsprojekter/helhedsplan-for-aalerne" rel="noopener" target="_blank">Helhedsplan for Ålerne</a> blev vedtaget af byrådet den 25. juni 2025. En helhedsplan er ikke juridisk bindende og giver ikke i sig selv ret til at bygge – en lokalplan skal vedtages særskilt, inden et byggeprojekt kan igangsættes.</p>
+</div>
+<div class="sag-tab-panel aktiv" id="grobund-nyt">
+<div class="sag-nyt-item">
+  <span class="sag-nyt-dato">November 2026</span>
+  <strong>Klage til Planklagenævnet – foreningen engagerer advokat</strong>
+  <p>Syddjurs Kommune imødekom delvist Grobunds ønske om forlængelse og udvidelse af dispensationen til events og markeder på fabrikken, Kaarsbergsvej 2. Foreningen mener dispensationen er alt for vidtgående i forhold til Planloven og har engageret advokat Louise Faber, Aalborg, til at indgive klage til Planklagenævnet. Ud over foreningen har 27 medlemmer meldt sig som bidragsydere til advokatomkostningerne. <em>Kilde: Nyhedsbrev 12, november 2026.</em></p>
+</div>
+<div class="sag-nyt-item">
+  <span class="sag-nyt-dato">20. september 2026</span>
+  <strong>Projektrapport: Recirkulering af næringsstoffer – spildevand og human gødning</strong>
+  <p>Grobunds Plancirkel har udarbejdet en teknisk rapport om kildesortering og lokal spildevandshåndtering i Grobund landsby. Grobund påstår i sin egen rapport, at de foreslåede løsninger til spildevandshåndtering og anvendelse af human gødning er miljømæssigt forsvarlige og juridisk holdbare. Der er tale om Grobunds egen vurdering og ikke en dokumenteret, endelig myndighedsgodkendelse. Rapporten er offentliggjort via Åben Indsigt – dette er ikke udtryk for en kommunal godkendelse. <em>Se Dokumentarkiv → Projektrapporter.</em></p>
+</div>
+<div class="sag-nyt-item">
+  <span class="sag-nyt-dato">August 2026</span>
+  <strong>Høringssvar – dispensation Kaarsbergsvej 2</strong>
+  <p>Grobund ansøgte om fornyelse og udvidelse af dispensationen fra Lokalplan 140 for ejendommen Kaarsbergsvej 2. Foreningen indsendte høringssvar (sagsnr. 25/22279).</p>
+</div>
+<div class="sag-nyt-item">
+  <span class="sag-nyt-dato">Juni 2026</span>
+  <strong>Lokalplanproces udsat</strong>
+  <p>Lokalplanprocessen for Grobund-bosætningen blev udsat til 4. kvartal 2026. Uenighed om spildevandsløsning fortsætter.</p>
+</div>
+<div class="sag-nyt-item">
+  <span class="sag-nyt-dato">April 2026</span>
+  <strong>Uenighed om spildevand</strong>
+  <p>Dialogen mellem kommunen og Grobund viser stor uenighed om håndtering af spildevand og "human gødning". Kommunen gør opmærksom på ulovlighed.</p>
+</div>
+<div class="sag-nyt-item">
+  <span class="sag-nyt-dato">25. juni 2025</span>
+  <strong>Helhedsplan for Ålerne vedtaget</strong>
+  <p>Helhedsplanen for Ålerne vedtages af et enigt byråd. Den er juridisk ikke bindende og giver ikke i sig selv ret til at bygge – en lokalplan skal vedtages særskilt.</p>
+</div>
+</div>
+<div class="sag-tab-panel" id="grobund-arbejde">
+<p>Foreningen har siden sin stiftelse i juli 2024 arbejdet aktivt med Grobund-sagen. Vi formidler offentligt tilgængeligt materiale, følger planprocessen tæt og afgiver høringssvar og indsigelser ved alle relevante høringer.</p>
+<p>Vi har varslet byrådsmedlemmerne om personligt erstatningsansvar ved ulovlig tilsidesættelse af udbudsregler, og vi opfordrer løbende borgerne til selv at afgive høringssvar.</p>
+</div>
+<div class="sag-tab-panel" id="grobund-dok">
+<h4>Projektrapporter</h4>
+<a class="presse-kort" href="https://aabendagsorden.syddjurs.dk" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Åben Indsigt · Grobund Plancirkel · 20. september 2026</div>
+<div class="presse-overskrift">Recirkulering af næringsstoffer – kildesortering og lokal spildevandshåndtering i Grobund landsby</div>
+<div class="presse-beskr">Teknisk rapport (70 sider) udarbejdet af Grobunds Plancirkel. Dokumenterer planlagt løsning med tørklosetter og roterende tromlereaktor til behandling af human gødning og gråt vand. Grobund påstår i sin egen rapport, at de foreslåede løsninger til spildevandshåndtering og anvendelse af human gødning er miljømæssigt forsvarlige og juridisk holdbare. Der er tale om Grobunds egen vurdering og ikke en dokumenteret, endelig myndighedsgodkendelse. Rapporten er offentliggjort via Åben Indsigt – dette er ikke udtryk for en kommunal godkendelse. <em>Type: Projektrapport · Ikke-officielt kommunalt dokument.</em></div>
+<div class="presse-laes">Find rapporten via Åben Indsigt ↗</div>
+</a>
+<h4 style="margin-top:var(--sp-md);">Høringssvar</h4>
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-bosetning-aalerne-2024.pdf" rel="noopener" style="border:1px solid var(--c-border);margin-bottom:.4rem;" target="_blank">
+<span class="icon">📋</span>
+<div class="info"><strong>Nej til yderligere bosætning ved Ålerne</strong><span>29. juni 2024 · Foreningens første høringssvar</span></div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-grobund-kommuneplan-2025.pdf" rel="noopener" style="border:1px solid var(--c-border);margin-bottom:.4rem;" target="_blank">
+<span class="icon">📋</span>
+<div class="info"><strong>Høringssvar – Grobund og Kommuneplan 2024</strong><span>5. januar 2025</span></div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/indsigelser/indsigelse-dispensation-kaarsbergsvej-2026.pdf" rel="noopener" style="border:1px solid var(--c-border);margin-bottom:.4rem;" target="_blank">
+<span class="icon">📋</span>
+<div class="info"><strong>Høringssvar – Dispensation Kaarsbergsvej 2</strong><span>August 2026 · Sagsnr. 25/22279</span></div>
+<span class="dl">⬇</span>
+</a>
+</div>
+<div class="sag-tab-panel" id="grobund-presse">
+<p style="font-size:.78rem;color:var(--c-muted);margin-bottom:var(--sp-sm);font-style:italic;">
+                          Artiklerne herunder er eksterne mediers egne tekster og repræsenterer ikke Kystforeningens holdning.
+                        </p>
+<a class="presse-kort" href="https://dinavis.dk/samfund/ECE17500943/borgmester-moedes-med-kritikere-af-grobund-hvorfor-stoetter-du-et-usolidarisk-parallelsamfund/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis</div>
+<div class="presse-overskrift">Borgmester mødes med kritikere af Grobund: Hvorfor støtter du et usolidarisk parallelsamfund?</div>
+<div class="presse-beskr">Artikel om mødet mellem borgmesteren og kritikere af planerne om en ny landsby ved Ålerne.</div>
+<div class="presse-laes">Læs artiklen ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/samfund/ECE16450014/explainer-spildevandsprop-forhindrer-grobund-i-at-lave-landsby/" rel="noopener" target="_blank">
+<div class="presse-kilde">Din Avis</div>
+<div class="presse-overskrift">Explainer: Spildevandsprop forhindrer Grobund i at lave landsby</div>
+<div class="presse-beskr">Forklaring af den centrale tekniske hindring for Grobunds planer: spildevandshåndtering i kystnært område.</div>
+<div class="presse-laes">Læs artiklen ↗</div>
+</a>
+</div>
+<div class="sag-tab-panel" id="grobund-kom">
+<p style="font-size:.84rem;color:var(--c-muted);margin-bottom:var(--sp-sm);">
+                          Officielle kommunale og myndighedskilder om Helhedsplanen for Ålerne og Grobund-projektet.
+                        </p>
+<a class="presse-kort" href="https://aabendagsorden.syddjurs.dk" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Åben Indsigt · Syddjurs Kommune · Fra aktindsigt</div>
+<div class="presse-overskrift">Recirkulering af næringsstoffer – spildevandsrapport fra Grobund (september 2026)</div>
+<div class="presse-beskr">Teknisk rapport om kildesortering og lokal spildevandshåndtering i Grobund landsby, udarbej­det af Grobunds Plancirkel og offentliggjort via Syddjurs Kommunes aktinsigtsportal Åben Indsigt. Grobund påstår i sin egen rapport, at de foreslåede løsninger til spildevandshåndtering og anvendelse af human gødning er miljømæssigt forsvarlige og juridisk holdbare. Der er tale om Grobunds egen vurdering og ikke en dokumenteret, endelig myndighedsgodkendelse. Offentliggørelse via Åben Indsigt er ikke udtryk for en kommunal godkendelse. Find rapporten ved at søge på "Grobund" eller "spildevand" i portalen. <em>Type: Projektrapport · Ikke-officielt kommunalt dokument.</em></div>
+<div class="presse-laes">Søg i Åben Indsigt ↗</div>
+</a>
+<a class="presse-kort" href="https://www.syddjurs.dk/borger/natur-og-miljoe/aalerne" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune</div>
+<div class="presse-overskrift">Helhedsplan for Ålerne – Syddjurs Kommune</div>
+<div class="presse-beskr">Kommunens officielle side om Helhedsplanen for Ålerne, med helhedsplanen, høringssvar, bemærkningsnotat og den videre proces.</div>
+<div class="presse-laes">Gå til kommunens side ↗</div>
+</a>
+<a class="presse-kort" href="https://aabendagsorden.syddjurs.dk" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune</div>
+<div class="presse-overskrift">Åben Indsigt – politiske dagsordener og referater</div>
+<div class="presse-beskr">Kommunens åbne portal med dagsordener og referater fra byråd og udvalg, herunder alle behandlinger af Helhedsplanen for Ålerne og Grobund.</div>
+<div class="presse-laes">Gå til Åben Indsigt ↗</div>
+</a>
+<a class="presse-kort" href="https://www.syddjurs.dk/politik-og-indflydelse/hoeringer-og-afgoerelser" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune</div>
+<div class="presse-overskrift">Høringer og afgørelser</div>
+<div class="presse-beskr">Kommunens høringsportal med alle offentlige høringer, herunder Kommuneplan 2024, Helhedsplanen og dispensationssagen for Kaarsbergsvej 2 (sagsnr. 25/22279).</div>
+<div class="presse-laes">Gå til høringer ↗</div>
+</a>
+<a class="presse-kort" href="https://www.syddjurs.dk/politik/udviklingsprojekter/helhedsplan-for-aalerne" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune · Vedtaget 25. juni 2025</div>
+<div class="presse-overskrift">Helhedsplan for Ålerne – officiel projektside</div>
+<div class="presse-beskr">Kommunens officielle projektside for Helhedsplan for Ålerne, vedtaget af byrådet den 25. juni 2025. En helhedsplan er ikke juridisk bindende og giver ikke i sig selv ret til at bygge – en lokalplan skal vedtages særskilt.</div>
+<div class="presse-laes">Gå til projektside ↗</div>
+</a>
+<a class="presse-kort" href="https://www.syddjurs.dk/media/qedlfqzv/helhedsplan-for-aalerne_endelig-version.pdf" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune · Juni 2025</div>
+<div class="presse-overskrift">Vedtaget helhedsplan for Ålerne (PDF)</div>
+<div class="presse-beskr">Den endelige vedtagne helhedsplan for Ålerne, godkendt af byrådet i juni 2025. Direkte link til kommunens officielle PDF-dokument.</div>
+<div class="presse-laes">Hent PDF ↗</div>
+</a>
+<a class="presse-kort" href="https://2025.syddjurs.dk/da/hoeringer-og-afgoerelser/oversigt/helhedsplan-for-aalerne-tidlig-hoering/" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Syddjurs Kommune · Høringsportal</div>
+<div class="presse-overskrift">Høringssvar fra borgerne – tidlig høring om Ålerne</div>
+<div class="presse-beskr">Kommunens høringsside med borgernes indsendte høringssvar til den tidlige høring om Helhedsplanen for Ålerne.</div>
+<div class="presse-laes">Se borgernes høringssvar ↗</div>
+</a>
+<div style="margin-top:var(--sp-md);padding-top:var(--sp-md);border-top:1px solid var(--c-border);">
+<a class="btn btn-ocean" href="https://www.syddjurs.dk/politik/udviklingsprojekter/helhedsplan-for-aalerne" rel="noopener" style="display:inline-flex;align-items:center;gap:.5rem;background:var(--c-ocean,#1a6e8e);color:#fff;padding:.65rem 1.2rem;border-radius:6px;font-size:.88rem;font-weight:600;text-decoration:none;" target="_blank">
+                            Følg sagen hos Syddjurs Kommune <span>↗</span>
+</a>
+</div>
+</div>
+</div>
+</div><!-- /sag-grobund -->
+<!-- SAG-INDHOLD: HJELM -->
+<div class="sag-detalje-indhold" id="sag-hjelm">
+<div class="sag-detalje">
+<div class="sag-tabs">
+<button class="sag-tab" data-tab="hjelm-baggrund">Baggrund</button>
+<button class="sag-tab aktiv" data-tab="hjelm-nyt">Seneste nyt</button>
+<button class="sag-tab" data-tab="hjelm-dok">Høringer</button>
+<button class="sag-tab" data-tab="hjelm-arbejde">Vores arbejde</button>
+<button class="sag-tab" data-tab="hjelm-presse">Presse</button>
+<button class="sag-tab" data-tab="hjelm-kom">Myndighedskilder</button>
+</div>
+<div class="sag-tab-panel" id="hjelm-baggrund">
+<h4>Råstofindvinding sydøst for Hjelm</h4>
+<p>Miljøstyrelsen, som er statslig myndighed for råstofindvinding på havbunden, har den 6. februar 2026 meddelt Aarhus Havn og Aarhus Vand en tilladelse til at indvinde op til <strong>8 millioner m³ sand</strong> fra havbunden sydøst for øen Hjelm i Kattegat.</p>
+<p>Indvindingen er planlagt til at levere materialer til anlægsprojekter ved Tangkrogen i Aarhus. Tilladelsen er meddelt efter en miljøvurdering, og Miljøstyrelsen har i sin afgørelse vurderet, at indvindingen kan gennemføres på de fastsatte vilkår.</p>
+<p>Hjelm Banke er en undersøisk sandbanke i Kattegat. Området ligger i nærheden af Djurslands kyst og er af betydning for de marine naturforhold i Kattegat.</p>
+<p><em>Kystforeningen Djursland følger sagen og vil orientere om eventuelle høringer eller initiativer.</em></p>
+</div>
+<div class="sag-tab-panel aktiv" id="hjelm-nyt">
+<h4>Seneste nyt</h4>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">6. februar 2026</span>
+<p><strong>Miljøstyrelsen meddeler tilladelse.</strong> Aarhus Havn og Aarhus Vand modtager tilladelse til indvinding af op til 8 millioner m³ sand fra Hjelm Banke. Tilladelsen er udstedt med en række vilkår og er baseret på Miljøstyrelsens miljøvurdering af projektet.</p>
+</div>
+</div>
+<div class="sag-tab-panel" id="hjelm-arbejde">
+<h4>Vores arbejde</h4>
+<p>Kystforeningen Djursland har endnu ikke iværksat konkrete initiativer i relation til Hjelm Banke-sagen. Vi følger udviklingen og vil orientere vores medlemmer, hvis sagen giver anledning til handling fra foreningens side.</p>
+<p><em>Har du oplysninger eller synspunkter i denne sag, er du velkommen til at kontakte os.</em></p>
+</div>
+<div class="sag-tab-panel" id="hjelm-dok">
+<h4>Dokumenter</h4>
+<div class="dok-liste">
+<div class="dok-item">
+<div class="dok-ikon">📄</div>
+<div class="dok-info">
+<div class="dok-titel">Afgørelse – Tilladelse til råstofindvinding ved Hjelm Banke</div>
+<div class="dok-meta">Miljøstyrelsen · Februar 2026 · Sagsnr. 506</div>
+<a class="dok-link" href="https://mst.dk/media/nryluudm/afgoerelse-506-ja-hjelm-banke-februar-2026.pdf" rel="noopener noreferrer" target="_blank">
+                                Læs Miljøstyrelsens afgørelse (PDF) ↗
+                              </a>
+</div>
+</div>
+</div>
+<p class="dok-note"><em>Dokumentet er tilgængeligt direkte hos Miljøstyrelsen (mst.dk). Kystforeningen Djursland er ikke afsender af afgørelsen.</em></p>
+</div>
+<div class="sag-tab-panel" id="hjelm-presse">
+<h4>Presse og debat</h4>
+<div class="presse-grid">
+<a class="presse-kort" href="https://dinavis.dk/debat/ECE19713878/rettet-lyt-til-fiskerne-for-de-betaler-prisen-for-andres-oedelaeggelser" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Din Avis · Debat · 7. oktober 2026</div>
+<div class="presse-overskrift">Rettet: Lyt til fiskerne – for de betaler prisen for andres ødelæggelser</div>
+<div class="presse-meta">Af Ebba Grethe Møgelvang Laursen, medlem af Kystforeningen Djursland</div>
+<div class="presse-beskr">Debatindlæg om konsekvenserne af havbundsindvinding for fiskebestande og det marine miljø. Forfatteren nævner bl.a. projektet "Nordkystens Fremtid" og Hjelm Dyb og opfordrer lokale politikere til at modvirke råstofindvinding i nærliggende havområder. <em>Artiklen er rettet 8. oktober 2026 – en tidligere fejlagtig oplysning om Aarhus Havns udvidelse er korrigeret.</em></div>
+<div class="presse-laes">Læs debatindlægget hos Din Avis ↗</div>
+</a>
+<a class="presse-kort" href="https://dinavis.dk/samfund/ECE13891207/hjelm-dyb-ikke-robust-nok/" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Din Avis – Historisk artikel · April 2022</div>
+<div class="presse-overskrift">Hjelm Dyb ikke robust nok</div>
+<div class="presse-beskr">Artikel fra april 2022 om vurderingen af Hjelm Dybs robusthed i forbindelse med råstofindvinding i området.</div>
+<div class="presse-laes">Læs artiklen hos Din Avis ↗</div>
+</a>
+</div>
+<p class="presse-note"><em>Debatindlæg afspejler forfatterens egne synspunkter og er ikke udtryk for Kystforeningen Djurslands officielle holdning.</em></p>
+</div>
+<div class="sag-tab-panel" id="hjelm-kom">
+<h4>Myndighedskilder</h4>
+<p class="kilde-note">Råstofindvinding på havbunden reguleres af <strong>Miljøstyrelsen</strong>, som er en statslig myndighed under Miljøministeriet – ikke en kommunal myndighed.</p>
+<div class="presse-grid">
+<a class="presse-kort" href="https://mst.dk/media/nryluudm/afgoerelse-506-ja-hjelm-banke-februar-2026.pdf" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Miljøstyrelsen</div>
+<div class="presse-overskrift">Afgørelse 506-JA – Hjelm Banke (februar 2026)</div>
+<div class="presse-beskr">Miljøstyrelsens officielle afgørelse om tilladelse til råstofindvinding af op til 8 mio. m³ sand sydøst for Hjelm. Indeholder vilkår, miljøvurdering og klagefrist.</div>
+<div class="presse-laes">Læs afgørelse (PDF) ↗</div>
+</a>
+<a class="presse-kort" href="https://mst.dk/erhverv-og-myndigheder/tilladelser-og-godkendelser/raastofindvinding/" rel="noopener noreferrer" target="_blank">
+<div class="presse-kilde">Miljøstyrelsen</div>
+<div class="presse-overskrift">Råstofindvinding – generel information</div>
+<div class="presse-beskr">Miljøstyrelsens overordnede information om tilladelser til indvinding af råstoffer fra havbunden i Danmark.</div>
+<div class="presse-laes">Gå til Miljøstyrelsen ↗</div>
+</a>
+<a class="presse-kort" href="https://aarhus.dk/media/fb1jw5am/besvarelse.pdf?format=noformat" rel="noopener noreferrer" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Aarhus Kommune · 10. marts 2026</div>
+<div class="presse-overskrift">Besvarelse: 10-dages forespørgsel om råstofindvinding ved Hjelm Banke</div>
+<div class="presse-beskr">Borgmester Anders Winnerskjold og kommunaldirektør Martin Østergaard Christensen besvarer Isabella Heilmanns (Ø) forespørgsel om sandindvinding til Aarhus ReWater-projektet. Kommunen oplyser, at Planklagenævnets afgørelse kun berørte Yderhavn-planlægningen og ikke indvindingstilladelsen, som sorterer under Miljøstyrelsen. Aarhus Havns gældende tilladelse dækker op til 2 mio. m³ sand til Tangkrogen og ReWater. Sagsnr. EMN-2024-031353.</div>
+<div class="presse-laes">Læs besvarelse (PDF) ↗</div>
+</a>
+</div>
+</div>
+</div>
+</div><!-- /sag-hjelm -->
+<!-- SAG-INDHOLD: FJELLERUP -->
+<div class="sag-detalje-indhold" id="sag-fjellerup">
+<div class="sag-detalje">
+<div class="sag-tabs" role="tablist">
+<button class="sag-tab" data-tab="fjellerup-baggrund">Baggrund</button>
+<button class="sag-tab aktiv" data-tab="fjellerup-nyt">Seneste nyt</button>
+<button class="sag-tab" data-tab="fjellerup-dok">Høringer</button>
+<button class="sag-tab" data-tab="fjellerup-arbejde">Vores arbejde</button>
+<button class="sag-tab" data-tab="fjellerup-presse">Presse</button>
+<button class="sag-tab" data-tab="fjellerup-kom">Kommunale kilder</button>
+</div>
+<div class="sag-tab-panel" id="fjellerup-baggrund">
+<p>Norddjurs Kommune arbejder med et samlet udviklingsprojekt kaldet <strong>Fjellerup Udvikling</strong>, der omfatter fire indsatsområder direkte ved Fjellerup Strand. Projektet har til formål at udvikle stranden som turistmål og rekreativt område.</p>
+<p>Kommunen beskriver følgende fire nedslag i projektet:</p>
+<h4>1. Pælene</h4>
+<p>Området ved de eksisterende pæle i strandkanten indgår i planlægningen som et rekreativt opholds- og aktivitetsrum.</p>
+<h4>2. Promenadebroen</h4>
+<p>Der planlægges en promenade og badebro ved Fjellerup Strand, der skal styrke ophold og adgang til vandet for badegjæster og besøgende.</p>
+<h4>3. Makrelfabrikken</h4>
+<p>Den tidligere Makrelfabrik ved stranden er udpeget til omdannelse. Kommunen oplyser, at det forfaldne byggeri kan udvikles til turiststed med butikker og spisesteder.</p>
+<h4>4. Tæppet</h4>
+<p>Det fjerde nedslag, kaldet "Tæppet", er et strandnært areal der indgår i helhedsplanlægningen for området.</p>
+<p style="font-size:.82rem;color:var(--c-muted);margin-top:var(--sp-sm);">
+                          Ovenstående beskriver kommunens egne oplysninger om projektet. Kystforeningen Djurslands vurderinger fremgår under "Vores arbejde".
+                        </p>
+</div>
+<div class="sag-tab-panel aktiv" id="fjellerup-nyt">
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">9. oktober 2026</span>
+<strong>Norddjurs Kommune: Ny lokalplan fører Fjellerup Udvikling til næste fase</strong>
+<p>Norddjurs Kommune offentliggjorde den 9. oktober 2026 en officiel meddelelse om lokalplanens vedtagelse. Kommunen beskriver, at den vedtagne lokalplan muliggør ny strandpromenade og badebro, rekreative opholdsarealer samt renovering eller omdannelse af to forfaldne bygninger. Tidsplanen peger mod sommeren 2028 for åbning af badebro og opholdsområder.</p>
+<p><em>Vigtigt:</em> Lokalplanens vedtagelse er ikke en fuld anlægsgodkendelse. Der udestår yderligere myndighedstilladelser (bl.a. fra Kystdirektoratet), projektering og en aftale med rådgiverfirma. Kommunalbestyrelsen skal derudover i starten af 2027 træffe valg om tre kommunale anlægselementer.</p>
+<p style="font-size:.82rem;color:var(--c-muted);">Kilde: <a href="https://norddjurs.dk/nyheder/2026/oktober/ny-lokalplan-foerer-fjellerup-udvikling-til-naeste-fase" rel="noopener" target="_blank">Norddjurs Kommune, 9. oktober 2026</a></p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">6. oktober 2026</span>
+<strong>Lokalplan 134-707 og Kommuneplantillæg nr. 3 vedtaget</strong>
+<p>Norddjurs Kommunalbestyrelse vedtog den 6. oktober 2026 endeligt Lokalplan 134-707 og Kommuneplantillæg nr. 3 for Fjellerup Udvikling. Planerne er vedtaget med de ændringer, forvaltningen anbefalede efter den offentlige høring – herunder at kobber udgår som materiale, at en del af matrikel 11u udtages af planen, og at belysning i delområde 3 begrænses til stibelysning. Beslutningen var forberedt i Natur-, Miljø- og Teknikudvalget den 21. september og Økonomiudvalget den 29. september 2026.</p>
+<p><em>Vigtig præcision:</em> Vedtagelsen af lokalplanen er ikke det samme som fuld anlægsgodkendelse. Der kræves fortsat øvrige tilladelser fra Norddjurs Kommune og Kystdirektoratet, samt en prøvegravning ved delområde 4. Kommunen forventer aftale med rådgiverfirma inden udgangen af 2026, og politikere skal i starten af 2027 træffe valg for tre kommunale elementer.</p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">25. juni 2026</span>
+<strong>8 ugers offentlig høring afsluttet</strong>
+<p>Høringsfristen for Lokalplanforslag 134-707 og Kommuneplantillæg nr. 3 udløb den 25. juni 2026. Der indkom 13 høringssvar, herunder ét fra Styrelsen for Grøn Arealomlægning og Vandmiljø (SGAV). Kommuneplantillægget blev genudsendt den 2. juli 2026 som følge af en teknisk fejl på Plandata.dk – ny høringsfrist den 27. august 2026.</p>
+</div>
+<div class="sag-nyt-item">
+<span class="sag-nyt-dato">23. marts 2026</span>
+<strong>Lokalplanforslag og miljørapport offentliggjort</strong>
+<p>Natur-, Miljø- og Teknikudvalget offentliggjorde Forslag til Lokalplan 134-707 og Kommuneplantillæg nr. 3 med tilhørende miljørapport den 23. marts 2026. Planen opdeler projektet i fire delområder svarende til den eksisterende forsøgsdispensation.</p>
+</div>
+<p style="font-size:.82rem;color:var(--c-muted);margin-top:var(--sp-sm);">
+                          Kilde: <a href="https://norddjurs.meetingsplus.dk/committees/kommunalbestyrelsen/06-10-2026" rel="noopener" target="_blank">Kommunalbestyrelsens dagsorden og beslutningsprotokol, 6. oktober 2026</a> · <a href="https://norddjurs.dk/oplev-norddjurs/fjellerup-udvikling" rel="noopener" target="_blank">Norddjurs Kommune – Fjellerup Udvikling</a>
+</p>
+<p style="font-size:.82rem;color:var(--c-muted);border-left:3px solid var(--c-gold);padding-left:.75rem;margin-top:var(--sp-sm);">
+<strong>Bemærk:</strong> Ibrugtagning af badebro og rekreative arealer forventes sommeren 2028 – under forudsætning af, at lokalplanen ikke ankes, og at øvrige tilladelser opnås rettidigt.
+                        </p>
+</div>
+<div class="sag-tab-panel" id="fjellerup-arbejde">
+<p>Kystforeningen Djursland arbejder ikke kun med sager i Syddjurs Kommune. Fjellerup-sagen illustrerer, at foreningen følger relevante kystsager i både Syddjurs og Norddjurs – overalt hvor kystlandskab, natur og rekreative værdier er i spil.</p>
+<p>Vi formidler offentligt tilgængeligt materiale og følger kommunens planproces. Foreningen vil deltage i relevante høringer, hvis planerne berører kystlandskabet på måder, der falder inden for foreningens formål.</p>
+<p style="font-size:.82rem;color:var(--c-muted);">
+                          Kystforeningen har endnu ikke afgivet høringssvar i Fjellerup-sagen. Siden opdateres løbende.
+                        </p>
+</div>
+<div class="sag-tab-panel" id="fjellerup-dok">
+<h4>Officielle dokumenter</h4>
+<p style="font-size:.84rem;color:var(--c-muted);margin-bottom:var(--sp-sm);">Dokumenterne nedenfor er offentliggjort af Norddjurs Kommune. Kystforeningen Djursland har ikke afgivet egne dokumenter i sagen endnu.</p>
+<a class="dok-row" href="https://norddjurs.meetingsplus.dk/committees/kommunalbestyrelsen/06-10-2026/protocol/06-10-2026-beslutningsprotokolpdf?downloadMode=open" rel="noopener noreferrer" style="border:1px solid var(--c-border);margin-bottom:.4rem;" target="_blank">
+<span class="dok-ikon">📄</span>
+<span class="dok-tekst">
+<strong>Beslutningsprotokol – Kommunalbestyrelsen 6. oktober 2026</strong>
+<span class="dok-meta">Norddjurs Kommune · Oktober 2026 · PDF</span>
+</span>
+<span class="dl">↗</span>
+</a>
+<a class="dok-row" href="https://norddjurs.cowiplan.dk/media/3615/kommuneplantillaeg-nr-3-projekt-fjellerup-udvikling-tillaeg-til-kommuneplan-2025.pdf" rel="noopener noreferrer" style="border:1px solid var(--c-border);margin-bottom:.4rem;" target="_blank">
+<span class="dok-ikon">📄</span>
+<span class="dok-tekst">
+<strong>Kommuneplantillæg nr. 3 – Fjellerup Udvikling</strong>
+<span class="dok-meta">Norddjurs Kommune · 2026 · PDF</span>
+</span>
+<span class="dl">↗</span>
+</a>
+<a class="dok-row" href="https://norddjurs.dk/Media/638954218702936234/DN%20Norddjurs%20henvendelse%2012%20september%202025%20med%20svar%20fra%20forvaltningen.pdf" rel="noopener noreferrer" style="border:1px solid var(--c-border);margin-bottom:.4rem;" target="_blank">
+<span class="dok-ikon">📄</span>
+<span class="dok-tekst">
+<strong>DN Norddjurs henvendelse og forvaltningens svar</strong>
+<span class="dok-meta">Norddjurs Kommune · September 2025 · PDF</span>
+</span>
+<span class="dl">↗</span>
+</a>
+<p style="font-size:.82rem;color:var(--c-muted);margin-top:var(--sp-sm);">
+                          Øvrige dokumenter – herunder miljørapport, samlede høringssvar og politiske sagsdokumenter – er tilgængelige på <a href="https://norddjurs.dk/oplev-norddjurs/fjellerup-udvikling" rel="noopener" target="_blank">Norddjurs Kommunes projektside</a>.
+                        </p>
+</div>
+<div class="sag-tab-panel" id="fjellerup-presse">
+<p style="font-size:.78rem;color:var(--c-muted);margin-bottom:var(--sp-sm);font-style:italic;">
+                          Artiklerne herunder er eksterne mediers egne tekster og repræsenterer ikke Kystforeningens holdning.
+                        </p>
+<a class="presse-kort" href="https://norddjursliv.dk/storslaaede-planer-i-fjellerup-forfaldent-byggeri-kan-blive-til-turiststed-med-butikker-og-spisesteder/" rel="noopener" target="_blank">
+<div class="presse-kilde">NorddjursLIV</div>
+<div class="presse-overskrift">Storslåede planer i Fjellerup: Forfaldent byggeri kan blive til turiststed med butikker og spisesteder</div>
+<div class="presse-beskr">Artikel om kommunens planer for den tidligere Makrelfabrik og øvrig strandudvikling ved Fjellerup.</div>
+<div class="presse-laes">Læs artiklen ↗</div>
+</a>
+<a class="presse-kort" href="https://norddjursliv.dk/haaabet-er-lysegroennt-i-fjellerup/" rel="noopener" target="_blank">
+<div class="presse-kilde">NorddjursLIV</div>
+<div class="presse-overskrift">Håbet er lysegrønt i Fjellerup</div>
+<div class="presse-beskr">Artikel om den lokale stemning og forventningerne til udviklingen ved Fjellerup Strand.</div>
+<div class="presse-laes">Læs artiklen ↗</div>
+</a>
+<a class="presse-kort" href="https://www.tv2ostjylland.dk/norddjurs/storstilet-strandprojekt-kan-blive-til-virkelighed" rel="noopener" target="_blank">
+<div class="presse-kilde">TV2 Østjylland · November 2024 · Kamilla Sørensen</div>
+<div class="presse-overskrift">Storstilet strandprojekt kan blive til virkelighed, men det deler vandene</div>
+<div class="presse-beskr">Folketing giver forsøgstilladelse til ni kyst- og naturturismeprojekter, herunder "Fjellerup Udvikling". Projektet omfatter flydebro, "Makrelfabrikken" til aktiviteter og overnatning, badebro samt bundgarnspæle. Politisk opbakning fra Norddjurs Kommune, men Danmarks Naturfredningsforening advarer mod klimabelastning og påvirkning af naturområdet.</div>
+<div class="presse-laes">Læs artiklen hos TV2 Østjylland ↗</div>
+</a>
+</div>
+<div class="sag-tab-panel" id="fjellerup-kom">
+<p style="font-size:.84rem;color:var(--c-muted);margin-bottom:var(--sp-sm);">
+                          Officielle kommunale kilder om Fjellerup Udvikling og den tilhørende lokalplanproces i Norddjurs Kommune.
+                        </p>
+<a class="presse-kort" href="https://www.norddjurs.dk/fjellerup-udvikling" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Norddjurs Kommune</div>
+<div class="presse-overskrift">Fjellerup Udvikling – projektside</div>
+<div class="presse-beskr">Kommunens hovedside med projektbeskrivelse, status, høringssvar, dokumenter og politisk behandling af Fjellerup Udvikling.</div>
+<div class="presse-laes">Gå til kommunens projektside ↗</div>
+</a>
+<a class="presse-kort" href="https://www.norddjurs.dk/lokalplan-134-707" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Norddjurs Kommune</div>
+<div class="presse-overskrift">Lokalplanforslag 134-707 – Fjellerup Udvikling</div>
+<div class="presse-beskr">Offentliggørelse vedrørende Lokalplanforslag 134-707 og Kommuneplantillæg nr. 3 for Fjellerup Udvikling.</div>
+<div class="presse-laes">Gå til lokalplanforslaget ↗</div>
+</a>
+<a class="presse-kort" href="https://www.norddjurs.dk/hoeringer" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Norddjurs Kommune</div>
+<div class="presse-overskrift">Høringer – Norddjurs Kommune</div>
+<div class="presse-beskr">Norddjurs Kommunes høringsportal med offentlige høringer over lokalplaner og kommuneplantillæg, herunder sager der vedrører Fjellerup.</div>
+<div class="presse-laes">Gå til høringer ↗</div>
+</a>
+<a class="presse-kort" href="https://norddjurs.dk/nyheder/2026/oktober/ny-lokalplan-foerer-fjellerup-udvikling-til-naeste-fase" rel="noopener" style="border-color:var(--c-ocean);" target="_blank">
+<div class="presse-kilde" style="color:var(--c-ocean);">Norddjurs Kommune · 9. oktober 2026</div>
+<div class="presse-overskrift">Ny lokalplan fører Fjellerup Udvikling til næste fase</div>
+<div class="presse-beskr">Officiel meddelelse fra Norddjurs Kommune om den vedtagne lokalplan. Lokalplanen er vedtaget, men yderligere myndighedstilladelser og projektering udestår, inden anlægsarbejdet kan starte. Åbning af badebro og opholdsarealer forventes sommeren 2028.</div>
+<div class="presse-laes">Læs kommunens meddelelse ↗</div>
+</a>
+</div>
+</div>
+</div><!-- /sag-fjellerup -->
+</div><!-- /sag-detalje-panel -->
+</div>
+</div>
+</div>
+<!-- ════════════════════════════════════════════
+     BESTYRELSE
+════════════════════════════════════════════ -->
+<div class="page" id="page-bestyrelse">
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Hvem driver foreningen</p>
+<h1 class="page-hero-title">Bestyrelse</h1>
+</div>
+</div>
+<div class="page-body">
+<div class="mw">
+<!-- Bestyrelse valgt på generalforsamling 25. september 2026 -->
+<p style="font-size:.82rem;color:var(--c-muted);margin-bottom:var(--sp-lg);">
+        Valgt på ordinær generalforsamling den 25. september 2026.
+      </p>
+<div class="bst-grid" id="bst-grid">
+<article class="bst-kort">
+<div class="bst-avatar">👤</div>
+<h3>Elsebeth Due Kjeldsen</h3>
+<div class="bst-role">Formand</div>
+<a class="bst-email" href="mailto:elsebethduekjeldsen@gmail.com"><span class="bst-email-ikon" aria-hidden="true">✉</span>elsebethduekjeldsen@gmail.com</a>
+</article>
+<article class="bst-kort">
+<div class="bst-avatar">👤</div>
+<h3>John Finmann</h3>
+<div class="bst-role">Næstformand</div>
+<a class="bst-email" href="mailto:j.finmann@mail.dk"><span class="bst-email-ikon" aria-hidden="true">✉</span>j.finmann@mail.dk</a>
+</article>
+<article class="bst-kort">
+<div class="bst-avatar">👤</div>
+<h3>Åse Bønløkke</h3>
+<div class="bst-role">Kasserer</div>
+</article>
+<article class="bst-kort">
+<div class="bst-avatar">👤</div>
+<h3>John Palm Nielsen</h3>
+<div class="bst-role">Bestyrelsesmedlem</div>
+<a class="bst-email" href="mailto:john.palm.nielsen@icloud.com"><span class="bst-email-ikon" aria-hidden="true">✉</span>john.palm.nielsen@icloud.com</a>
+</article>
+<article class="bst-kort">
+<div class="bst-avatar">👤</div>
+<h3>Ivan Bundgaard Sørensen</h3>
+<div class="bst-role">Bestyrelsesmedlem</div>
+<a class="bst-email" href="mailto:ibs@ibsmanagement.dk"><span class="bst-email-ikon" aria-hidden="true">✉</span>ibs@ibsmanagement.dk</a>
+</article>
+<article class="bst-kort">
+<div class="bst-avatar">👤</div>
+<h3>Sean Blicher</h3>
+<div class="bst-role">Suppleant</div>
+<a class="bst-email" href="mailto:marschall68@gmail.com"><span class="bst-email-ikon" aria-hidden="true">✉</span>marschall68@gmail.com</a>
+</article>
+<article class="bst-kort">
+<div class="bst-avatar">👤</div>
+<h3>Kim Withen Olesen</h3>
+<div class="bst-role">Suppleant</div>
+<a class="bst-email" href="mailto:kim@marstrandnielsen.dk"><span class="bst-email-ikon" aria-hidden="true">✉</span>kim@marstrandnielsen.dk</a>
+</article>
+</div>
+</div>
+</div>
+</div>
+<!-- ════════════════════════════════════════════
+     GENERALFORSAMLING OG DOKUMENTER
+════════════════════════════════════════════ -->
+<div class="page" id="page-gf">
+<button aria-label="Luk dokumenter og gå tilbage" class="page-luk-knap" id="gf-luk-knap" title="Luk og gå tilbage">✕</button>
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Vedtægter · Nyhedsbreve · Høringssvar</p>
+<h1 class="page-hero-title">Dokumenter<br/>&amp; høringssvar</h1>
+</div>
+</div>
+<div class="page-body">
+<div class="mw-sm">
+<p style="font-size:.88rem;color:var(--c-muted);margin-bottom:var(--sp-xl);">
+        Alle officielle dokumenter, høringssvar og indsigelser er frit tilgængelige. Klik for at åbne eller downloade som PDF.
+      </p>
+<!-- VEDTÆGTER -->
+<div class="dok-section">
+<div class="dok-cat-title">Vedtægter</div>
+<div class="dok-list">
+<a class="dok-row dok-pdf-intern" data-pdf-src="assets/documents/vedtaegter/vedtaegter-kystforeningen-djursland.pdf" data-pdf-titel="Vedtægter – Kystforeningen Djursland" href="assets/documents/vedtaegter/vedtaegter-kystforeningen-djursland.pdf" rel="noopener">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Vedtægter – Kystforeningen Djursland</strong>
+<span>Vedtaget 25. juli 2024 · Ændret på generalforsamling 25. september 2026</span>
+</div>
+<span class="dl">👁</span>
+</a>
+</div>
+</div>
+<!-- BØLGE: separator over nyhedsbreve -->
+<div aria-hidden="true" class="kfd-wave" style="margin:var(--sp-md,1rem) -1.5rem 0; opacity:.35;">
+  <svg viewBox="0 0 1440 28" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,14 C240,28 480,0 720,14 C960,28 1200,4 1440,14 L1440,28 L0,28 Z" fill="#1a5a8c"/>
+    <path d="M0,20 C180,8 420,26 720,18 C1020,10 1260,24 1440,20 L1440,28 L0,28 Z" fill="#0d2233" opacity="0.6"/>
+  </svg>
+</div>
+<!-- NYHEDSBREVE -->
+<div class="dok-section">
+<div class="dok-cat-title">Nyhedsbreve</div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-12.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 12</strong>
+<span>November 2026</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-11.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 11</strong>
+<span>August 2026</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-10.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 10</strong>
+<span>Juni 2026</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-09.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 9</strong>
+<span>April 2026</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-08.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 8</strong>
+<span>December 2025</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-07.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 7</strong>
+<span>Juni 2025</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-06.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 6</strong>
+<span>April 2025</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-05.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 5</strong>
+<span>Januar 2025</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-04.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 4 – Velkomstbrev</strong>
+<span>August 2024</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/nyhedsbreve/nyhedsbrev-03.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Nyhedsbrev 3</strong>
+<span>November 2024</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+</div>
+</div>
+<!-- HØRINGSSVAR -->
+<div class="dok-section">
+<div class="dok-cat-title">Høringssvar</div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-vindmoeller-faergehavnen-2025.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Høringssvar – Kæmpevindmøller ved Ebeltoft Færgehavn</strong>
+<span>Januar 2025 · Kommuneplan 2024, punkt 1.1.T2</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-grobund-kommuneplan-2025.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Høringssvar – Grobund og Kommuneplan 2024</strong>
+<span>5. januar 2025 · Indsigelse mod arealer ved Ålerne</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-bosetning-aalerne-2024.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Nej til yderligere bosætning ved Ålerne</strong>
+<span>29. juni 2024 · Første høringssvar som forening</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/indsigelser/indsigelse-dispensation-kaarsbergsvej-2026.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Høringssvar – Dispensation Kaarsbergsvej 2</strong>
+<span>August 2026 · Sagsnr. 25/22279 · Syddjurs Kommune</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+</div>
+</div>
+<!-- GENERALFORSAMLINGER -->
+<div class="dok-section">
+<div class="dok-cat-title">Generalforsamlinger</div>
+<!-- 2026 -->
+<div class="dok-year-label" style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-muted);padding:.6rem 0 .3rem;">2026 – Anden ordinære generalforsamling</div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/aktiviteter/referat-generalforsamling-2026.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Referat fra generalforsamlingen 25. september 2026</strong>
+<span>Ordinær generalforsamling · Kystforeningen Djursland</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/aktiviteter/beretning-generalforsamling-2026.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Bestyrelsens beretning 2026</strong>
+<span>25. september 2026 · Anden ordinære generalforsamling</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+</div>
+<!-- 2024 stiftende -->
+<div class="dok-year-label" style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-muted);padding:.6rem 0 .3rem;margin-top:.5rem;">2024 – Stiftende generalforsamling</div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/aktiviteter/referat-stiftende-generalforsamling-2024.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Referat fra stiftende generalforsamling</strong>
+<span>Juli 2024 · Kystforeningen Djursland stiftet</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+</div>
+<!-- 2025 -->
+<div class="dok-year-label" style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-muted);padding:.6rem 0 .3rem;margin-top:.5rem;">2025 – Første ordinære generalforsamling</div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/aktiviteter/referat-generalforsamling-2025.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Referat fra generalforsamlingen 27. september 2025</strong>
+<span>Første ordinære generalforsamling · Ebeltoft, Aktivitetshuset</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/aktiviteter/velkomst-og-beretning-generalforsamling-2025.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Velkomst og beretning – Generalforsamling 2025</strong>
+<span>27. september 2025 · Formand Elsebeth Due Kjeldsen</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+</div>
+</div>
+<!-- GROBUND / ÅLERNE – DOKUMENTOVERSIGT -->
+<div class="dok-section" id="dok-grobund">
+<div class="dok-cat-title">Grobund / Ålerne – dokumenter</div>
+<p style="font-size:.82rem;color:var(--c-muted);margin:.25rem 0 .75rem;line-height:1.5;">
+          Tekniske rapporter, myndighedsafgørelser, høringssvar og presseomtale vedrørende planerne om etablering af landsbyen Grobund ved Ålerne syd for Ebeltoft.
+        </p>
+<!-- Kategori 1: Kommunale planer og afgørelser -->
+<div class="dok-year-label" style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-muted);padding:.6rem 0 .3rem;">
+          1 · Kommunale planer og afgørelser
+        </div>
+<div class="dok-list">
+<a class="dok-row" href="https://www.syddjurs.dk/borger/natur-og-miljoe/aalerne" rel="noopener" target="_blank">
+<span class="icon">🔗</span>
+<div class="info">
+<strong>Helhedsplan for Ålerne – Syddjurs Kommunes officielle side</strong>
+<span>Syddjurs Kommune · Vedtaget af byrådet 25. juni 2025 · Helhedsplanen er ikke juridisk bindende</span>
+</div>
+<span class="dl">↗</span>
+</a>
+<a class="dok-row" href="https://www.syddjurs.dk/politik/udviklingsprojekter/helhedsplan-for-aalerne" rel="noopener" target="_blank">
+<span class="icon">🔗</span>
+<div class="info">
+<strong>Helhedsplan for Ålerne – officiel projektside</strong>
+<span>Syddjurs Kommune · Projektside med dokumentation og procesforløb</span>
+</div>
+<span class="dl">↗</span>
+</a>
+<a class="dok-row" href="https://www.syddjurs.dk/media/qedlfqzv/helhedsplan-for-aalerne_endelig-version.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Vedtaget helhedsplan for Ålerne (PDF)</strong>
+<span>Syddjurs Kommune · Vedtaget juni 2025 · Ikke juridisk bindende</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="https://2025.syddjurs.dk/da/hoeringer-og-afgoerelser/oversigt/helhedsplan-for-aalerne-tidlig-hoering/" rel="noopener" target="_blank">
+<span class="icon">🔗</span>
+<div class="info">
+<strong>Høringssvar fra borgerne – tidlig høring om Ålerne</strong>
+<span>Syddjurs Kommune · Borgernes indsendte høringssvar til den tidlige høring</span>
+</div>
+<span class="dl">↗</span>
+</a>
+</div>
+<!-- Kategori 2: Vandhåndtering og afvanding -->
+<div class="dok-year-label" style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-muted);padding:.6rem 0 .3rem;margin-top:.5rem;">
+          2 · Vandhåndtering og afvanding
+        </div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/grobund/vandhaandteringsplan-grobund-2026.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Grobund Landsby – Vandhåndteringsplan (overfladvand)</strong>
+<span>27. marts 2026 · K-LAR Miljørådgivning, udarbejdet for Syddjurs Kommune · 20 sider</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+</div>
+<!-- Kategori 3: Trafik og adgangsforhold -->
+<div class="dok-year-label" style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-muted);padding:.6rem 0 .3rem;margin-top:.5rem;">
+          3 · Trafik og adgangsforhold
+        </div>
+<div class="dok-list">
+<div class="dok-row document-awaiting-permission" rel="noopener" target="_blank" title="PDF afventer tilladelse til offentliggørelse">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Trafikafviklingsplaner, Grobund – Notat</strong>
+<span>15. januar 2026 · Rambøll Transport, udarbejdet for Syddjurs Kommune · 10 sider</span>
+</div>
+<span class="dl">⬇</span>
+<small> · PDF afventer offentliggørelsestilladelse</small></div>
+</div>
+<!-- Kategori 4: Høringssvar og indsigelser -->
+<div class="dok-year-label" style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-muted);padding:.6rem 0 .3rem;margin-top:.5rem;">
+          4 · Høringssvar og indsigelser
+        </div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-bosetning-aalerne-2024.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Nej til yderligere bosætning ved Ålerne</strong>
+<span>29. juni 2024 · Foreningens første høringssvar · Kystforeningen Djursland</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/grobund/indsigelse-kommuneplan-grobund-aalerne-2025.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Indsigelse – Kommuneplan 2024 vedr. Grobund / Ålerne</strong>
+<span>5. januar 2025 · Kystforeningen Djursland · Indsigelse mod punkt 1.1.E7 m.fl. i Kommuneplan 2024</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-grobund-kommuneplan-2025.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Høringssvar – Grobund og Kommuneplan 2024</strong>
+<span>5. januar 2025 · Kystforeningen Djursland</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+</div>
+<!-- Kategori 5: Presseartikler og baggrundsmateriale -->
+<div class="dok-year-label" style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-muted);padding:.6rem 0 .3rem;margin-top:.5rem;">
+          5 · Presseartikler og baggrundsmateriale
+        </div>
+<div class="dok-list">
+<div class="dok-row document-awaiting-permission" rel="noopener" target="_blank" title="PDF afventer tilladelse til offentliggørelse">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Politikere svigter naturen – kommunen fraviger egen helhedsplan</strong>
+<span>2. februar 2026 · Jyllands-Posten · Debat ved Elsebeth Due Kjeldsen</span>
+</div>
+<span class="dl">⬇</span>
+<small> · PDF afventer offentliggørelsestilladelse</small></div>
+<div class="dok-row document-awaiting-permission" rel="noopener" target="_blank" title="PDF afventer tilladelse til offentliggørelse">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Politikere svigter naturen – kommunen fraviger egen helhedsplan</strong>
+<span>2. februar 2026 · Ebeltoft Folketidende (online) · Debat ved Elsebeth Due Kjeldsen</span>
+</div>
+<span class="dl">⬇</span>
+<small> · PDF afventer offentliggørelsestilladelse</small></div>
+<div class="dok-row document-awaiting-permission" rel="noopener" target="_blank" title="PDF afventer tilladelse til offentliggørelse">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Politikere svigter naturen – kommunen fraviger egen helhedsplan</strong>
+<span>4. februar 2026 · Ebeltoft Folketidende (print) · Debat ved Elsebeth Due Kjeldsen</span>
+</div>
+<span class="dl">⬇</span>
+<small> · PDF afventer offentliggørelsestilladelse</small></div>
+<div class="dok-row document-awaiting-permission" rel="noopener" target="_blank" title="PDF afventer tilladelse til offentliggørelse">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Politisk vilje til at finde en løsning for kystforeningen</strong>
+<span>3. marts 2026 · Ebeltoft Folketidende · Kultur-, fritids- og landsdistriktsudvalget rækker hånden ud</span>
+</div>
+<span class="dl">⬇</span>
+<small> · PDF afventer offentliggørelsestilladelse</small></div>
+<div class="dok-row document-awaiting-permission" rel="noopener" target="_blank" title="PDF afventer tilladelse til offentliggørelse">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Er Grobund vigtigere end velfærd?</strong>
+<span>27. april 2026 · Din Avis (Syddjurs) · Debat ved John Finmann, Lager og Logistikchef, Ebeltoft</span>
+</div>
+<span class="dl">⬇</span>
+<small> · PDF afventer offentliggørelsestilladelse</small></div>
+<a class="dok-row" href="assets/documents/grobund/bidrager-grobund-til-samfundet-2025.pdf" rel="noopener" target="_blank">
+<span class="icon">📰</span>
+<div class="info">
+<strong>Bidrager Grobund positivt til samfundet?</strong>
+<span>Ca. 2025 (kommunalvalg-periode) · Debat ved Elsebeth Due Kjeldsen, formand · Kystforeningen Djursland</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+</div>
+</div><!-- /dok-grobund -->
+<!-- DYNAMISKE DOKUMENTER FRA SUPABASE (vises når aktiv) -->
+<div id="dok-areas"></div>
+</div>
+</div>
+</div>
+<!-- ════════════════════════════════════════════
+     BLIV MEDLEM
+════════════════════════════════════════════ -->
+<div class="page" id="page-medlem">
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Støt bevarelsen</p>
+<h1 class="page-hero-title">Bliv medlem</h1>
+</div>
+</div>
+<div class="page-body" style="text-align:center;">
+<div class="mw-xs">
+<p style="font-size:.9rem;color:var(--c-muted);margin-bottom:var(--sp-lg);">
+        Alle kan melde sig ind – uanset bopæl.
+      </p>
+<div class="membership-box">
+<div class="mb-top">
+<div style="display:flex;justify-content:center;gap:2rem;flex-wrap:wrap;padding:.5rem 0;">
+<div style="text-align:center;">
+<div class="mb-price" id="mb-price" style="font-size:2.2rem;">100 kr.</div>
+<div style="font-size:.78rem;opacity:.8;margin-top:.2rem;">Personligt medlemskab / år</div>
+</div>
+<div style="text-align:center;">
+<div style="font-size:1.6rem;font-family:var(--font-display);font-weight:400;line-height:1;">50 kr.</div>
+<div id="mb-note" style="font-size:.78rem;opacity:.8;margin-top:.2rem;">Ægtefælle/samlever i samme husstand / år</div>
+</div>
+</div>
+</div>
+<ul aria-label="Fordele ved medlemskab" class="mb-perks">
+<li>Nyhedsbrev og løbende orientering om foreningens arbejde</li>
+<li>Adgang til alle arrangementer og aktiviteter</li>
+<li>Stemmeret på den årlige generalforsamling</li>
+<li>Mulighed for at påvirke foreningens arbejde og prioriteter</li>
+</ul>
+<div style="background:rgba(0,0,0,.04);border-radius:8px;padding:.85rem 1rem;margin-bottom:1rem;font-size:.85rem;line-height:1.8;">
+<div style="font-weight:700;margin-bottom:.3rem;color:var(--c-ink);">Bankoverførsel</div>
+<div>Reg.nr.: <strong>8117</strong> &nbsp;·&nbsp; Kontonr.: <strong>1764734</strong> <button class="kopi-btn" data-kopi="8117 / 1764734" title="Kopiér bankoplysninger" type="button">📋</button></div>
+<div style="font-size:.78rem;color:var(--c-muted);margin-top:.2rem;">Husk at skrive navn og "Medlem" i beskedfeltet</div>
+</div>
+<div class="mb-form">
+<input autocomplete="name" class="fi" id="m-navn" placeholder="Navn *" type="text"/>
+<input autocomplete="email" class="fi" id="m-email" placeholder="E-mail *" type="email"/>
+<input autocomplete="tel" class="fi" id="m-tlf" placeholder="Telefon (valgfrit)" type="tel"/>
+<textarea class="fi" id="m-kommentar" placeholder="Kommentar (valgfrit)" style="height:72px;"></textarea>
+<button class="btn btn-primary btn-full" id="btn-tilmeld" type="button">
+            Send tilmelding <span class="arrow">→</span>
+</button>
+<div class="alert" id="m-alert" role="alert"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ════════════════════════════════════════════
+     HØRINGSSVAR & INDSIGELSER
+════════════════════════════════════════════ -->
+<div class="page" id="page-hoeringssvar">
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Demokrati &amp; borgerinddragelse</p>
+<h1 class="page-hero-title">Høringssvar<br/>&amp; indsigelser</h1>
+</div>
+</div>
+<div class="page-body">
+<div class="mw-sm">
+<p style="font-size:.9rem;color:var(--c-muted);margin-bottom:var(--sp-xl);max-width:540px;line-height:1.75;">
+        Foreningen afgiver høringssvar og indsigelser i offentlige planprocesser
+        der berører Djurslands kystlandskab og natur. Alle dokumenter er frit tilgængelige.
+      </p>
+<!-- HØRINGSSVAR -->
+<div class="dok-section">
+<div class="dok-cat-title">Høringssvar</div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-vindmoeller-faergehavnen-2025.pdf" rel="noopener" target="_blank">
+<span class="icon">📋</span>
+<div class="info">
+<strong>Kæmpevindmøller ved Ebeltoft Færgehavn</strong>
+<span>Januar 2025 · Kommuneplan 2024, punkt 1.1.T2</span>
+</div>
+<span class="dl" style="color:var(--c-navy);font-size:.8rem;font-weight:700;white-space:nowrap;">Læs høringssvar →</span>
+</a>
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-grobund-kommuneplan-2025.pdf" rel="noopener" target="_blank">
+<span class="icon">📋</span>
+<div class="info">
+<strong>Grobund og Kommuneplan 2024</strong>
+<span>5. januar 2025 · Indsigelse mod arealer ved Ålerne til tekniske anlæg</span>
+</div>
+<span class="dl" style="color:var(--c-navy);font-size:.8rem;font-weight:700;white-space:nowrap;">Læs høringssvar →</span>
+</a>
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-bosetning-aalerne-2024.pdf" rel="noopener" target="_blank">
+<span class="icon">📋</span>
+<div class="info">
+<strong>Nej til yderligere bosætning ved Ålerne</strong>
+<span>29. juni 2024 · Foreningens første høringssvar</span>
+</div>
+<span class="dl" style="color:var(--c-navy);font-size:.8rem;font-weight:700;white-space:nowrap;">Læs høringssvar →</span>
+</a>
+</div>
+</div>
+<!-- INDSIGELSER -->
+<div class="dok-section">
+<div class="dok-cat-title">Indsigelser</div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/indsigelser/indsigelse-dispensation-kaarsbergsvej-2026.pdf" rel="noopener" target="_blank">
+<span class="icon">📋</span>
+<div class="info">
+<strong>Dispensationsansøgning – Kaarsbergsvej 2</strong>
+<span>August 2026 · Sagsnr. 25/22279 · Syddjurs Kommune</span>
+</div>
+<span class="dl" style="color:var(--c-navy);font-size:.8rem;font-weight:700;white-space:nowrap;">Læs indsigelse →</span>
+</a>
+</div>
+</div>
+<div style="margin-top:var(--sp-xl);padding:var(--sp-md);background:var(--c-cream);border-left:3px solid var(--c-gold);">
+<p style="font-size:.84rem;color:var(--c-stone);line-height:1.7;margin:0;">
+          Vil du støtte foreningens arbejde? Du er altid velkommen til at
+          <button class="btn btn-ghost btn-sm" data-goto="kontakt" style="display:inline-flex;vertical-align:middle;margin-left:.3rem;">kontakte os →</button>
+</p>
+</div>
+</div>
+</div>
+</div>
+<!-- ════════════════════════════════════════════
+     KONTAKT
+════════════════════════════════════════════ -->
+<div class="page" id="page-kontakt">
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Skriv til os</p>
+<h1 class="page-hero-title">Kontakt</h1>
+</div>
+</div>
+<div class="page-body">
+<div class="mw">
+<div class="kontakt-grid">
+<div class="kontakt-info">
+<div class="k-block">
+<h4>Kontaktperson</h4>
+<div class="k-row"><span class="ki">👤</span><span id="k-navn">Elsebeth Due Kjeldsen</span></div>
+<div class="k-row"><span class="ki">📧</span>
+<a href="mailto:elsebethduekjeldsen@gmail.com" id="k-email">elsebethduekjeldsen@gmail.com</a></div>
+<div class="k-row"><span class="ki">📞</span>
+<a href="tel:+4529442740" id="k-tlf">+45 29 44 27 40</a></div>
+</div>
+<div class="k-block">
+<h4>Find os</h4>
+<div class="k-row"><span class="ki">📍</span><span>Djursland, Region Midtjylland</span></div>
+<div class="k-row"><span class="ki">📘</span>
+<a href="https://www.facebook.com/groups/1627389338104320/" id="k-fb" rel="noopener" target="_blank">
+                Kystforeningen Djursland på Facebook</a></div>
+</div>
+<!-- FACEBOOK QR-KODE -->
+<div class="fb-qr-boks">
+<div class="fb-qr-label">Følg os på Facebook</div>
+<a aria-label="Gå til Kystforeningen Djurslands Facebook-gruppe" href="https://www.facebook.com/groups/1627389338104320/" rel="noopener" target="_blank">
+<img alt="QR-kode til Kystforeningen Djurslands Facebook-gruppe" class="fb-qr-img" src="assets/facebook-qr.png"/>
+</a>
+<p class="fb-qr-tekst">
+              Scan QR-koden eller tryk på den for at besøge
+              Kystforeningen Djurslands Facebook-gruppe.
+            </p>
+</div>
+<p class="text-muted">Vi svarer normalt inden for 3 hverdage.</p>
+</div>
+<div class="k-form">
+<input autocomplete="name" class="fi" id="k-navn-form" placeholder="Dit navn *" type="text"/>
+<input autocomplete="email" class="fi" id="k-email-form" placeholder="Din e-mail *" type="email"/>
+<textarea class="fi" id="k-besked" placeholder="Din besked *"></textarea>
+<button class="btn btn-navy btn-full" id="btn-kontakt" type="button">
+            Send besked <span class="arrow">→</span>
+</button>
+<div class="alert" id="k-alert" role="alert"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- BØLGE: indhold → footer -->
+<div aria-hidden="true" class="kfd-wave">
+  <svg viewBox="0 0 1440 44" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <path d="M0,22 C320,44 640,0 960,22 C1120,33 1300,16 1440,22 L1440,44 L0,44 Z" fill="#0d2233" opacity="0.45"/>
+    <path d="M0,32 C200,12 480,44 760,28 C1040,12 1240,40 1440,32 L1440,44 L0,44 Z" fill="#0d2233"/>
+  </svg>
+</div>
+<!-- ════════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════════ -->
+<footer role="contentinfo">
+<strong>Kystforeningen Djursland</strong>
+<p>Bevarelse af naturen og de rekreative kystområder på Djursland</p>
+<p style="margin-top:.3rem;">
+    Langagervej 5, 8400 Ebeltoft · CVR: <span id="f-cvr">44995514</span> · © 2026
+    <br/>Partipolitisk uafhængig forening
+  </p>
+<nav aria-label="Footer" class="footer-links">
+<a href="#" id="fp-priv">Privatlivspolitik</a>
+<span aria-hidden="true">·</span>
+<a href="#" id="fp-cook">Cookiepolitik</a>
+<span aria-hidden="true">·</span>
+<a href="admin.html" id="fp-admin">Admin</a>
+</nav>
+</footer>
+<!-- ════════════════════════════════════════════
+     MODALER
+════════════════════════════════════════════ -->
+<div aria-labelledby="sag-modal-h2" aria-modal="true" class="modal-ov" id="modal-sag" role="dialog">
+<div class="modal">
+<div class="modal-hdr">
+<h2 id="sag-modal-h2">Sag</h2>
+<button aria-label="Luk" class="modal-close" data-close="modal-sag">✕</button>
+</div>
+<div class="modal-body" id="sag-modal-body"></div>
+</div>
+</div>
+<div aria-labelledby="besked-h2" aria-modal="true" class="modal-ov" id="modal-besked" role="dialog">
+<div class="modal">
+<div class="modal-hdr">
+<h2 id="besked-h2">Besked klar</h2>
+<button aria-label="Luk" class="modal-close" data-close="modal-besked">✕</button>
+</div>
+<div class="modal-body">
+<p id="bd-intro"></p>
+<div aria-label="Beskedindhold" class="besked-boks" id="bd-tekst"></div>
+<div class="besked-btns">
+<button class="btn btn-primary btn-sm" id="bd-kopi">📋 Kopiér</button>
+<a class="btn btn-navy btn-sm" href="#" id="bd-mailto">✉ Åbn e-mailprogram</a>
+<button class="btn btn-ghost btn-sm" data-close="modal-besked">Luk</button>
+</div>
+<p class="text-muted" style="margin-top:.8rem;">
+        Send til: <strong id="bd-til"></strong>
+</p>
+</div>
+</div>
+</div>
+<div aria-labelledby="priv-h2" aria-modal="true" class="modal-ov" id="modal-priv" role="dialog">
+<div class="modal">
+<div class="modal-hdr">
+<h2 id="priv-h2">Privatlivspolitik</h2>
+<button aria-label="Luk" class="modal-close" data-close="modal-priv">✕</button>
+</div>
+<div class="modal-body">
+<p><strong>Kystforeningen Djursland</strong> er dataansvarlig for de personoplysninger vi behandler.</p>
+<h3>Oplysninger vi behandler</h3>
+<ul><li>Navn, e-mail og telefon ved medlemstilmelding</li><li>Navn, e-mail og besked ved kontakthenvendelse</li></ul>
+<h3>Formål og retsgrundlag</h3>
+<p>Oplysningerne bruges til at administrere medlemskab og besvare henvendelser (GDPR art. 6, stk. 1, litra a og b).</p>
+<h3>Opbevaring</h3>
+<p>Medlemsoplysninger slettes senest 1 år efter udmeldelse.</p>
+<h3>Dine rettigheder</h3>
+<p>Ret til indsigt, berigtigelse og sletning. Klage til <a href="https://datatilsynet.dk" rel="noopener" target="_blank">Datatilsynet</a>.</p>
+<p>Kontakt: <a href="mailto:info@kystforeningendj.dk">info@kystforeningendj.dk</a></p>
+</div>
+</div>
+</div>
+<div aria-labelledby="cook-h2" aria-modal="true" class="modal-ov" id="modal-cook" role="dialog">
+<div class="modal">
+<div class="modal-hdr">
+<h2 id="cook-h2">Cookiepolitik</h2>
+<button aria-label="Luk" class="modal-close" data-close="modal-cook">✕</button>
+</div>
+<div class="modal-body">
+<p>Denne hjemmeside gemmer udelukkende funktionelle data i din browser. Vi anvender ingen tracking, ingen analysecookies og ingen reklamecookies.</p>
+<p>Spørgsmål: <a href="mailto:info@kystforeningendj.dk">info@kystforeningendj.dk</a></p>
+</div>
+</div>
+</div>
+<!-- ════════════════════════════════════════════
+     AUTOMATISK NYHEDSOVERVÅGNING – v1.0.62
+════════════════════════════════════════════ -->
+<div class="page" id="page-radar">
+<div class="page-hero">
+<div class="mw">
+<p class="section-label">Automatisk nyhedsovervågning</p>
+<h1 class="page-hero-title">Nyheder og sagsovervågning</h1>
+</div>
+</div>
+<div class="page-body">
+<div class="mw">
+
+<div id="news-radar-panel">
+  <div class="nr-header">
+    <span class="nr-badge">📡 Automatisk overvågning</span>
+    <span class="nr-sidst-tjekket" id="nr-sidst-txt">Henter status…</span>
+  </div>
+
+  <!-- Sagfilter -->
+  <div class="nr-sag-filter" id="nr-filter">
+    <button class="nr-filter-btn aktiv" data-filter="alle">Alle sager</button>
+    <button class="nr-filter-btn" data-filter="draby">Dråby Strand</button>
+    <button class="nr-filter-btn" data-filter="vosnaes">Vosnæs</button>
+    <button class="nr-filter-btn" data-filter="grobund">Grobund/Ålerne</button>
+    <button class="nr-filter-btn" data-filter="hjelm">Hjelm Banke</button>
+    <button class="nr-filter-btn" data-filter="fjellerup">Fjellerup Strand</button>
+  </div>
+
+  <!-- Nyhedsliste -->
+  <div class="nr-liste" id="nr-liste">
+    <div class="nr-tom-besked" id="nr-indlaes">Indlæser nyheder…</div>
+  </div>
+
+  <!-- Vis skjulte -->
+  <div class="nr-vis-skjulte-wrap" id="nr-vis-skjulte-wrap" style="display:none;">
+    <button class="nr-vis-skjulte-btn" id="nr-vis-skjulte-btn">
+      Vis skjulte artikler
+    </button>
+  </div>
+
+  <!-- Admin-status -->
+  <div class="nr-admin-status">
+    <div class="nr-admin-dot" id="nr-admin-dot"></div>
+    <span id="nr-admin-txt">Administratorfunktioner kræver login</span>
+    <span id="nr-login-link" style="display:none;">
+      · <a href="admin.html" style="color:var(--c-ocean,#1a5a8c);">Log ind som admin ↗</a>
+    </span>
+  </div>
+
+  <!-- Kildestatus (vises kun for admin) -->
+  <details class="nr-kilde-detaljer" style="margin-top:.8rem;">
+    <summary style="font-size:.78rem;cursor:pointer;color:var(--c-muted,#777);user-select:none;">
+      ▸ Kildestatus (sidst kontrolleret ved scan)
+    </summary>
+    <div class="nr-kilde-liste" id="nr-kilde-status-liste">
+      <em style="font-size:.75rem;color:var(--c-muted,#999);">Ingen kildedata endnu – scanner kører via GitHub Actions.</em>
+    </div>
+  </details>
+</div>
+
+<div style="margin-top:var(--sp-lg,2rem);padding:1rem 1.25rem;background:rgba(0,0,0,.04);border-radius:8px;font-size:.82rem;color:var(--c-muted,#777);">
+  <strong>Om den automatiske overvågning</strong><br>
+  Hjemmesiden scanner automatisk 11 kilder hver 2. time for nyheder og officielle dokumenter om foreningens fem aktive sager:
+  DinAvis, Syddjurs Kommune, Norddjurs Kommune, Aarhus Kommune, Planklagenævnet,
+  Miljø- og Fødevareklagenævnet, Kystdirektoratet, Miljøstyrelsen, Åben Indsigt, DR Nyheder og TV2 Østjylland.
+  Nye resultater tilføjes til listen og vises i nyhedsbjælken.
+  Administrator kan skjule irrelevante artikler, fremhæve vigtige nyheder og flytte artikler til rette sag.
+</div>
+
+</div><!-- /mw -->
+</div><!-- /page-body -->
+</div><!-- /page-radar -->
+
+<!-- COOKIE BANNER -->
+<div aria-label="Cookiesamtykke" id="cookie-banner" role="complementary" style="display:none;">
+<p>Vi bruger kun nødvendige cookies til drift af siden.
+    <button id="ck-laes" style="background:none;border:none;color:rgba(200,164,90,.9);text-decoration:underline;cursor:pointer;font-size:inherit;padding:0;">Læs mere</button>
+</p>
+<div class="ck-btns">
+<button class="btn btn-ghost btn-sm" id="ck-nej" style="color:#fff;border-color:rgba(255,255,255,.35);" type="button">Kun nødvendige</button>
+<button class="btn btn-primary btn-sm" id="ck-ok" type="button">OK</button>
+</div>
+</div>
+<!-- ════════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════════ -->
+<script src="js/config.js"></script>
+<script src="js/supabase-client.js"></script>
+<script src="js/app.js"></script>
+
+<!-- ════════════════════════════════════════════
+     NYHEDSBJÆLKE – tilføjet v1.0.45
+════════════════════════════════════════════ -->
+<div aria-live="polite" id="nyheds-bjaelke" role="complementary" aria-label="Seneste nyheder">
+  <div class="nb-label">Nyt</div>
+  <div class="nb-indhold">
+    <span class="nb-sag" id="nb-sag-txt"></span>
+    <span class="nb-sep" id="nb-sep">·</span>
+    <a class="nb-link" href="#" id="nb-link-txt" rel="noopener" target="_blank"></a>
+    <span class="nb-dato" id="nb-dato-txt"></span>
+  </div>
+  <div class="nb-prikker" aria-hidden="true" id="nb-prikker"></div>
+  <div class="nb-knapper">
+    <button aria-label="Pause rotation" class="nb-pause-btn" id="nb-pause-btn" title="Pause">⏸</button>
+    <button aria-label="Luk nyhedsbjælke" class="nb-luk-btn" id="nb-luk-btn" title="Luk">✕</button>
+  </div>
+</div>
+
+<!-- LUK-KNAP JS + NYHEDSBJÆLKE JS -->
+<script>
+(function() {
+  'use strict';
+
+  /* ── Vedtægt / Dokumenter-side: luk-knap ── */
+  var gfLukKnap = document.getElementById('gf-luk-knap');
+  var prevPage = 'forside';
+
+  // Spor forrige side
+  document.addEventListener('click', function(e) {
+    var btn = e.target.closest('[data-page],[data-goto]');
+    if (btn) {
+      var dest = btn.getAttribute('data-page') || btn.getAttribute('data-goto');
+      if (dest && dest !== 'gf') prevPage = dest;
+    }
+  }, true);
+
+  function updateGfKnap() {
+    var pageGf = document.getElementById('page-gf');
+    if (!pageGf) return;
+    var aktiv = pageGf.classList.contains('active');
+    if (gfLukKnap) gfLukKnap.style.display = aktiv ? 'flex' : 'none';
+    document.body.classList.toggle('gf-aktiv', aktiv);
+  }
+
+  if (gfLukKnap) {
+    gfLukKnap.addEventListener('click', function() {
+      // Navigér til forrige side via nav-btn
+      var navBtns = document.querySelectorAll('[data-page]');
+      for (var i = 0; i < navBtns.length; i++) {
+        if ((navBtns[i].getAttribute('data-page') || '') === prevPage) {
+          navBtns[i].click();
+          return;
+        }
+      }
+      // Fallback: klik forside
+      var forsideBtn = document.querySelector('[data-page="forside"]');
+      if (forsideBtn) forsideBtn.click();
+    });
+  }
+
+  // Lyt på side-ændringer (MutationObserver på body for klasse-ændringer)
+  var pageGfEl = document.getElementById('page-gf');
+  if (pageGfEl) {
+    var obs = new MutationObserver(function() { updateGfKnap(); });
+    obs.observe(pageGfEl, { attributes: true, attributeFilter: ['class'] });
+    updateGfKnap();
+  }
+
+  // Escape-tast lukker PDF-viewer eller dokumenter-siden
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      var overlay = document.getElementById('pdf-viewer-overlay');
+      if (overlay && overlay.classList.contains('aktiv')) {
+        lukkPdfViewer();
+        return;
+      }
+      var pageGf2 = document.getElementById('page-gf');
+      if (pageGf2 && pageGf2.classList.contains('active')) {
+        if (gfLukKnap) gfLukKnap.click();
+      }
+    }
+  });
+
+  /* ── PDF-viewer overlay – tilføjet v1.0.48 ── */
+  (function() {
+    var overlay    = document.getElementById('pdf-viewer-overlay');
+    var frame      = document.getElementById('pdf-viewer-frame');
+    var lukBtn     = document.getElementById('pdf-viewer-luk');
+    var dlLink     = document.getElementById('pdf-viewer-dl');
+    var fbDlLink   = document.getElementById('pdf-viewer-fallback-dl');
+    var titelEl    = document.getElementById('pdf-viewer-titel');
+    var fallbackEl = document.getElementById('pdf-viewer-fallback');
+    if (!overlay || !frame || !lukBtn) return;
+
+    function aabPdfViewer(src, titel) {
+      titelEl.textContent = titel || 'Dokument';
+      frame.src = src;
+      dlLink.href = src;
+      dlLink.download = src.split('/').pop();
+      if (fbDlLink) { fbDlLink.href = src; fbDlLink.download = dlLink.download; }
+      frame.style.display = '';
+      if (fallbackEl) fallbackEl.style.display = 'none';
+      overlay.classList.add('aktiv');
+      document.body.style.overflow = 'hidden';
+      // Fallback: iframe kan ikke vise PDF på iOS Safari – vis download-link
+      frame.onerror = function() {
+        frame.style.display = 'none';
+        if (fallbackEl) fallbackEl.style.display = 'flex';
+      };
+    }
+
+    window.lukkPdfViewer = function() {
+      overlay.classList.remove('aktiv');
+      frame.src = '';
+      document.body.style.overflow = '';
+    };
+
+    lukBtn.addEventListener('click', lukkPdfViewer);
+
+    // Delegeret klik: .dok-pdf-intern åbner viewer i stedet for nyt faneblad
+    document.addEventListener('click', function(e) {
+      var link = e.target.closest('.dok-pdf-intern');
+      if (!link) return;
+      e.preventDefault();
+      var src   = link.getAttribute('data-pdf-src') || link.getAttribute('href');
+      var titel = link.getAttribute('data-pdf-titel') || '';
+      aabPdfViewer(src, titel);
+    });
+  })();
+
+  /* ── Nyhedsbjælke ── */
+  var MAKS = 5;
+  var ROTATIONS_INTERVAL = 7000;
+
+  var MÅNEDER = {
+    'januar':1,'februar':2,'marts':3,'april':4,'maj':5,'juni':6,
+    'juli':7,'august':8,'september':9,'oktober':10,'november':11,'december':12
+  };
+
+  function parseDato(str) {
+    if (!str) return null;
+    var m = str.match(/(\d{1,2})\.\s*(\w+)\s+(\d{4})/);
+    if (!m) return null;
+    var mdr = MÅNEDER[m[2].toLowerCase()];
+    if (!mdr) return null;
+    return new Date(parseInt(m[3]), mdr - 1, parseInt(m[1]));
+  }
+
+  // Fast nyhed: Dråby høringsfrist – udløber automatisk 17. dec 2026
+  var DRAABY_FRIST = new Date(2026, 11, 16, 23, 59); // 16. dec 2026
+  var DRAABY_FAST = {
+    link: '#kort-draby',
+    titel: '⚠ Høringsfrist: 16. december 2026 – send dit høringssvar om Dråby Strand',
+    dato: DRAABY_FRIST,
+    datoStr: '16. december 2026',
+    sag: 'Dråby',
+    fast: true
+  };
+
+  function hentNyheder() {
+    var items = [];
+    // Tilføj fast Dråby-frist-nyhed hvis ikke udløbet
+    if (new Date() <= DRAABY_FRIST) {
+      items.push(DRAABY_FAST);
+    }
+
+    // 1) presse-kort med href
+    document.querySelectorAll('a.presse-kort[href]').forEach(function(el) {
+      var kildeEl = el.querySelector('.presse-kilde');
+      var ovEl = el.querySelector('.presse-overskrift');
+      if (!kildeEl || !ovEl) return;
+      var kilde = kildeEl.textContent || '';
+      var dato = parseDato(kilde);
+      var sag = '';
+      var panel = el.closest('[id]');
+      if (panel) {
+        var pid = panel.id || '';
+        if (pid.startsWith('draby') || pid.startsWith('sag-draby')) sag = 'Dråby';
+        else if (pid.startsWith('vosnæs') || pid.startsWith('sag-vosnæs')) sag = 'Vosnæs';
+        else if (pid.startsWith('grobund')) sag = 'Grobund';
+        else if (pid.startsWith('hjelm')) sag = 'Hjelm Banke';
+        else if (pid.startsWith('fjellerup')) sag = 'Fjellerup';
+      }
+      items.push({
+        link: el.href,
+        titel: (ovEl.textContent || '').trim(),
+        dato: dato,
+        datoStr: dato ? (dato.getDate() + '. ' + Object.keys(MÅNEDER)[dato.getMonth()] + ' ' + dato.getFullYear()) : '',
+        sag: sag
+      });
+    });
+
+    // 2) sag-nyt-item med link
+    document.querySelectorAll('.sag-nyt-item').forEach(function(el) {
+      var datoEl = el.querySelector('.sag-nyt-dato');
+      var strkEl = el.querySelector('strong');
+      var linkEl = el.querySelector('a[href]');
+      if (!datoEl || !strkEl || !linkEl) return;
+      var dato = parseDato(datoEl.textContent || '');
+      var sag = '';
+      var panel = el.closest('[id]');
+      if (panel) {
+        var pid = panel.id || '';
+        if (pid.startsWith('draby') || pid.startsWith('sag-draby')) sag = 'Dråby';
+        else if (pid.startsWith('vosnæs') || pid.startsWith('sag-vosnæs')) sag = 'Vosnæs';
+      }
+      items.push({
+        link: linkEl.href,
+        titel: (strkEl.textContent || '').trim(),
+        dato: dato,
+        datoStr: datoEl.textContent.trim(),
+        sag: sag
+      });
+    });
+
+    // Sortér nyeste øverst, deduplikér på link
+    var set = {};
+    items = items.filter(function(it) {
+      if (!it.link || set[it.link]) return false;
+      set[it.link] = true;
+      return true;
+    });
+    items.sort(function(a, b) {
+      if (!a.dato && !b.dato) return 0;
+      if (!a.dato) return 1;
+      if (!b.dato) return -1;
+      return b.dato - a.dato;
+    });
+    return items.slice(0, MAKS);
+  }
+
+  function initBjaelke() {
+    // Tjek sessionStorage
+    try {
+      if (sessionStorage.getItem('nb-lukket') === '1') return;
+    } catch(e) {}
+
+    var bjaelke = document.getElementById('nyheds-bjaelke');
+    if (!bjaelke) return;
+
+    var nyheder = hentNyheder();
+    if (!nyheder.length) { bjaelke.classList.add('nb-skjult'); return; }
+
+    var sagTxt  = document.getElementById('nb-sag-txt');
+    var sepEl   = document.getElementById('nb-sep');
+    var linkTxt = document.getElementById('nb-link-txt');
+    var datoTxt = document.getElementById('nb-dato-txt');
+    var prikker = document.getElementById('nb-prikker');
+    var pauseBtn = document.getElementById('nb-pause-btn');
+    var lukBtn  = document.getElementById('nb-luk-btn');
+
+    // Opbyg prikker
+    if (prikker) {
+      nyheder.forEach(function(_, i) {
+        var p = document.createElement('span');
+        p.className = 'nb-prik' + (i === 0 ? ' aktiv' : '');
+        prikker.appendChild(p);
+      });
+    }
+
+    var aktuel = 0;
+    var paused = false;
+    var timer  = null;
+
+    function vis(idx) {
+      var n = nyheder[idx];
+      if (!n) return;
+      if (linkTxt) {
+        bjaelke.querySelector('.nb-indhold').style.opacity = '0';
+        setTimeout(function() {
+          if (sagTxt) sagTxt.textContent = n.sag;
+          if (sepEl)  sepEl.style.display = n.sag ? '' : 'none';
+          if (linkTxt) { linkTxt.textContent = n.titel; linkTxt.href = n.link; }
+          if (datoTxt) datoTxt.textContent = n.datoStr ? '– ' + n.datoStr : '';
+          bjaelke.querySelector('.nb-indhold').style.opacity = '1';
+        }, 160);
+      }
+      // Opdater prikker
+      if (prikker) {
+        prikker.querySelectorAll('.nb-prik').forEach(function(p, i) {
+          p.classList.toggle('aktiv', i === idx);
+        });
+      }
+      // Juster body padding
+      requestAnimationFrame(function() {
+        document.body.style.paddingBottom = bjaelke.offsetHeight + 'px';
+      });
+    }
+
+    function næste() {
+      aktuel = (aktuel + 1) % nyheder.length;
+      vis(aktuel);
+    }
+
+    function startTimer() {
+      clearInterval(timer);
+      if (nyheder.length > 1) timer = setInterval(næste, ROTATIONS_INTERVAL);
+    }
+
+    vis(0);
+    startTimer();
+
+    // Pause ved hover / touch
+    bjaelke.addEventListener('mouseenter', function() { clearInterval(timer); });
+    bjaelke.addEventListener('mouseleave', function() { if (!paused) startTimer(); });
+    bjaelke.addEventListener('touchstart', function() { clearInterval(timer); }, { passive: true });
+    bjaelke.addEventListener('touchend',   function() { if (!paused) startTimer(); }, { passive: true });
+
+    if (pauseBtn) {
+      pauseBtn.addEventListener('click', function() {
+        paused = !paused;
+        pauseBtn.textContent = paused ? '▶' : '⏸';
+        pauseBtn.setAttribute('aria-label', paused ? 'Fortsæt rotation' : 'Pause rotation');
+        if (paused) clearInterval(timer); else startTimer();
+      });
+    }
+
+    if (lukBtn) {
+      lukBtn.addEventListener('click', function() {
+        bjaelke.classList.add('nb-skjult');
+        document.body.style.paddingBottom = '';
+        try { sessionStorage.setItem('nb-lukket', '1'); } catch(e) {}
+      });
+    }
+
+    // Håndter interne #-links i bjælken (åbn sag-kort)
+    if (linkTxt) {
+      linkTxt.addEventListener('click', function(e) {
+        var href = linkTxt.getAttribute('href') || '';
+        if (href.startsWith('#')) {
+          e.preventDefault();
+          var el = document.querySelector(href);
+          if (el) {
+            var knap = el.querySelector('.btn-laes-sag');
+            if (knap) knap.click();
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }
+      });
+    }
+
+    // Initial padding
+    requestAnimationFrame(function() {
+      document.body.style.paddingBottom = bjaelke.offsetHeight + 'px';
+    });
+  }
+
+  // Kør efter DOM er klar
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initBjaelke);
+  } else {
+    initBjaelke();
+  }
+
+})();
+
+/* ── Kopi-knapper (bankoplysninger) ── */
+(function() {
+  function setupKopiKnapper() {
+    document.querySelectorAll('.kopi-btn[data-kopi]').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var tekst = btn.getAttribute('data-kopi');
+        if (!tekst) return;
+        var orig = btn.textContent;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(tekst).then(function() {
+            btn.textContent = '✓ Kopieret';
+            btn.classList.add('kopieret');
+            setTimeout(function() { btn.textContent = orig; btn.classList.remove('kopieret'); }, 2000);
+          }).catch(function() { fallbackKopier(btn, tekst, orig); });
+        } else {
+          fallbackKopier(btn, tekst, orig);
+        }
+      });
+    });
+  }
+  function fallbackKopier(btn, tekst, orig) {
+    var ta = document.createElement('textarea');
+    ta.value = tekst; ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    try {
+      document.execCommand('copy');
+      btn.textContent = '✓ Kopieret'; btn.classList.add('kopieret');
+      setTimeout(function() { btn.textContent = orig; btn.classList.remove('kopieret'); }, 2000);
+    } catch(e) {}
+    document.body.removeChild(ta);
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupKopiKnapper);
+  } else {
+    setupKopiKnapper();
+  }
+})();
+
+/* ── PWA Installation – tilføjet v1.0.54 ── */
+(function() {
+  var deferredPrompt = null;
+
+  function erIOS() {
+    return /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  }
+  function erSafariIOS() {
+    return erIOS() && /safari/i.test(navigator.userAgent) && !/crios|fxios/i.test(navigator.userAgent);
+  }
+  function erAlleInstalleret() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+           window.navigator.standalone === true;
+  }
+
+  function visPWA() {
+    var sek = document.getElementById('pwa-install-sektion');
+    var navBtn = document.getElementById('nav-pwa-btn');
+    if (sek) sek.style.display = '';
+    if (navBtn) navBtn.style.display = '';
+  }
+
+  function setupPWA() {
+    if (erAlleInstalleret()) return; // allerede installeret
+
+    var chromeDiv = document.getElementById('pwa-install-chrome');
+    var iosDiv = document.getElementById('pwa-install-ios');
+    var unsupported = document.getElementById('pwa-install-unsupported');
+    var installBtn = document.getElementById('pwa-install-btn');
+    var navBtn = document.getElementById('nav-pwa-btn');
+
+    if (erSafariIOS()) {
+      // iOS Safari: vis vejledning
+      if (iosDiv) iosDiv.style.display = '';
+      visPWA();
+    }
+
+    // Chrome/Edge: lyt på beforeinstallprompt
+    window.addEventListener('beforeinstallprompt', function(e) {
+      e.preventDefault();
+      deferredPrompt = e;
+      if (chromeDiv) chromeDiv.style.display = '';
+      visPWA();
+
+      if (installBtn) {
+        installBtn.addEventListener('click', function() {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function() { deferredPrompt = null; });
+        });
+      }
+      if (navBtn) {
+        navBtn.addEventListener('click', function() {
+          if (!deferredPrompt) return;
+          deferredPrompt.prompt();
+          deferredPrompt.userChoice.then(function() { deferredPrompt = null; });
+        });
+      }
+    });
+
+    // Tilføj klik på nav-btn som navigerer til sektionen hvis ingen prompt endnu
+    if (navBtn) {
+      navBtn.addEventListener('click', function() {
+        if (!deferredPrompt && !erSafariIOS()) return;
+        var sek = document.getElementById('pwa-install-sektion');
+        if (sek) {
+          // skift til forside
+          var forsideBtn = document.querySelector('[data-page="forside"]');
+          if (forsideBtn) forsideBtn.click();
+          setTimeout(function() {
+            sek.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }, 150);
+        }
+      });
+    }
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupPWA);
+  } else {
+    setupPWA();
+  }
+})();
+</script>
+
+<!-- ════════════════════════════════════════════
+     NEWS RADAR FRONTEND – v1.0.62
+════════════════════════════════════════════ -->
+<script>
+(function() {
+  'use strict';
+
+  /* ── Sagnavne ── */
+  var SAG_NAVNE = {
+    draby:     'Dråby Strand',
+    vosnaes:   'Vosnæs',
+    grobund:   'Grobund/Ålerne',
+    hjelm:     'Hjelm Banke',
+    fjellerup: 'Fjellerup Strand',
+    generelt:  'Generelt'
+  };
+
+  /* ── Type-labels ── */
+  var TYPE_LABELS = {
+    artikel:   'Artikel',
+    debat:     'Debatindlæg',
+    officiel:  'Officiel kilde',
+    aktindsigt:'Aktindsigt',
+    rapport:   'Rapport'
+  };
+
+  /* ── Kildenavne (vises i kildestatus-panel) ── */
+  var KILDE_NAVNE = {
+    dinavis:          'Din Avis',
+    syddjurs:         'Syddjurs Kommune',
+    norddjurs:        'Norddjurs Kommune',
+    aarhus:           'Aarhus Kommune',
+    planklagenaevnet: 'Planklagenævnet',
+    mfkn:             'Miljø- og Fødevareklagenævnet',
+    kystdir:          'Kystdirektoratet',
+    mst:              'Miljøstyrelsen',
+    aaben_indsigt:    'Åben Indsigt',
+    dr:               'DR Nyheder',
+    tv2oj:            'TV2 Østjylland',
+    manuel:           'Manuel tilføjelse'
+  };
+
+  /* ── Admin: localStorage ── */
+  function getSkjulte() {
+    try { return JSON.parse(localStorage.getItem('nr_skjulte') || '{}'); }
+    catch(e) { return {}; }
+  }
+  function saveSkjulte(obj) {
+    try { localStorage.setItem('nr_skjulte', JSON.stringify(obj)); } catch(e) {}
+  }
+  function getFremhaevede() {
+    try { return JSON.parse(localStorage.getItem('nr_fremhaevede') || '{}'); }
+    catch(e) { return {}; }
+  }
+  function saveFremhaevede(obj) {
+    try { localStorage.setItem('nr_fremhaevede', JSON.stringify(obj)); } catch(e) {}
+  }
+  function getSagFlytninger() {
+    try { return JSON.parse(localStorage.getItem('nr_sag_flyt') || '{}'); }
+    catch(e) { return {}; }
+  }
+  function saveSagFlytninger(obj) {
+    try { localStorage.setItem('nr_sag_flyt', JSON.stringify(obj)); } catch(e) {}
+  }
+  function erAdminLoggetInd() {
+    try {
+      return !!(localStorage.getItem('sb-session') || sessionStorage.getItem('nr_admin'));
+    } catch(e) { return false; }
+  }
+
+  /* ── Render én nyhed ── */
+  function renderItem(nyhed, skjulte, fremhaevede, sagFlytninger, visSkjulte) {
+    var erSkjult    = !!(skjulte[nyhed.id]);
+    var erFremhaevet = !!(fremhaevede[nyhed.id]);
+    var aktuelSag   = sagFlytninger[nyhed.id] || nyhed.sag || 'generelt';
+
+    if (erSkjult && !visSkjulte) return null;
+
+    var div = document.createElement('div');
+    div.className = 'nr-item'
+      + (erSkjult ? ' nr-skjult-item' : '')
+      + (erFremhaevet ? ' nr-fremhaevet-item' : '');
+    div.dataset.sag = aktuelSag;
+    div.dataset.id  = nyhed.id;
+
+    var sagNavn   = SAG_NAVNE[aktuelSag] || aktuelSag || '—';
+    var typeLabel = TYPE_LABELS[nyhed.type] || nyhed.type || '';
+
+    // Dato-visning: skelner dok-dato vs offentliggørelses-dato
+    var datoTxt = '';
+    if (nyhed.dato) {
+      var datoLabel = nyhed.dato_type === 'afgørelsesdato' ? 'Afgørelse' :
+                      nyhed.dato_type === 'offentliggjort' ? 'Offentliggjort' : '';
+      datoTxt = (datoLabel ? datoLabel + ': ' : '') + nyhed.dato.substring(0,10);
+      if (nyhed.dato_dok && nyhed.dato_pub && nyhed.dato_dok !== nyhed.dato_pub) {
+        datoTxt += ' (dok.: ' + nyhed.dato_dok.substring(0,10) + ')';
+      }
+    }
+
+    var kildeKlass = 'nr-sag-tag sag-' + aktuelSag;
+
+    // Admin-panel
+    var adminHtml = '';
+    if (erAdminLoggetInd()) {
+      var sagOptions = '';
+      Object.keys(SAG_NAVNE).forEach(function(k) {
+        sagOptions += '<option value="' + k + '"' +
+          (k === aktuelSag ? ' selected' : '') +
+          '>' + SAG_NAVNE[k] + '</option>';
+      });
+
+      adminHtml =
+        '<div class="nr-admin-panel">' +
+          '<button class="nr-admin-btn nr-skjul-btn" data-id="' + nyhed.id + '">' +
+            (erSkjult ? '👁 Vis' : '🚫 Skjul') +
+          '</button>' +
+          '<button class="nr-admin-btn nr-frem-btn" data-id="' + nyhed.id + '">' +
+            (erFremhaevet ? '★ Fremhævet' : '☆ Fremhæv') +
+          '</button>' +
+          '<select class="nr-sag-vælger" data-id="' + nyhed.id + '" title="Flyt til sag">' +
+            sagOptions +
+          '</select>' +
+        '</div>';
+    }
+
+    div.innerHTML =
+      (erFremhaevet ? '<div class="nr-fremhaevet-banner">★ Fremhævet af foreningen</div>' : '') +
+      '<div class="nr-item-indhold">' +
+        '<div class="nr-item-meta">' +
+          '<span class="' + kildeKlass + '">' + sagNavn + '</span>' +
+          (typeLabel ? '<span class="nr-type-tag">' + typeLabel + '</span>' : '') +
+          '<span class="nr-dato">' + (nyhed.kilde || '') + (datoTxt ? ' · ' + datoTxt : '') + '</span>' +
+        '</div>' +
+        '<div class="nr-titel">' +
+          (nyhed.url
+            ? '<a href="' + nyhed.url + '" rel="noopener" target="_blank">' +
+              escHtml(nyhed.titel || '—') + ' ↗</a>'
+            : escHtml(nyhed.titel || '—')) +
+        '</div>' +
+        (nyhed.beskr ? '<div class="nr-beskr">' + escHtml(nyhed.beskr) + '</div>' : '') +
+      '</div>' +
+      adminHtml;
+
+    return div;
+  }
+
+  function escHtml(str) {
+    return String(str)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  /* ── Opdater "sidst tjekket"-tekst ── */
+  function opdaterSidstTjekket(meta) {
+    var el = document.getElementById('nr-sidst-txt');
+    if (!el) return;
+    if (!meta || !meta.sidst_tjekket) {
+      el.textContent = 'Aldrig kørt endnu'; return;
+    }
+    var d = new Date(meta.sidst_tjekket);
+    if (isNaN(d)) { el.textContent = meta.sidst_tjekket; return; }
+    var nu   = new Date();
+    var diff = Math.round((nu - d) / 60000);
+    var tidStr = diff < 2 ? 'lige nu'
+      : diff < 60 ? diff + ' min siden'
+      : diff < 24*60 ? Math.round(diff/60) + ' timer siden'
+      : Math.round(diff/1440) + ' dage siden';
+    el.textContent = 'Sidst tjekket: ' + tidStr + ' ('
+      + d.toLocaleDateString('da-DK', {day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}) + ')';
+  }
+
+  /* ── Render kildestatus-panel ── */
+  function renderKildeStatus(meta) {
+    var panel = document.getElementById('nr-kilde-status-liste');
+    if (!panel) return;
+    if (!meta || !meta.kilde_status) {
+      panel.innerHTML = '<em>Kildestatus ikke tilgængelig endnu.</em>'; return;
+    }
+    var html = '';
+    Object.keys(meta.kilde_status).forEach(function(kid) {
+      var ks = meta.kilde_status[kid];
+      html += '<div class="nr-kilde-rad ' + (ks.ok ? 'nr-kilde-ok' : 'nr-kilde-fejl') + '">' +
+        '<span class="nr-kilde-ikon">' + (ks.ok ? '✓' : '✗') + '</span>' +
+        '<span class="nr-kilde-navn">' + escHtml(ks.navn || kid) + '</span>' +
+        '<span class="nr-kilde-tal">' + (ks.antal_fundet || 0) + ' fundet</span>' +
+        (ks.fejl ? '<span class="nr-kilde-fejltxt">' + escHtml(ks.fejl) + '</span>' : '') +
+        '</div>';
+    });
+    panel.innerHTML = html || '<em>Ingen kildedata endnu.</em>';
+  }
+
+  /* ── Render hele listen ── */
+  function renderListe(nyheder, aktivFilter, visSkjulte) {
+    var liste = document.getElementById('nr-liste');
+    if (!liste) return;
+    liste.innerHTML = '';
+
+    var skjulte     = getSkjulte();
+    var fremhaevede = getFremhaevede();
+    var sagFlytninger = getSagFlytninger();
+    var vist = 0;
+
+    // Fremhævede øverst
+    var sorteret = nyheder.slice().sort(function(a, b) {
+      var af = !!(fremhaevede[a.id]);
+      var bf = !!(fremhaevede[b.id]);
+      if (af && !bf) return -1;
+      if (!af && bf) return 1;
+      return 0;
+    });
+
+    sorteret.forEach(function(n) {
+      var aktuelSag = sagFlytninger[n.id] || n.sag || 'generelt';
+      if (aktivFilter !== 'alle' && aktuelSag !== aktivFilter) return;
+      var el = renderItem(n, skjulte, fremhaevede, sagFlytninger, visSkjulte);
+      if (el) { liste.appendChild(el); vist++; }
+    });
+
+    if (vist === 0) {
+      liste.innerHTML = '<div class="nr-tom-besked">Ingen nyheder under denne sag endnu.<br>' +
+        '<small>Overvågning kører automatisk via GitHub Actions.</small></div>';
+    }
+
+    // Event-lyttere: skjul
+    liste.querySelectorAll('.nr-skjul-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var sk = getSkjulte();
+        sk[btn.dataset.id] = !sk[btn.dataset.id];
+        saveSkjulte(sk);
+        renderListe(nyheder, aktivFilter, visSkjulte);
+      });
+    });
+
+    // Event-lyttere: fremhæv
+    liste.querySelectorAll('.nr-frem-btn').forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        var fr = getFremhaevede();
+        fr[btn.dataset.id] = !fr[btn.dataset.id];
+        saveFremhaevede(fr);
+        renderListe(nyheder, aktivFilter, visSkjulte);
+      });
+    });
+
+    // Event-lyttere: flyt til sag
+    liste.querySelectorAll('.nr-sag-vælger').forEach(function(sel) {
+      sel.addEventListener('change', function() {
+        var sf = getSagFlytninger();
+        sf[sel.dataset.id] = sel.value;
+        saveSagFlytninger(sf);
+        renderListe(nyheder, aktivFilter, visSkjulte);
+      });
+    });
+
+    // Opdater vis-skjulte-knap
+    var antalSkjulte = Object.values(getSkjulte()).filter(Boolean).length;
+    var wrap = document.getElementById('nr-vis-skjulte-wrap');
+    if (wrap) wrap.style.display = antalSkjulte > 0 ? '' : 'none';
+    var vsBtn = document.getElementById('nr-vis-skjulte-btn');
+    if (vsBtn) vsBtn.textContent = visSkjulte
+      ? 'Skjul skjulte artikler (' + antalSkjulte + ')'
+      : 'Vis skjulte artikler (' + antalSkjulte + ')';
+  }
+
+  /* ── Integrer i nyhedsbjælke ── */
+  function injectIBjaelke(nyheder) {
+    window.__nrNyheder = nyheder;
+  }
+
+  /* ── Hoved-initialisering ── */
+  function initRadar() {
+    var liste     = document.getElementById('nr-liste');
+    var sidstEl   = document.getElementById('nr-sidst-txt');
+    var adminDot  = document.getElementById('nr-admin-dot');
+    var adminTxt  = document.getElementById('nr-admin-txt');
+    var loginLink = document.getElementById('nr-login-link');
+
+    // Admin-status
+    if (erAdminLoggetInd()) {
+      if (adminDot) adminDot.classList.add('aktiv');
+      if (adminTxt) adminTxt.textContent = 'Administrator logget ind – kan skjule, fremhæve og flytte artikler';
+    } else {
+      if (loginLink) loginLink.style.display = '';
+    }
+
+    var aktivFilter = 'alle';
+    var visSkjulte  = false;
+    var alleNyheder = [];
+
+    // Hent news-data.json
+    fetch('./news-data.json?v=' + Date.now())
+      .then(function(r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+      .then(function(data) {
+        alleNyheder = data.nyheder || [];
+        opdaterSidstTjekket(data._meta);
+        renderKildeStatus(data._meta);
+        injectIBjaelke(alleNyheder);
+        renderListe(alleNyheder, aktivFilter, visSkjulte);
+      })
+      .catch(function() {
+        if (liste) liste.innerHTML =
+          '<div class="nr-tom-besked">Overvågning er klar – ingen data endnu.<br>' +
+          '<small>Automatisk scan starter ved næste push til GitHub.</small></div>';
+        if (sidstEl) sidstEl.textContent = 'Ingen data endnu';
+      });
+
+    // Filter-knapper
+    var filterDiv = document.getElementById('nr-filter');
+    if (filterDiv) {
+      filterDiv.addEventListener('click', function(e) {
+        var btn = e.target.closest('.nr-filter-btn');
+        if (!btn) return;
+        filterDiv.querySelectorAll('.nr-filter-btn').forEach(function(b) { b.classList.remove('aktiv'); });
+        btn.classList.add('aktiv');
+        aktivFilter = btn.dataset.filter || 'alle';
+        renderListe(alleNyheder, aktivFilter, visSkjulte);
+      });
+    }
+
+    // Vis-skjulte knap
+    var vsBtn = document.getElementById('nr-vis-skjulte-btn');
+    if (vsBtn) {
+      vsBtn.addEventListener('click', function() {
+        visSkjulte = !visSkjulte;
+        renderListe(alleNyheder, aktivFilter, visSkjulte);
+      });
+    }
+  }
+
+  // Kør efter DOM er klar
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initRadar);
+  } else { initRadar(); }
+})();
+</script>
+</body>
+</html>
