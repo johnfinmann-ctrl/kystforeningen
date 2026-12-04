@@ -351,14 +351,79 @@ body.gf-aktiv .page-luk-knap {
   font-size:.68rem; color:#c0392b;
   flex-basis:100%; margin-top:.1rem;
 }
-/* ── Havbølger – grafisk signatur ── */
+/* ── Havbølger – grafisk signatur (dobbeltbølge, AKO-inspireret) ── */
 .kfd-wave {
   display:block; width:100%; overflow:hidden;
-  line-height:0; /* fjern uønsket mellemrum under SVG */
+  line-height:0;
   flex-shrink:0;
+  pointer-events:none;
 }
 .kfd-wave svg { display:block; width:100%; height:auto; }
 .kfd-wave-flip { transform:scaleY(-1); }
+
+/* Kompakt vertikal rytme i sektioner */
+.dark-section { padding-top:2.5rem; padding-bottom:2.5rem; }
+@media (max-width:768px) {
+  .dark-section { padding-top:1.75rem; padding-bottom:1.75rem; }
+}
+
+/* ── Dark-frames: mere kompakte og responsive ── */
+.dark-frames {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1rem;
+  padding:0 var(--sp-md,1rem) var(--sp-md,1rem);
+  max-width:900px;
+  margin:0 auto;
+}
+@media (max-width:680px) {
+  .dark-frames { grid-template-columns:1fr; gap:.6rem; }
+}
+@media (min-width:681px) and (max-width:900px) {
+  .dark-frames { grid-template-columns:repeat(3,1fr); gap:.75rem; }
+}
+.dark-frame {
+  border:1px solid rgba(255,255,255,.1);
+  border-radius:8px;
+  padding:1.1rem 1rem 1rem;
+  background:rgba(255,255,255,.04);
+  transition:background .2s, border-color .2s;
+  cursor:pointer;
+}
+.dark-frame:hover { background:rgba(255,255,255,.08); border-color:rgba(200,164,90,.35); }
+.dark-frame-body { display:flex; flex-direction:column; gap:.35rem; }
+.dark-frame-num {
+  font-size:.68rem; font-weight:700; letter-spacing:.12em;
+  color:rgba(200,164,90,.65); text-transform:uppercase;
+}
+.dark-frame-title {
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem; line-height:1.2;
+  color:#ffffff;
+}
+.dark-frame-text {
+  font-size:.82rem; line-height:1.5;
+  color:rgba(255,255,255,.65);
+  margin-top:.1rem;
+}
+.dark-frame-arrow {
+  font-size:.78rem; color:rgba(200,164,90,.8);
+  margin-top:.5rem;
+}
+.dark-section-hdr { text-align:center; padding:0 1rem 1.25rem; }
+.dark-tagline {
+  font-size:.72rem; letter-spacing:.2em; text-transform:uppercase;
+  color:rgba(200,164,90,.7); font-weight:700;
+  margin-top:.4rem;
+}
+
+/* Dokumentkort – afrundede hjørner */
+.dok-kort, .dok-item, .dok-row {
+  border-radius:8px !important;
+}
+
+/* Radar-knap flyttes til admin – skjul i public nav hvis den stadig er i DOM */
+#nav-links .nav-btn[data-page="radar"] { display:none; }
 /* Admin-indikator */
 .nr-admin-status {
   font-size:.72rem; color:var(--c-muted,#999);
@@ -410,7 +475,6 @@ body.gf-aktiv .page-luk-knap {
 <li><button class="nav-btn" data-page="gf">Dokumenter</button></li>
 <li><button class="nav-btn" data-page="hoeringssvar">Høringssvar</button></li>
 <li><button class="nav-btn" data-page="kontakt">Kontakt</button></li>
-<li><button class="nav-btn" data-page="radar" title="Automatisk nyhedsovervågning">📡 Radar</button></li>
 <li><button class="nav-btn" data-page="medlem" style="margin-left:.5rem;background:rgba(200,164,90,.18);color:var(--c-gold);border-radius:3px;padding:.4rem .8rem;">Bliv medlem</button></li>
 <li><button aria-label="Installér appen på din enhed" class="nav-btn" id="nav-pwa-btn" style="display:none;">📲 Installér appen</button></li>
 </ul>
@@ -445,11 +509,15 @@ body.gf-aktiv .page-luk-knap {
 <div class="hero-scroll-chevron"></div>
 </button>
 </section>
-<!-- BØLGE: hero → intro -->
+<!-- BØLGE: hero → intro (dobbeltbølge, kystblå) -->
 <div aria-hidden="true" class="kfd-wave">
-  <svg viewBox="0 0 1440 54" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <path d="M0,32 C240,54 480,10 720,28 C960,46 1200,14 1440,32 L1440,54 L0,54 Z" fill="#f4f8fb" opacity="0.6"/>
-    <path d="M0,42 C200,22 440,52 720,38 C1000,24 1240,50 1440,42 L1440,54 L0,54 Z" fill="#f4f8fb"/>
+  <svg viewBox="0 0 1440 72" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <!-- Bagbølge: lys kystblå, asymmetrisk, lang og blid -->
+    <path d="M0,28 C180,58 420,8 700,36 C920,58 1150,12 1440,30 L1440,72 L0,72 Z"
+          fill="#c8dde9" opacity="0.45"/>
+    <!-- Frontbølge: lys baggrund, tilspidsede ender -->
+    <path d="M0,0 L0,46 C120,66 340,22 620,44 C860,62 1100,20 1320,38 C1370,41 1410,43 1440,44 L1440,72 L0,72 Z"
+          fill="#f4f8fb"/>
   </svg>
 </div>
 <!-- INTRO -->
@@ -467,11 +535,15 @@ body.gf-aktiv .page-luk-knap {
       </p>
 </div>
 </section>
-<!-- BØLGE: intro → mørkeblå sektion -->
+<!-- BØLGE: intro → mørkeblå sektion (dobbeltbølge, havblå) -->
 <div aria-hidden="true" class="kfd-wave">
-  <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <path d="M0,24 C360,48 720,0 1080,24 C1260,36 1360,20 1440,24 L1440,48 L0,48 Z" fill="#0d2233" opacity="0.55"/>
-    <path d="M0,34 C280,14 560,46 840,30 C1120,14 1300,42 1440,34 L1440,48 L0,48 Z" fill="#0d2233"/>
+  <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <!-- Bagbølge: mellemblå, bred og naturlig -->
+    <path d="M0,22 C260,62 560,0 860,34 C1060,56 1260,10 1440,28 L1440,80 L0,80 Z"
+          fill="#1a4a6a" opacity="0.5"/>
+    <!-- Frontbølge: mørk havblå, tilspidset højre ende -->
+    <path d="M0,0 L0,42 C150,72 400,18 680,46 C900,68 1140,16 1360,38 C1410,41 1430,43 1440,44 L1440,80 L0,80 Z"
+          fill="#0d2233"/>
   </svg>
 </div>
 <!-- MØRKEBLÅ SEKTION: OPLEV · FORSTÅ · BEVAR -->
@@ -513,11 +585,15 @@ body.gf-aktiv .page-luk-knap {
 </div>
 </div>
 </section>
-<!-- BØLGE: mørkeblå → member-cta -->
-<div aria-hidden="true" class="kfd-wave kfd-wave-flip" style="margin-top:-2px;">
-  <svg viewBox="0 0 1440 48" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <path d="M0,24 C360,48 720,0 1080,24 C1260,36 1360,20 1440,24 L1440,48 L0,48 Z" fill="#0d2233" opacity="0.55"/>
-    <path d="M0,34 C280,14 560,46 840,30 C1120,14 1300,42 1440,34 L1440,48 L0,48 Z" fill="#0d2233"/>
+<!-- BØLGE: mørkeblå → member-cta (spejlvendt dobbeltbølge) -->
+<div aria-hidden="true" class="kfd-wave" style="margin-top:-2px;">
+  <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <!-- Bagbølge: mellemblå, blød -->
+    <path d="M0,80 L0,56 C200,28 460,76 760,50 C1000,28 1220,70 1440,52 L1440,0 L0,0 Z"
+          fill="#1a4a6a" opacity="0.5"/>
+    <!-- Frontbølge: mørk havblå, tilspidset venstre ende -->
+    <path d="M0,80 L0,34 C20,33 60,31 110,28 C340,8 620,60 880,38 C1100,20 1300,56 1440,42 L1440,0 L0,0 Z"
+          fill="#0d2233"/>
   </svg>
 </div>
 <!-- MEDLEMS-CTA -->
@@ -1566,11 +1642,15 @@ body.gf-aktiv .page-luk-knap {
 </a>
 </div>
 </div>
-<!-- BØLGE: separator over nyhedsbreve -->
-<div aria-hidden="true" class="kfd-wave" style="margin:var(--sp-md,1rem) -1.5rem 0; opacity:.35;">
-  <svg viewBox="0 0 1440 28" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <path d="M0,14 C240,28 480,0 720,14 C960,28 1200,4 1440,14 L1440,28 L0,28 Z" fill="#1a5a8c"/>
-    <path d="M0,20 C180,8 420,26 720,18 C1020,10 1260,24 1440,20 L1440,28 L0,28 Z" fill="#0d2233" opacity="0.6"/>
+<!-- BØLGE: separator over nyhedsbreve (dobbeltbølge, kystblå) -->
+<div aria-hidden="true" class="kfd-wave" style="margin:var(--sp-md,1rem) -1.5rem 0;">
+  <svg viewBox="0 0 1440 44" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <!-- Bagbølge: lys kystblå accent, asymmetrisk -->
+    <path d="M0,16 C220,40 500,4 800,24 C1040,40 1260,8 1440,20 L1440,44 L0,44 Z"
+          fill="#1a6e8e" opacity="0.22"/>
+    <!-- Frontbølge: mørk havblå, tilspidset -->
+    <path d="M0,0 L0,26 C100,42 300,10 560,30 C780,46 1040,10 1280,28 C1360,32 1410,34 1440,34 L1440,44 L0,44 Z"
+          fill="#0d2233" opacity="0.55"/>
   </svg>
 </div>
 <!-- NYHEDSBREVE -->
@@ -2092,11 +2172,15 @@ body.gf-aktiv .page-luk-knap {
 </div>
 </div>
 </div>
-<!-- BØLGE: indhold → footer -->
+<!-- BØLGE: indhold → footer (dobbeltbølge, dyb havblå) -->
 <div aria-hidden="true" class="kfd-wave">
-  <svg viewBox="0 0 1440 44" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-    <path d="M0,22 C320,44 640,0 960,22 C1120,33 1300,16 1440,22 L1440,44 L0,44 Z" fill="#0d2233" opacity="0.45"/>
-    <path d="M0,32 C200,12 480,44 760,28 C1040,12 1240,40 1440,32 L1440,44 L0,44 Z" fill="#0d2233"/>
+  <svg viewBox="0 0 1440 76" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+    <!-- Bagbølge: lys kystblå accent -->
+    <path d="M0,30 C200,64 500,4 800,38 C1020,62 1250,14 1440,32 L1440,76 L0,76 Z"
+          fill="#1a6e8e" opacity="0.3"/>
+    <!-- Frontbølge: mørk havblå, lang tilspidset bølge -->
+    <path d="M0,0 L0,50 C140,76 380,24 660,52 C880,74 1120,22 1340,44 C1390,47 1420,49 1440,50 L1440,76 L0,76 Z"
+          fill="#0d2233"/>
   </svg>
 </div>
 <!-- ════════════════════════════════════════════
@@ -2182,7 +2266,7 @@ body.gf-aktiv .page-luk-knap {
 </div>
 </div>
 <!-- ════════════════════════════════════════════
-     AUTOMATISK NYHEDSOVERVÅGNING – v1.0.62
+     AUTOMATISK NYHEDSOVERVÅGNING – v1.0.63
 ════════════════════════════════════════════ -->
 <div class="page" id="page-radar">
 <div class="page-hero">
@@ -2752,7 +2836,7 @@ body.gf-aktiv .page-luk-knap {
 </script>
 
 <!-- ════════════════════════════════════════════
-     NEWS RADAR FRONTEND – v1.0.62
+     NEWS RADAR FRONTEND – v1.0.63
 ════════════════════════════════════════════ -->
 <script>
 (function() {
