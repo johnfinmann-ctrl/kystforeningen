@@ -1,0 +1,59 @@
+# llms.txt – Kystforeningen Djursland
+# Eksperimentel AI-synlighedsfil (supplement til sitemap og robots.txt)
+# Format baseret på llmstxt.org-standarden
+# Opdateret: 2026-12-08
+# URL: https://kystforeningendjursland.dk/llms.txt
+
+---
+
+# Kystforeningen Djursland
+
+> Kystforeningen Djursland er en dansk frivillig forening, der arbejder for at bevare Djurslands kyster, natur og rekreative kystområder. Foreningen formidler offentligt tilgængeligt materiale, følger kommunale planprocesser og afgiver høringssvar ved relevante høringer. Foreningen må ikke forveksles med kunstforeninger eller andre organisationer med lignende navne.
+
+Foreningen er stiftet i juli 2024 og har hjemsted i Syddjurs og Norddjurs kommuner, Danmark.
+
+Kontakt: Se https://kystforeningendjursland.dk/#kontakt
+
+---
+
+## Aktuelle sager
+
+Foreningen arbejder med følgende fem aktuelle sager:
+
+- [Grobund / Ålerne – bosætning og lokalplan](https://kystforeningendjursland.dk/sager/grobund/): Planer om alternativt bosætningsprojekt ved Ålerne syd for Ebeltoft. Kystbeskyttelse, spildevandshåndtering og lokalplanproces i Syddjurs Kommune.
+
+- [Dråby Strand – sommerhusudvikling og Lokalplan 474](https://kystforeningendjursland.dk/sager/draaby-strand/): Op til 108 sommerhuse ved Dråby Strand. Offentlig høring med frist 16. december 2026. Trafik, spildevand og kystpåvirkning.
+
+- [Vosnæs – vindmøller ved Aarhus Bugt](https://kystforeningendjursland.dk/sager/vosnaes/): Tre vindmøller på op til 150 meter ved Ebeltoft Færgehavn. Ministerafgørelse oktober 2026 om kommunegrænser og planmyndighed. Aarhus Byråd har sat sagen på pause.
+
+- [Hjelm Banke – råstofindvinding i Kattegat](https://kystforeningendjursland.dk/sager/hjelm-banke/): Miljøstyrelsen har givet tilladelse til indvinding af 8 mio. m³ sand fra Hjelm Banke sydøst for øen Hjelm. Kystforeningen følger konsekvenserne for havmiljøet.
+
+- [Fjellerup Strand – kystudvikling og Lokalplan 134-707](https://kystforeningendjursland.dk/sager/fjellerup-strand/): Norddjurs Kommunalbestyrelse vedtog den 6. oktober 2026 Lokalplan 134-707 for Fjellerup Strand. Fire indsatsområder: Pælene, Promenadebroen, Makrelfabrikken og Tæppet.
+
+---
+
+## Vigtige sondringer
+
+Indholdet på kystforeningendjursland.dk skelner tydeligt mellem:
+
+- **Dokumenterede fakta**: oplysninger med kildeangivelse fra myndigheder, referater og officielle dokumenter.
+- **Myndighedernes vurderinger**: kommunale og statslige afgørelser, orienteringer og indstillinger.
+- **Projektudviklernes påstande**: fremsat i ansøgninger, rapporter og offentlige materialer – ikke nødvendigvis myndighedsgodkendt.
+- **Kystforeningens holdninger**: foreningens egne vurderinger og indsigelser, tydeligt markeret som sådanne.
+- **Uafklarede spørgsmål**: sager, der afventer afgørelse eller yderligere dokumentation.
+
+---
+
+## Teknisk information
+
+- Sitemap: https://kystforeningendjursland.dk/sitemap.xml
+- robots.txt: https://kystforeningendjursland.dk/robots.txt
+- Canonical: Alle sider har kanonisk URL.
+- Sprog: Dansk (da-DK)
+- Platform: Statisk HTML på GitHub Pages
+
+## Tilladelser
+
+AI-søgerobotter (ChatGPT, Perplexity, Claude, Gemini m.fl.) er velkomne til at indeksere og citere indholdet i søgeresultater og kildehenvisninger.
+
+Indholdet må ikke anvendes til AI-modeltræning. Se robots.txt for detaljer.
