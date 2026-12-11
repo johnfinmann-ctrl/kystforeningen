@@ -16,7 +16,7 @@
  * 8. Brugeren ser ny version
  */
 
-const CACHE_VERSION = 'kfd-v1.0.63';
+const CACHE_VERSION = 'kfd-v1.0.64';
 const CACHE_NAME    = CACHE_VERSION;
 
 const PRECACHE = [
@@ -26,6 +26,7 @@ const PRECACHE = [
   './js/config.js',
   './js/supabase-client.js',
   './js/app.js',
+  './js/tidslinje.js',
   './assets/landskab-aalerne.jpg',
   './manifest.json',
   // news-data.json: network-first (opdateres hver 2. time)
