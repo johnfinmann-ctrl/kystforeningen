@@ -84,7 +84,7 @@ function klarTilData(elementId) {
 ════════════════════════════════════════════════ */
 const PAGES = [
   'forside','om','sager',
-  'bestyrelse','gf','hoeringssvar','medlem','kontakt'
+  'bestyrelse','gf','hoeringssvar','medlem','kontakt','radar'
 ];
 let _currentPage = 'forside';
 

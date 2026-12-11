@@ -1,0 +1,73 @@
+# robots.txt – Kystforeningen Djursland
+# Opdateret: 2026-12-08
+# https://kystforeningendjursland.dk/
+
+# ---------------------------------------------------------------------------
+# SØGEROBOTTER – fuldt adgang til indeksering og søgeresultater
+# ---------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Slurp
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+# ---------------------------------------------------------------------------
+# AI-SØGEROBOTTER – tilladt til søgning og kildehenvisninger
+# Ikke tilladt til modeltræning (se nedenfor)
+# ---------------------------------------------------------------------------
+
+# OpenAI – søgerobot (ChatGPT-søgning, Bing-integration)
+User-agent: GPTBot
+Allow: /
+
+# Perplexity AI – søgerobot
+User-agent: PerplexityBot
+Allow: /
+
+# Anthropic – AI-søgning
+User-agent: ClaudeBot
+Allow: /
+
+# Google – AI-baseret søgning (Gemini, AI Overviews)
+User-agent: Google-Extended
+Allow: /
+
+# Apple – Applebot bruges til Siri og søgning, ikke primært til træning
+User-agent: Applebot
+Allow: /
+
+# ---------------------------------------------------------------------------
+# TRÆNINGSROBOTTER – ikke tilladt
+# Disse robotter bruges primært til at indsamle data til AI-modeltræning
+# ---------------------------------------------------------------------------
+
+# Common Crawl – bruges af mange AI-virksomheder til træningsdata
+User-agent: CCBot
+Disallow: /
+
+# Meta AI-træning
+User-agent: FacebookBot
+Disallow: /
+
+# Amazonbot – bruges til AI-træning
+User-agent: Amazonbot
+Disallow: /
+
+# Bytespider (ByteDance/TikTok) – bruges til AI-træning
+User-agent: Bytespider
+Disallow: /
+
+# ---------------------------------------------------------------------------
+# GENEREL ADGANG – alle andre robotter tillades
+# ---------------------------------------------------------------------------
+User-agent: *
+Allow: /
+
+# ---------------------------------------------------------------------------
+Sitemap: https://kystforeningendjursland.dk/sitemap.xml

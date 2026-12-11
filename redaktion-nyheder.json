@@ -1,0 +1,21 @@
+{
+  "_meta": {
+    "version": "1.0",
+    "beskrivelse": "Kystforeningen Djurslands egne nyheder, høringssvar, nyhedsbreve og bestyrelsesmeddelelser. Redigeres manuelt. KystRadar og news-scanner læser eller skriver aldrig denne fil.",
+    "felter": "id (unik), sag (draby|vosnaes|grobund|hjelm|fjellerup|generelt), type (hoeringssvar|nyhedsbrev|bestyrelse|nyhed), kilde, dato (ÅÅÅÅ-MM-DD), titel, beskr, url (direkte link)",
+    "sidst_opdateret": "2026-12-11"
+  },
+  "nyheder": [
+    {
+      "id": "red-2026-12-11-draaby-hoeringssvar-lokalplan-474",
+      "sag": "draby",
+      "type": "hoeringssvar",
+      "kilde": "Kystforeningen Djursland",
+      "dato": "2026-12-11",
+      "titel": "Kystforeningen gør indsigelse mod 108 sommerhuse ved Dråby Strand",
+      "beskr": "Kystforeningen Djursland gør indsigelse mod forslaget til lokalplan nr. 474 om op til 108 sommerhuse på cirka 16 hektar ved Dråby Strand og anbefaler, at Byrådet ikke vedtager lokalplanen i dens nuværende form.",
+      "url": "assets/documents/hoeringssvar/hoeringssvar-draaby-strand-lokalplan-474.pdf",
+      "redaktionel": true
+    }
+  ]
+}

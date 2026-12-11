@@ -428,8 +428,6 @@ body.gf-aktiv .page-luk-knap {
   border-radius:8px !important;
 }
 
-/* Radar-knap flyttes til admin – skjul i public nav hvis den stadig er i DOM */
-#nav-links .nav-btn[data-page="radar"] { display:none; }
 /* Admin-indikator */
 .nr-admin-status {
   font-size:.72rem; color:var(--c-muted,#999);
@@ -480,6 +478,7 @@ body.gf-aktiv .page-luk-knap {
 <li><button class="nav-btn" data-page="bestyrelse">Bestyrelse</button></li>
 <li><button class="nav-btn" data-page="gf">Dokumenter</button></li>
 <li><button class="nav-btn" data-page="hoeringssvar">Høringssvar</button></li>
+<li><button class="nav-btn" data-page="radar">Nyhedsarkiv</button></li>
 <li><button class="nav-btn" data-page="kontakt">Kontakt</button></li>
 <li><button class="nav-btn" data-page="medlem" style="margin-left:.5rem;background:rgba(200,164,90,.18);color:var(--c-gold);border-radius:3px;padding:.4rem .8rem;">Bliv medlem</button></li>
 <li><button aria-label="Installér appen på din enhed" class="nav-btn" id="nav-pwa-btn" style="display:none;">📲 Installér appen</button></li>
@@ -793,7 +792,7 @@ body.gf-aktiv .page-luk-knap {
 <!-- SAG 3: VOSNÆS -->
 <div class="sag-kort-3" id="kort-vosnæs">
 <div class="sag-kort-3-img-wrap">
-<img alt="Kort over vindmølleplaceringer ved Vosnæs med 900 meter-zone og kommunegrænse" class="sag-kort-img" src="assets/vosnæs-vindmoeller.jpg"/>
+<img alt="Kort over vindmølleplaceringer ved Vosnæs med 900 meter-zone og kommunegrænse" class="sag-kort-img" src="assets/vosnaes-vindmoeller-mark.jpg"/>
 </div>
 <div class="sag-kort-3-body">
 <div class="sag-status-badge sag-status-aktiv">Aktiv sag</div>
@@ -852,6 +851,11 @@ body.gf-aktiv .page-luk-knap {
   ⚠ STATUS: OFFENTLIG HØRING – FRIST 16. DECEMBER 2026 KL. 23.59
 </div>
 <div class="sag-nyt-item">
+<span class="sag-nyt-dato">11. december 2026</span>
+<strong>Kystforeningen gør indsigelse mod 108 sommerhuse ved Dråby Strand</strong>
+<p>Kystforeningen Djursland gør indsigelse mod forslaget til lokalplan nr. 474 om op til 108 sommerhuse på cirka 16 hektar ved Dråby Strand og anbefaler, at Byrådet ikke vedtager lokalplanen i dens nuværende form. <a href="assets/documents/hoeringssvar/hoeringssvar-draaby-strand-lokalplan-474.pdf" rel="noopener" target="_blank">Læs høringssvaret (PDF)</a></p>
+</div>
+<div class="sag-nyt-item">
 <span class="sag-nyt-dato">November 2026</span>
 <strong>Foreningen følger høringsprocessen – opfordrer medlemmer til at sende bemærkninger</strong>
 <p>Lokalplan 474 er i offentlig høring frem til 16. december 2026. Foreningen opfordrer sine medlemmer til at sende høringssvar til Syddjurs Kommune inden fristens udløb. Borgermødet den 2. november viste bred lokal modstand mod de planlagte sommerhuse. <em>Kilde: Nyhedsbrev 12, november 2026.</em></p>
@@ -892,6 +896,24 @@ body.gf-aktiv .page-luk-knap {
 </div>
 <!-- Høringssvar og indsigelser -->
 <h4 style="font-size:.92rem;font-weight:700;margin:.25rem 0 .5rem;">Høringssvar og indsigelser</h4>
+<!-- Dokumentkort: Kystforeningens høringssvar (redaktionelt, original PDF uændret) -->
+<div id="draby-hoeringssvar-kort" style="border:2px solid var(--c-ocean);border-radius:8px;padding:var(--sp-sm) var(--sp-md);margin-bottom:var(--sp-md);">
+<div style="font-size:.78rem;font-weight:700;color:var(--c-ocean);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.35rem;">Høringssvar fra Kystforeningen Djursland</div>
+<h4 style="margin:0 0 .25rem;font-size:1rem;">Lokalplan nr. 474 – Sommerhusområde ved Dråby Strand</h4>
+<p style="font-size:.82rem;color:var(--c-muted);margin:0 0 .6rem;">Sagsnr. 26/26433</p>
+<p style="font-size:.9rem;margin:0 0 .6rem;">Kystforeningen Djursland gør indsigelse mod lokalplanforslaget om etablering af op til 108 sommerhuse på cirka 16 hektar og anbefaler, at Byrådet ikke vedtager lokalplanen i dens nuværende form.</p>
+<p style="font-size:.9rem;margin:0 0 .3rem;">Høringssvaret omhandler fire centrale punkter:</p>
+<ul style="font-size:.9rem;margin:0 0 .8rem 1.2rem;">
+<li>Bevarelse af det åbne kystlandskab og undersøgelse af alternativer.</li>
+<li>Den samlede påvirkning af kystnaturen.</li>
+<li>Spildevand og grundvand.</li>
+<li>Offentlig adgang og trafiksikre forbindelser.</li>
+</ul>
+<div style="display:flex;flex-wrap:wrap;gap:.5rem;">
+<a href="assets/documents/hoeringssvar/hoeringssvar-draaby-strand-lokalplan-474.pdf" rel="noopener" style="display:inline-flex;align-items:center;min-height:44px;background:var(--c-ocean);color:#fff;padding:.5rem 1rem;border-radius:4px;font-size:.88rem;font-weight:600;text-decoration:none;" target="_blank">Læs høringssvar</a>
+<a download="hoeringssvar-draaby-strand-lokalplan-474.pdf" href="assets/documents/hoeringssvar/hoeringssvar-draaby-strand-lokalplan-474.pdf" style="display:inline-flex;align-items:center;min-height:44px;border:2px solid var(--c-ocean);color:var(--c-ocean);padding:.5rem 1rem;border-radius:4px;font-size:.88rem;font-weight:600;text-decoration:none;">Download PDF</a>
+</div>
+</div>
 <p style="font-size:.85rem;color:var(--c-muted);margin-bottom:.5rem;">
                           Høringen er åben frem til 16. december 2026. Alle kan sende bemærkninger til kommunen via linket ovenfor.
                           Det aktuelle antal modtagne høringssvar oplyses af Syddjurs Kommune.
@@ -1819,6 +1841,20 @@ body.gf-aktiv .page-luk-knap {
 </a>
 </div>
 </div>
+<!-- DRÅBY STRAND – HØRINGSSVAR -->
+<div class="dok-section">
+<div class="dok-cat-title">Dråby Strand – Høringssvar</div>
+<div class="dok-list">
+<a class="dok-row" href="assets/documents/hoeringssvar/hoeringssvar-draaby-strand-lokalplan-474.pdf" rel="noopener" target="_blank">
+<span class="icon">📄</span>
+<div class="info">
+<strong>Høringssvar – Lokalplan 474, sommerhusområde ved Dråby Strand</strong>
+<span>Sagsnr. 26/26433 · Kystforeningens indsigelse mod op til 108 sommerhuse</span>
+</div>
+<span class="dl">⬇</span>
+</a>
+</div>
+</div>
 <!-- GENERALFORSAMLINGER -->
 <div class="dok-section">
 <div class="dok-cat-title">Generalforsamlinger</div>
@@ -1845,7 +1881,7 @@ body.gf-aktiv .page-luk-knap {
 <!-- 2024 stiftende -->
 <div class="dok-year-label" style="font-size:.75rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--c-muted);padding:.6rem 0 .3rem;margin-top:.5rem;">2024 – Stiftende generalforsamling</div>
 <div class="dok-list">
-<a class="dok-row" href="assets/documents/aktiviteter/referat-stiftende-generalforsamling-2024.pdf" rel="noopener" target="_blank">
+<a class="dok-row" href="assets/documents/aktiviteter/referat-stiftende-generalforsamling.pdf" rel="noopener" target="_blank">
 <span class="icon">📄</span>
 <div class="info">
 <strong>Referat fra stiftende generalforsamling</strong>
@@ -2321,8 +2357,8 @@ body.gf-aktiv .page-luk-knap {
 <div class="page" id="page-radar">
 <div class="page-hero">
 <div class="mw">
-<p class="section-label">Automatisk nyhedsovervågning</p>
-<h1 class="page-hero-title">Nyheder og sagsovervågning</h1>
+<p class="section-label">Nyhedsarkiv</p>
+<h1 class="page-hero-title">Nyheder om foreningens sager</h1>
 </div>
 </div>
 <div class="page-body">
@@ -2330,7 +2366,7 @@ body.gf-aktiv .page-luk-knap {
 
 <div id="news-radar-panel">
   <div class="nr-header">
-    <span class="nr-badge">📡 Automatisk overvågning</span>
+    <span class="nr-badge">Nyhedsarkiv</span>
     <span class="nr-sidst-tjekket" id="nr-sidst-txt">Henter status…</span>
   </div>
 
@@ -2371,18 +2407,14 @@ body.gf-aktiv .page-luk-knap {
       ▸ Kildestatus (sidst kontrolleret ved scan)
     </summary>
     <div class="nr-kilde-liste" id="nr-kilde-status-liste">
-      <em style="font-size:.75rem;color:var(--c-muted,#999);">Ingen kildedata endnu – scanner kører via GitHub Actions.</em>
+      <em style="font-size:.75rem;color:var(--c-muted,#999);">Ingen kildedata tilgængelig.</em>
     </div>
   </details>
 </div>
 
 <div style="margin-top:var(--sp-lg,2rem);padding:1rem 1.25rem;background:rgba(0,0,0,.04);border-radius:8px;font-size:.82rem;color:var(--c-muted,#777);">
-  <strong>Om den automatiske overvågning</strong><br>
-  Hjemmesiden scanner automatisk 11 kilder hver 2. time for nyheder og officielle dokumenter om foreningens fem aktive sager:
-  DinAvis, Syddjurs Kommune, Norddjurs Kommune, Aarhus Kommune, Planklagenævnet,
-  Miljø- og Fødevareklagenævnet, Kystdirektoratet, Miljøstyrelsen, Åben Indsigt, DR Nyheder og TV2 Østjylland.
-  Nye resultater tilføjes til listen og vises i nyhedsbjælken.
-  Administrator kan skjule irrelevante artikler, fremhæve vigtige nyheder og flytte artikler til rette sag.
+  <strong>Om nyhedsarkivet</strong><br>
+  Arkivet samler Kystforeningens egne nyheder og høringssvar samt nyheder og officielle dokumenter om foreningens fem sager. Hver post viser kilde og dato og linker til originalen, hvor den kan verificeres.
 </div>
 
 </div><!-- /mw -->
@@ -2423,6 +2455,65 @@ body.gf-aktiv .page-luk-knap {
     <button aria-label="Luk nyhedsbjælke" class="nb-luk-btn" id="nb-luk-btn" title="Luk">✕</button>
   </div>
 </div>
+
+<!-- NYHEDSKILDER: news-data.json (KystRadar, automatisk) + redaktion-nyheder.json (redaktionelt) -->
+<script>
+(function() {
+  'use strict';
+  var cache = null;
+  function hentJson(url) {
+    return fetch(url + '?v=' + Date.now())
+      .then(function(r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      .catch(function() { return null; });
+  }
+  function kanon(u) {
+    try {
+      var a = new URL(u, location.href);
+      return (a.origin + a.pathname.replace(/\/+$/, '') + a.search).toLowerCase();
+    } catch (e) { return String(u || '').toLowerCase(); }
+  }
+  function titelNoegle(t) {
+    return String(t || '').toLowerCase().replace(/[^a-z0-9æøå]+/g, ' ').trim();
+  }
+  // Redaktionelle nyheder tages først og kan aldrig fjernes af dubletkontrollen; automatiske sorteres fra, hvis id, link eller titel allerede findes.
+  function saml(red, auto) {
+    var ids = {}, links = {}, titler = {}, ud = [];
+    function tilfoej(n, redaktionel) {
+      if (!n) return;
+      var id = n.id ? String(n.id) : '';
+      var lk = n.url ? kanon(n.url) : '';
+      var tk = titelNoegle(n.titel);
+      if (!redaktionel && ((id && ids[id]) || (lk && links[lk]) || (tk && titler[tk]))) return;
+      if (id) ids[id] = 1;
+      if (lk) links[lk] = 1;
+      if (tk) titler[tk] = 1;
+      ud.push(n);
+    }
+    red.forEach(function(n) { n.redaktionel = true; tilfoej(n, true); });
+    auto.forEach(function(n) { tilfoej(n, false); });
+    return ud.map(function(n, i) { return { n: n, i: i }; }).sort(function(a, b) {
+      var da = String(a.n.dato || ''), db = String(b.n.dato || '');
+      if (da !== db) return da < db ? 1 : -1;
+      return a.i - b.i;
+    }).map(function(x) { return x.n; });
+  }
+  window.KFD_NYHEDER = {
+    indlaes: function() {
+      if (!cache) {
+        cache = Promise.all([hentJson('./news-data.json'), hentJson('./redaktion-nyheder.json')]).then(function(r) {
+          var auto = r[0], red = r[1];
+          return {
+            auto: auto, redaktion: red,
+            alle: saml((red && red.nyheder) || [], (auto && auto.nyheder) || [])
+          };
+        });
+      }
+      return cache;
+    },
+    saml: saml
+  };
+})();
+</script>
 
 <!-- LUK-KNAP JS + NYHEDSBJÆLKE JS -->
 <script>
@@ -2575,6 +2666,32 @@ body.gf-aktiv .page-luk-knap {
     fast: true
   };
 
+  var EKSTERNE = [];
+  var SAG_KORT = { draby: 'Dråby', vosnaes: 'Vosnæs', grobund: 'Grobund', hjelm: 'Hjelm Banke', fjellerup: 'Fjellerup' };
+  function datoFraIso(str) {
+    var m = String(str || '').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    return m ? new Date(parseInt(m[1], 10), parseInt(m[2], 10) - 1, parseInt(m[3], 10)) : null;
+  }
+  function eksterneItems() {
+    var skjulte = {};
+    try { skjulte = JSON.parse(localStorage.getItem('nr_skjulte') || '{}'); } catch (e) {}
+    var ud = [];
+    EKSTERNE.forEach(function(n) {
+      if (!n || !n.url || !n.titel || skjulte[n.id]) return;
+      var d = datoFraIso(n.dato);
+      var href;
+      try { href = new URL(n.url, location.href).href; } catch (e) { return; }
+      ud.push({
+        link: href,
+        titel: String(n.titel).trim(),
+        dato: d,
+        datoStr: d ? (d.getDate() + '. ' + Object.keys(MÅNEDER)[d.getMonth()] + ' ' + d.getFullYear()) : '',
+        sag: SAG_KORT[n.sag] || ''
+      });
+    });
+    return ud;
+  }
+
   function hentNyheder() {
     var items = [];
     // Tilføj fast Dråby-frist-nyhed hvis ikke udløbet
@@ -2583,6 +2700,9 @@ body.gf-aktiv .page-luk-knap {
     }
     // Tilføj fast Grobund-status december 2026
     items.push(GROBUND_STATUS_DEC2026);
+
+    // Redaktionelle og automatiske nyheder fra redaktion-nyheder.json og news-data.json
+    eksterneItems().forEach(function(it) { items.push(it); });
 
     // 1) presse-kort med href
     document.querySelectorAll('a.presse-kort[href]').forEach(function(el) {
@@ -2634,10 +2754,12 @@ body.gf-aktiv .page-luk-knap {
     });
 
     // Sortér nyeste øverst, deduplikér på link
-    var set = {};
+    var set = {}, titelSet = {};
     items = items.filter(function(it) {
-      if (!it.link || set[it.link]) return false;
+      var tk = (it.titel || '').toLowerCase().replace(/[^a-z0-9æøå]+/g, ' ').trim();
+      if (!it.link || set[it.link] || (tk && titelSet[tk])) return false;
       set[it.link] = true;
+      if (tk) titelSet[tk] = true;
       return true;
     });
     items.sort(function(a, b) {
@@ -2765,11 +2887,19 @@ body.gf-aktiv .page-luk-knap {
     });
   }
 
-  // Kør efter DOM er klar
+  // Kør efter DOM er klar og nyhedskilderne er indlæst (højst 4 sek. ventetid)
+  function startBjaelke() {
+    var startet = false;
+    function go() { if (startet) return; startet = true; initBjaelke(); }
+    setTimeout(go, 4000);
+    if (window.KFD_NYHEDER) {
+      window.KFD_NYHEDER.indlaes().then(function(d) { EKSTERNE = d.alle || []; go(); }, go);
+    } else { go(); }
+  }
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initBjaelke);
+    document.addEventListener('DOMContentLoaded', startBjaelke);
   } else {
-    initBjaelke();
+    startBjaelke();
   }
 
 })();
@@ -2920,7 +3050,11 @@ body.gf-aktiv .page-luk-knap {
     debat:     'Debatindlæg',
     officiel:  'Officiel kilde',
     aktindsigt:'Aktindsigt',
-    rapport:   'Rapport'
+    rapport:   'Rapport',
+    hoeringssvar: 'Høringssvar',
+    nyhedsbrev: 'Nyhedsbrev',
+    bestyrelse: 'Bestyrelsesmeddelelse',
+    nyhed:     'Nyhed fra foreningen'
   };
 
   /* ── Kildenavne (vises i kildestatus-panel) ── */
@@ -3186,22 +3320,20 @@ body.gf-aktiv .page-luk-knap {
     var alleNyheder = [];
 
     // Hent news-data.json
-    fetch('./news-data.json?v=' + Date.now())
-      .then(function(r) {
-        if (!r.ok) throw new Error('HTTP ' + r.status);
-        return r.json();
-      })
+    // (henter både news-data.json og redaktion-nyheder.json)
+    window.KFD_NYHEDER.indlaes()
       .then(function(data) {
-        alleNyheder = data.nyheder || [];
-        opdaterSidstTjekket(data._meta);
-        renderKildeStatus(data._meta);
+        if (!data.auto && !data.redaktion) throw new Error('ingen nyhedskilder');
+        alleNyheder = data.alle || [];
+        var autoMeta = data.auto ? data.auto._meta : null;
+        opdaterSidstTjekket(autoMeta);
+        renderKildeStatus(autoMeta);
         injectIBjaelke(alleNyheder);
         renderListe(alleNyheder, aktivFilter, visSkjulte);
       })
       .catch(function() {
         if (liste) liste.innerHTML =
-          '<div class="nr-tom-besked">Overvågning er klar – ingen data endnu.<br>' +
-          '<small>Automatisk scan starter ved næste push til GitHub.</small></div>';
+          '<div class="nr-tom-besked">Der er ingen nyheder i arkivet endnu.</div>';
         if (sidstEl) sidstEl.textContent = 'Ingen data endnu';
       });
 
