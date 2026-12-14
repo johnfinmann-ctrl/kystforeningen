@@ -4,7 +4,8 @@
    OPDATERING AF EN TIDSLINJE
    Tilføj en ny begivenhed ved at indsætte ét objekt i listen for den
    pågældende sag (kronologisk – ældste først, "næste skridt" sidst).
-     dato    : vises over cirklen, fx 'Jan. 2026'
+     dato    : vises over cirklen, fx 'Jan. 2026' eller '19. nov.'
+     datoLang: valgfri fuld dato i forklaringen, fx '19. november 2026'
      titel   : kort overskrift (ca. 22 tegn)
      tekst   : kort forklaring, 1–3 sætninger – kun dokumenterede forhold
      kilde   : hvor oplysningen stammer fra
@@ -48,10 +49,19 @@ var KFD_TIDSLINJER = {
     { dato: 'Nov. 2026', titel: 'Borgermøde',
       tekst: 'Syddjurs Kommune afholdt borgermøde den 2. november 2026. Ca. 150 borgere deltog og rejste spørgsmål om trafik, kloakering og bygherre.',
       kilde: 'Nyhedsbrev 12, november 2026' },
-    { dato: 'Dec. 2026', titel: 'Foreningens høringssvar', seneste: true,
-      tekst: 'Kystforeningen Djursland har udarbejdet et høringssvar til Lokalplan 474 og anbefaler, at Byrådet ikke vedtager lokalplanen i dens nuværende form. Høringssvaret kan læses som PDF på siden.',
-      kilde: 'Kystforeningen Djursland' },
-    { dato: '16. dec. 2026', titel: 'Høringsfrist', kommer: true,
+    { dato: '19. nov.', datoLang: '19. november 2026', titel: 'DN klager',
+      tekst: 'Ifølge Danmarks Naturfredningsforenings (DN) høringssvar klagede DN den 19. november 2026 til Planklagenævnet over retlige forhold i lokalplanen. Det er DN’s klage. Kommunens høringsside oplyser ikke, at nævnet har truffet afgørelse.',
+      kilde: 'DN’s høringssvar på Syddjurs Kommunes høringsside' },
+    { dato: '8. dec.', datoLang: '8. december 2026', titel: 'DN’s svar',
+      tekst: 'DN’s høringssvar er registreret 8. december 2026 kl. 20.55. DN anmoder om, at lokalplanen og screeningsafgørelsen erklæres ugyldige, at sagen hjemvises til fornyet behandling i kommunen, og om en fuld miljøvurdering. Det er DN’s anmodninger – ikke en afgørelse fra Planklagenævnet.',
+      kilde: 'Syddjurs Kommune, høringsside for Lokalplan 474' },
+    { dato: '10. dec.', datoLang: '10. december 2026 kl. 08.19', titel: 'Foreningens svar',
+      tekst: 'Kystforeningen Djurslands høringssvar til Lokalplan 474 fremgår af kommunens høringsside med tidsstempel 10. december 2026 kl. 08.19. Foreningen anbefaler, at Byrådet ikke vedtager lokalplanen i dens nuværende form. Høringssvaret kan læses som PDF på siden.',
+      kilde: 'Syddjurs Kommune, høringsside for Lokalplan 474' },
+    { dato: '10. dec.', datoLang: '10. december 2026', titel: 'Ny høring afvist', seneste: true,
+      tekst: 'Ifølge Din Avis (10. december 2026) fastholder Syddjurs Kommune, at forkerte datoer i høringsmaterialet ikke nødvendiggør en ny otte ugers høring, og at kortbilag og visualiseringer ikke er vildledende. Høringsfristen er uændret 16. december.',
+      kilde: 'Din Avis, 10. december 2026' },
+    { dato: '16. dec.', datoLang: '16. december 2026 kl. 23.59', titel: 'Høringsfrist', kommer: true,
       tekst: 'Den offentlige høring af Lokalplan 474 udløber den 16. december 2026 kl. 23.59.',
       kilde: 'Syddjurs Kommune' }
   ],
@@ -90,9 +100,12 @@ var KFD_TIDSLINJER = {
     { dato: 'Okt. 2026', titel: 'Lokalplan vedtaget', seneste: true,
       tekst: 'Norddjurs Kommunalbestyrelse vedtog den 6. oktober 2026 Lokalplan 134-707 og Kommuneplantillæg nr. 3. Vedtagelsen er ikke en fuld anlægsgodkendelse – der kræves fortsat øvrige tilladelser.',
       kilde: 'Kommunalbestyrelsens beslutningsprotokol, 6. oktober 2026' },
+    { dato: '17. dec.', datoLang: '17. december 2026', titel: 'Klagefrist', kommer: true,
+      tekst: 'Ifølge Norddjurs Kommunes projektside kan lokalplanen påklages indtil 17. december 2026.',
+      kilde: 'Norddjurs Kommune, Fjellerup Udvikling' },
     { dato: 'Næste skridt', titel: 'Valg i starten af 2027', kommer: true,
-      tekst: 'Kommunalbestyrelsen skal i starten af 2027 træffe valg om tre kommunale anlægselementer. Kommunen peger på åbning sommeren 2028 under forudsætning af, at lokalplanen ikke ankes, og at øvrige tilladelser opnås rettidigt.',
-      kilde: 'Norddjurs Kommune, 9. oktober 2026' }
+      tekst: 'Kommunalbestyrelsen skal i starten af 2027 træffe valg om tre kommunale anlægselementer. Ifølge kommunens projektside udestår flere myndighedstilladelser (bl.a. fra Norddjurs Kommune og Kystdirektoratet), og kommunen forventer at indgå aftale med et rådgivningsfirma inden udgangen af 2026. Ved nedslag 4 skal omkring 450 m² jord med gamle teglsten og andet byggeaffald håndteres. Kommunens nedslag (1, 2 og 4) forventes klar fra sommeren 2028.',
+      kilde: 'Norddjurs Kommune, Fjellerup Udvikling' }
   ],
 
   hjelm: [
@@ -115,7 +128,7 @@ var KFD_TIDSLINJER = {
   '.tl-liste::before{content:"";position:absolute;left:var(--tl-kant,8.33%);right:var(--tl-kant,8.33%);top:calc(1.1rem + 7px);height:2px;background:rgba(255,255,255,.22)}' +
   '.tl-liste li{flex:1 1 0;min-width:0;position:relative;margin:0;padding:0;list-style:none}' +
   '.tl-knap{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;width:100%;cursor:pointer;padding:0 .15rem .15rem;text-align:center;color:#fff}' +
-  '.tl-dato{font-size:.7rem;line-height:1.1rem;height:1.1rem;color:rgba(255,255,255,.72);white-space:nowrap}' +
+  '.tl .tl-dato{width:auto;max-width:100%;padding:0;flex-shrink:1;font-size:.7rem;line-height:1.1rem;height:1.1rem;color:rgba(255,255,255,.72);white-space:nowrap}' +
   '.tl-cirkel{width:14px;height:14px;border-radius:50%;background:var(--tl-dark);border:2px solid #7fb6cc;position:relative;z-index:1;margin:0 0 .3rem;transition:transform .15s;box-sizing:border-box}' +
   '.tl-titel{font-size:.72rem;line-height:1.2;color:#fff;max-width:100%;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}' +
   '.tl-knap:hover .tl-cirkel{transform:scale(1.25)}' +
@@ -135,7 +148,7 @@ var KFD_TIDSLINJER = {
   '.tl-forklaring p.tl-kilde{font-size:.76rem;color:rgba(255,255,255,.65)}' +
   '.tl-luk{all:unset;cursor:pointer;float:right;font-size:1.2rem;line-height:1;color:rgba(255,255,255,.75);padding:.1rem .3rem}' +
   '.tl-luk:focus-visible{outline:2px solid var(--tl-gold)}' +
-  '@media (max-width:520px){.tl{padding-left:.3rem;padding-right:.3rem}.tl-dato{font-size:.62rem}.tl-titel{font-size:.66rem}}';
+  '@media (max-width:520px){.tl{padding-left:.3rem;padding-right:.3rem}.tl .tl-dato{font-size:.58rem}.tl-titel{font-size:.66rem}}';
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
@@ -161,7 +174,7 @@ var KFD_TIDSLINJER = {
       var h = data[i];
       fork.className = 'tl-forklaring' + (h.seneste ? ' gyldent' : '');
       fork.innerHTML = '<button type="button" class="tl-luk" aria-label="Luk forklaring">×</button>' +
-        '<h3>' + esc(h.titel) + '<span>' + esc(h.dato) + '</span></h3><p>' + esc(h.tekst) + '</p>' +
+        '<h3>' + esc(h.titel) + '<span>' + esc(h.datoLang || h.dato) + '</span></h3><p>' + esc(h.tekst) + '</p>' +
         '<p class="tl-kilde">Kilde: ' + esc(h.kilde) + '</p>';
       fork.querySelector('.tl-luk').addEventListener('click', luk);
       fork.hidden = false;

@@ -1,0 +1,81 @@
+{
+  "_meta": {
+    "version": 1,
+    "beskrivelse": "Fælles register over Kystforeningen Djurslands høringssvar og indsigelser. Menuen 'Høringssvar' og siden 'Dokumenter' henter begge deres oversigt herfra (js/hoeringssvar.js).",
+    "tilfoej_nyt": "Indsæt ét objekt i 'hoeringssvar' (nyeste øverst inden for sin kategori) og læg PDF'en i assets/documents/hoeringssvar/. Så vises det automatisk begge steder.",
+    "felter": {
+      "id": "Unikt, uden mellemrum",
+      "kategori": "Skal matche en post i 'kategorier'",
+      "titel": "Vises begge steder",
+      "dato": "Valgfri tekst, fx '29. juni 2024'. Angiv KUN en bekræftet dato for dokumentet/indsendelsen – ellers udelad feltet.",
+      "sagsnr": "Valgfri",
+      "afsender": "Valgfri",
+      "beskr": "Valgfri kort beskrivelse",
+      "pdf": "Sti til PDF fra rodmappen, uden foranstillet /"
+    },
+    "sidst_opdateret": "2026-12-14"
+  },
+  "kategorier": [
+    "Overordnede høringssvar",
+    "Høringssvar",
+    "Indsigelser",
+    "Dråby Strand – Høringssvar"
+  ],
+  "hoeringssvar": [
+    {
+      "id": "vision-planstrategi-2026",
+      "kategori": "Overordnede høringssvar",
+      "titel": "Vision og Planstrategi 2026 – Syddjurs Kommune",
+      "sagsnr": "26/19406",
+      "beskr": "Forslag til Vision og Planstrategi 2026",
+      "afsender": "Kystforeningen Djursland",
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-vision-planstrategi-2026.pdf"
+    },
+    {
+      "id": "vindmoeller-faergehavnen-2025",
+      "kategori": "Høringssvar",
+      "titel": "Kæmpevindmøller ved Ebeltoft Færgehavn",
+      "dato": "Januar 2025",
+      "beskr": "Kommuneplan 2024, punkt 1.1.T2",
+      "afsender": "Kystforeningen Djursland",
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-vindmoeller-faergehavnen-2025.pdf"
+    },
+    {
+      "id": "grobund-kommuneplan-2025",
+      "kategori": "Høringssvar",
+      "titel": "Grobund og Kommuneplan 2024",
+      "dato": "5. januar 2025",
+      "beskr": "Indsigelse mod arealer ved Ålerne til tekniske anlæg",
+      "afsender": "Kystforeningen Djursland",
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-grobund-kommuneplan-2025.pdf"
+    },
+    {
+      "id": "bosaetning-aalerne-2024",
+      "kategori": "Høringssvar",
+      "titel": "Nej til yderligere bosætning ved Ålerne",
+      "dato": "29. juni 2024",
+      "beskr": "Foreningens første høringssvar",
+      "afsender": "Kystforeningen Djursland",
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-bosetning-aalerne-2024.pdf"
+    },
+    {
+      "id": "kaarsbergsvej-2026",
+      "kategori": "Indsigelser",
+      "titel": "Høringssvar – Dispensation Kaarsbergsvej 2",
+      "dato": "August 2026",
+      "sagsnr": "25/22279",
+      "beskr": "Syddjurs Kommune",
+      "afsender": "Kystforeningen Djursland",
+      "pdf": "assets/documents/indsigelser/indsigelse-dispensation-kaarsbergsvej-2026.pdf"
+    },
+    {
+      "id": "draaby-lokalplan-474",
+      "kategori": "Dråby Strand – Høringssvar",
+      "titel": "Lokalplan 474 – sommerhusområde ved Dråby Strand",
+      "sagsnr": "26/26433",
+      "beskr": "Kystforeningens indsigelse mod op til 108 sommerhuse",
+      "afsender": "Kystforeningen Djursland",
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-draaby-strand-lokalplan-474.pdf"
+    }
+  ]
+}
