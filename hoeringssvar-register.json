@@ -2,35 +2,22 @@
   "_meta": {
     "version": 1,
     "beskrivelse": "Fælles register over Kystforeningen Djurslands høringssvar og indsigelser. Menuen 'Høringssvar' og siden 'Dokumenter' henter begge deres oversigt herfra (js/hoeringssvar.js).",
-    "tilfoej_nyt": "Indsæt ét objekt i 'hoeringssvar' (nyeste øverst inden for sin kategori) og læg PDF'en i assets/documents/hoeringssvar/. Så vises det automatisk begge steder.",
+    "tilfoej_nyt": "Indsæt ét objekt i 'hoeringssvar' (placering i filen er ligegyldig) og læg PDF'en i assets/documents/hoeringssvar/. Det placeres automatisk korrekt og vises under både Høringssvar og Dokumenter.",
     "felter": {
       "id": "Unikt, uden mellemrum",
-      "kategori": "Skal matche en post i 'kategorier'",
+      "kategori": "Valgfri, bruges ikke i visningen",
       "titel": "Vises begge steder",
-      "dato": "Valgfri tekst, fx '29. juni 2024'. Angiv KUN en bekræftet dato for dokumentet/indsendelsen – ellers udelad feltet.",
+      "dato": "Vist dato, fx '29. juni 2024'. Angiv KUN en bekræftet dato – ellers udelad feltet (dokumentet placeres så nederst).",
       "sagsnr": "Valgfri",
       "afsender": "Valgfri",
       "beskr": "Valgfri kort beskrivelse",
-      "pdf": "Sti til PDF fra rodmappen, uden foranstillet /"
+      "pdf": "Sti til PDF fra rodmappen, uden foranstillet /",
+      "dato_iso": "Sorteringsnøgle ÅÅÅÅ-MM-DD (eller ÅÅÅÅ-MM, hvis kun måned er bekræftet). Udelad, hvis datoen ikke er bekræftet."
     },
-    "sidst_opdateret": "2026-12-14"
+    "sidst_opdateret": "2026-12-16",
+    "visning": "Én samlet liste uden kategori-overskrifter. Sorteres automatisk efter dato_iso, nyeste først; poster uden bekræftet dato_iso står nederst. Rækkefølgen i denne fil er uden betydning."
   },
-  "kategorier": [
-    "Overordnede høringssvar",
-    "Høringssvar",
-    "Indsigelser",
-    "Dråby Strand – Høringssvar"
-  ],
   "hoeringssvar": [
-    {
-      "id": "vision-planstrategi-2026",
-      "kategori": "Overordnede høringssvar",
-      "titel": "Vision og Planstrategi 2026 – Syddjurs Kommune",
-      "sagsnr": "26/19406",
-      "beskr": "Forslag til Vision og Planstrategi 2026",
-      "afsender": "Kystforeningen Djursland",
-      "pdf": "assets/documents/hoeringssvar/hoeringssvar-vision-planstrategi-2026.pdf"
-    },
     {
       "id": "vindmoeller-faergehavnen-2025",
       "kategori": "Høringssvar",
@@ -38,7 +25,8 @@
       "dato": "Januar 2025",
       "beskr": "Kommuneplan 2024, punkt 1.1.T2",
       "afsender": "Kystforeningen Djursland",
-      "pdf": "assets/documents/hoeringssvar/hoeringssvar-vindmoeller-faergehavnen-2025.pdf"
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-vindmoeller-faergehavnen-2025.pdf",
+      "dato_iso": "2025-01"
     },
     {
       "id": "grobund-kommuneplan-2025",
@@ -47,7 +35,8 @@
       "dato": "5. januar 2025",
       "beskr": "Indsigelse mod arealer ved Ålerne til tekniske anlæg",
       "afsender": "Kystforeningen Djursland",
-      "pdf": "assets/documents/hoeringssvar/hoeringssvar-grobund-kommuneplan-2025.pdf"
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-grobund-kommuneplan-2025.pdf",
+      "dato_iso": "2025-01-05"
     },
     {
       "id": "bosaetning-aalerne-2024",
@@ -56,7 +45,8 @@
       "dato": "29. juni 2024",
       "beskr": "Foreningens første høringssvar",
       "afsender": "Kystforeningen Djursland",
-      "pdf": "assets/documents/hoeringssvar/hoeringssvar-bosetning-aalerne-2024.pdf"
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-bosetning-aalerne-2024.pdf",
+      "dato_iso": "2024-06-29"
     },
     {
       "id": "kaarsbergsvej-2026",
@@ -66,7 +56,8 @@
       "sagsnr": "25/22279",
       "beskr": "Syddjurs Kommune",
       "afsender": "Kystforeningen Djursland",
-      "pdf": "assets/documents/indsigelser/indsigelse-dispensation-kaarsbergsvej-2026.pdf"
+      "pdf": "assets/documents/indsigelser/indsigelse-dispensation-kaarsbergsvej-2026.pdf",
+      "dato_iso": "2026-08"
     },
     {
       "id": "draaby-lokalplan-474",
@@ -75,7 +66,18 @@
       "sagsnr": "26/26433",
       "beskr": "Kystforeningens indsigelse mod op til 108 sommerhuse",
       "afsender": "Kystforeningen Djursland",
-      "pdf": "assets/documents/hoeringssvar/hoeringssvar-draaby-strand-lokalplan-474.pdf"
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-draaby-strand-lokalplan-474.pdf",
+      "dato_iso": "2026-12-10",
+      "dato": "10. december 2026"
+    },
+    {
+      "id": "vision-planstrategi-2026",
+      "kategori": "Overordnede høringssvar",
+      "titel": "Vision og Planstrategi 2026 – Syddjurs Kommune",
+      "sagsnr": "26/19406",
+      "beskr": "Forslag til Vision og Planstrategi 2026",
+      "afsender": "Kystforeningen Djursland",
+      "pdf": "assets/documents/hoeringssvar/hoeringssvar-vision-planstrategi-2026.pdf"
     }
   ]
 }

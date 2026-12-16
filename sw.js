@@ -16,7 +16,7 @@
  * 8. Brugeren ser ny version
  */
 
-const CACHE_VERSION = 'kfd-v1.0.67';
+const CACHE_VERSION = 'kfd-v1.0.68';
 const CACHE_NAME    = CACHE_VERSION;
 
 const PRECACHE = [

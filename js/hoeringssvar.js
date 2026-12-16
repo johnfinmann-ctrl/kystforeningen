@@ -1,4 +1,4 @@
-/* Fælles visning af høringssvar – Kystforeningen Djursland (v1.0.66)
+/* Fælles visning af høringssvar – Kystforeningen Djursland (v1.0.68)
    Både menuen "Høringssvar" og siden "Dokumenter" fyldes fra ./hoeringssvar-register.json.
    Nye høringssvar tilføjes KUN i registret (se _meta i JSON-filen). */
 (function () {
@@ -10,20 +10,25 @@
     '@media(max-width:600px){.hs-register .dok-row{flex-wrap:wrap}.hs-register .hs-knapper{width:100%;justify-content:flex-start}}';
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function raekke(h) {
-    var meta = [h.dato, h.sagsnr ? 'Sagsnr. ' + h.sagsnr : '', h.beskr, h.afsender ? 'Afsender: ' + h.afsender : ''].filter(Boolean).join(' · ');
     var url = esc(h.pdf);
     return '<div class="dok-row"><span class="icon">📄</span><div class="info"><strong>' + esc(h.titel) + '</strong>' +
-      (meta ? '<span>' + esc(meta) + '</span>' : '') + '</div>' +
+      (h.dato ? '<span>' + esc(h.dato) + '</span>' : '') + '</div>' +
       '<div class="hs-knapper"><a class="hs-knap prim" href="' + url + '" target="_blank" rel="noopener">Læs høringssvar</a>' +
       '<a class="hs-knap" href="' + url + '" download>Download PDF</a></div></div>';
   }
+  /* Nyeste først efter dato_iso; poster uden bekræftet dato nederst (i registrets egen rækkefølge). */
+  function sorter(liste) {
+    return liste.map(function (h, i) { return { h: h, i: i }; }).sort(function (a, b) {
+      var x = a.h.dato_iso || '', y = b.h.dato_iso || '';
+      if (!x && !y) return a.i - b.i;
+      if (!x) return 1;
+      if (!y) return -1;
+      if (x === y) return a.i - b.i;
+      return x < y ? 1 : -1;
+    }).map(function (o) { return o.h; });
+  }
   function vis(reg) {
-    var html = '';
-    (reg.kategorier || []).forEach(function (kat) {
-      var liste = (reg.hoeringssvar || []).filter(function (h) { return h.kategori === kat; });
-      if (!liste.length) return;
-      html += '<div class="dok-section"><div class="dok-cat-title">' + esc(kat) + '</div><div class="dok-list">' + liste.map(raekke).join('') + '</div></div>';
-    });
+    var html = '<div class="dok-list">' + sorter(reg.hoeringssvar || []).map(raekke).join('') + '</div>';
     document.querySelectorAll('[data-hs-visning]').forEach(function (el) { el.classList.add('hs-register'); el.innerHTML = html; });
   }
   function fejl() {
